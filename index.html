@@ -554,8 +554,11 @@ body.reading :is(#heel,#rewindFeed,#deskPin){visibility:hidden}
 #heel i{display:block;position:absolute;left:calc(50% + var(--offset));transform:translateX(-50%) rotate(var(--heel));width:23px;height:11px;border-bottom:6px solid;border-radius:2px 2px 12px 12px;box-shadow:0 -2px 0 currentColor}
 #buttons .rescue{color:#34200e!important;background:#ffe5ae!important;box-shadow:0 0 22px #ffc77484}
 #hud[data-take="6"] #aural{top:25%;bottom:auto}
+#aural.incoming{box-shadow:inset 0 -3px #d7b97b40}
+#aural.incoming:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:#ffce82;transform-origin:left;transform:scaleX(var(--remaining,1))}
+#hud[data-take="6"]:has(#aural.incoming) #go{color:#21160e;background:#ffe0a6;box-shadow:0 0 0 2px #1f1912,0 0 17px #ffcd7c59}
 #hud[data-take="6"] #lids{background:#01191f}
-@media(max-height:490px){#heel{top:51%;padding:6px 22px 9px}#heel>div{margin-top:9px}#heel strong{font-size:15px}#hud[data-take="6"] #aural{top:32%;font-size:14px}}
+@media(max-height:490px){#heel{top:51%;padding:6px 22px 9px}#heel>div{margin-top:9px}#heel strong{font-size:15px}#hud[data-take="6"] #aural{top:max(51px,16%);font-size:14px;padding:5px 12px}}
 
 
 #hud[data-take="1"] #nightLine{top:19%;display:flex;align-items:center;gap:12px;font:500 17px/1.5 var(--serif);text-shadow:none;background:#061315d9;border:1px solid #e0bb8654;border-radius:4px;padding:9px 17px;white-space:nowrap}
@@ -4004,7 +4007,7 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
  gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',mood);f1('litLamp',k===2?-2.05-(cart.row-1)*1.87:-10)
- gl.uniform4f(idU('crossing'),k===6&&river.shadow>0?1-river.shadow/3.8:0,k===6?river.from:1,k===6?river.course:0,k===6?river.distance:0)
+ gl.uniform4f(idU('crossing'),k===6&&river.shadow?river.shadow.pass:0,k===6?river.from:1,k===6?river.course:0,k===6?river.distance:0)
  f1('boatX',k===6?river.x:0)
  const lampShot=k===0&&task.subject==='lamp'
  f3('lakeAction',[k===0&&!opening?1:0,lampShot&&takeClock.time<task.at?1:0,lampShot&&takeClock.time<task.at+task.lag?1:0])
@@ -4651,7 +4654,11 @@ function drawWorld(angle){
  let odd=loc===2||(task.id>0&&loc===4)
  render(loc,[pov.x,pov.y,pov.z],pov.a,pov.p,angle,elapsed,torch?1:0,odd,[1.22,1.18,1.14,1.13,1.09,1.15,1.14][loc])
 }
-function drawFrame(){drawWorld(field());syncPanel()}
+function drawFrame(){
+ drawWorld(field())
+ if(loc===6&&river.shadow)presentCrossing()
+ syncPanel()
+}
 
 function aim(point){
  let v=sub(point,[pov.x,pov.y,pov.z]),d=facing(pov.a,pov.p),h=[Math.cos(pov.a),0,Math.sin(pov.a)],up=cross(h,d)
@@ -4937,6 +4944,52 @@ function finishFilm(){
 $('replayCut').onclick=startFilm
 
 
+// The shader, lens and collision window share one crossing. The first stretch
+// is purely visual. Start the reaction clock only after drawing the face alongside.
+const atGunwale=.23,stopWindow=2.8
+function startCrossing(){
+ const r=river
+ r.pauses.shift()
+ r.from=Math.abs(r.x)>2.8?-Math.sign(r.x):-r.from
+ r.shadow={pass:0,shown:false,exposure:0}
+ r.answerAt=0;r.drumCount=0
+ cue('under',.48,r.from*.61,.9)
+ hear('船边有黑影',Infinity)
+ if(!r.rowing)restPaddles()
+}
+function presentCrossing(){
+ const q=river.shadow
+ if(q&&!q.shown&&q.pass>=atGunwale&&!frozen()&&!gl.isContextLost())q.shown=true
+}
+function restPaddles(){
+ const b=$('go')
+ b.disabled=true;b.textContent='已收桨';b.classList.remove('on')
+ hear('船底有黑影',Infinity)
+}
+function crossUnderHull(dt){
+ const r=river,q=r.shadow
+ if(!q.shown){
+  q.pass=Math.min(atGunwale,q.pass+dt*atGunwale/.8)
+  return
+ }
+ if(r.rowing){
+  if(motion.pending)return
+  q.exposure+=dt
+  // Keep it in open water throughout the warning, before the hull can hide it.
+  q.pass=atGunwale+.056*ease(q.exposure/stopWindow)
+  if(q.exposure>stopWindow){
+   r.loss='under';r.reaction='paddle';r.lostSide=r.last
+   resolveRound(false,'收桨晚了。水下多了一支桨。')
+  }
+  return
+ }
+ q.pass+=dt*(1-atGunwale)/2.75
+ if(q.pass>=1){
+  r.shadow=null
+  afterWake()
+ }
+}
+
 // A crosswake carries the hull after a submerged crossing. Rocking is independent
 // of forward speed so a motionless boat still needs its crew to counterbalance.
 function afterWake(){
@@ -4974,6 +5027,9 @@ function rightBoat(dt,wheel){
 }
 function showWake(){
  const r=river,box=$('heel')
+ const notice=$('aural'),warn=r.shadow&&r.rowing&&!finishState
+ notice.classList.toggle('incoming',!!warn)
+ if(warn)notice.style.setProperty('--remaining',Math.max(0,1-r.shadow.exposure/stopWindow).toFixed(3))
  box.hidden=!r.recovering||!!finishState
  if(!box.hidden){
   const x=r.balance,dir=x>0?'左':'右'
@@ -4990,7 +5046,7 @@ function showWake(){
 }
 function wakeShot(t){
  const r=river,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
- let pass=r.shadow>0?1-r.shadow/3.8:0
+ const pass=r.shadow?.pass??0
  const look=ease(pass/.213)*(1-ease((pass-.80)/.20))
  pov.p-=.292*look
  pov.a+=r.from*.52*Math.cos(pi*pass)*look
@@ -5043,7 +5099,7 @@ function eventPanel(){
 const riverLength=29.7
 function driftState(){
  return {meter:0,distance:0,last:-1,at:-1,speed:0,pauses:[6.2+Math.random()*3,17.3+Math.random()*4.2],
-  shadow:0,phase:0,replied:0,choice:-1,rowing:false,steer:0,current:chooseOne([-1,1]),course:0,x:0,drumCount:0,balance:0,kick:0,crossCount:0,from:chooseOne([-1,1]),recovering:false}
+  shadow:null,phase:0,replied:0,choice:-1,rowing:false,steer:0,current:chooseOne([-1,1]),course:0,x:0,drumCount:0,balance:0,kick:0,crossCount:0,from:chooseOne([-1,1]),recovering:false}
 }
 function nudgeBoat(direction){
  if(frozen()||loc!==6||river.phase)return
@@ -5051,10 +5107,13 @@ function nudgeBoat(direction){
 }
 function toggleRow(){
  const r=river
- if(frozen()||loc!==6||r.phase||r.recovering||motion.pending)return
+ if(frozen()||loc!==6||r.phase||r.recovering||(!r.rowing&&(motion.pending||r.shadow)))return
  r.rowing=!r.rowing
  if(r.rowing)r.at=age-.82
- else cue('drop',.28,0,.77)
+ else{
+  cue('drop',.28,0,.77)
+  if(r.shadow){restPaddles();return}
+ }
  $('go').textContent=(r.rowing?'收桨':'起桨')+(touchMode()?'':'　空格')
  $('go').classList.toggle('on',r.rowing)
 }
@@ -5091,25 +5150,19 @@ function rowRiver(dt){
   if(r.trim>0)r.trim=Math.max(0,r.trim-dt)
   const target=(r.trim>0&&!arrow&&!r.steer?0:wheel)*.315+.048*r.current*Math.sin(r.distance*.27)
   r.course+=(target-r.course)*(1-Math.exp(-dt*4.8))
-  r.speed+=((r.rowing?2.28:0)-r.speed)*(1-Math.exp(-dt*(r.rowing?3.3:6.7)))
+  // Ease off near the swimmer. A late stop must not run into the next crossing or bridge.
+  const targetSpeed=!r.rowing?0:(r.shadow ? .94 : 2.28)
+  r.speed+=(targetSpeed-r.speed)*(1-Math.exp(-dt*(r.rowing?3.3:6.7)))
   r.distance=Math.min(riverLength,r.distance+dt*r.speed*Math.cos(r.course))
   r.x+=dt*r.speed*Math.sin(r.course)*2.17
   const bow=r.x+6.02*Math.sin(r.course)
   if(Math.abs(bow)>6.92||Math.abs(r.x)>6.51){
    r.loss='bank';resolveRound(false,'船搁浅了。');return
   }
-  if(r.distance>=r.pauses[0]){
-   r.pauses.shift();r.shadow=3.8;r.from*=-1
-   cue('under',.48,r.pauses.length?-.64:.55,.9)
-   hear('船底有黑影',3.8)
-  }
-  if(r.shadow>0){
-   r.shadow=Math.max(0,r.shadow-dt)
-   if(r.rowing&&r.shadow<2.12&&r.shadow>0){
-    r.loss='under';r.reaction='paddle';r.lostSide=r.last
-    resolveRound(false,'多了一支桨。');return
-   }
-   if(!r.shadow){afterWake();return}
+  if(!r.shadow&&r.distance>=r.pauses[0])startCrossing()
+  if(r.shadow){
+   crossUnderHull(dt)
+   if(finishState||r.recovering)return
   }
   if(r.rowing&&age-r.at>.757){
    r.last*=-1;r.at=age;r.meter++
@@ -5117,11 +5170,11 @@ function rowRiver(dt){
    cue('hideDrum',.41,0,1+Math.random()*.06)
    if(r.meter%5===1)cue('brassRing',.21,-.36)
   }
-  if(r.distance>=riverLength-.104){
+  if(!r.shadow&&r.distance>=riverLength-.104){
    if(Math.abs(bow)>2.12){
     r.loss='pier';resolveRound(false,'船头撞上了桥墩。');return
    }
-   r.phase=-1;r.moored=age;r.speed=0;r.shadow=0
+   r.phase=-1;r.moored=age;r.speed=0
    r.atBridge={x:r.x,angle:r.course,z:r.distance}
    $('buttons').replaceChildren();$('tilt').hidden=$('drumBeat').hidden=true;setInstruction('')
    cue('drop',.38,-.24)
@@ -5153,8 +5206,13 @@ function tapDrum(x,y){
  if(age-(r.tapped??-2)<.126)return
  if(age-(r.tapped??-2)>1.24)r.drumCount=0
  r.tapped=age;cue('hideDrum',.38)
- if(r.shadow>0&&r.shadow<2.213){
-  r.loss='under';r.reaction='drum';resolveRound(false,'鼓槌自己动了。');return
+ if(r.shadow){
+  // Only a real drum hit during the pass under the boat can disturb it.
+  const q=r.shadow
+  if(q.shown&&!r.rowing&&q.pass>=.35&&q.pass<=.69){
+   r.loss='under';r.reaction='drum';resolveRound(false,'鼓槌自己动了。')
+  }
+  return
  }
  if(++r.drumCount===3){r.drumCount=0;r.answerAt=age+.68}
 }
@@ -5200,6 +5258,7 @@ function drawEvents(){
  }
 }
 function resetEffects(){
+ $('aural').classList.remove('incoming')
  $('heel').hidden=$('rewindFeed').hidden=$('deskPin').hidden=true
  $('tilt').disabled=false
  $('bridgeCall').classList.remove('asking')
