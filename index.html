@@ -323,7 +323,6 @@ body.reading #rear,body.reading #pressure{visibility:hidden}
 #meterVal{font:inherit;color:inherit}
 #meterBox .road{height:3px;background:#eeffe747}#meterBox i{background:currentColor}
 #meterBox.amber{color:#ffca77}#meterBox.danger{color:#ff856b;background:#35100fe6}
-#meterBox[data-scene="2"]{bottom:auto;top:21%}
 #meterBox[data-scene="1"]{bottom:auto;top:21%}
 #meterBox[data-scene="5"]{bottom:16.5%;max-width:221px}
 #hud .pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:100%;border:1px solid #ffdc96;box-shadow:0 0 0 3px #07121944,0 1px 16px #1118;color:#ffdc96;background:#04101593;font:13px var(--num)}
@@ -347,14 +346,12 @@ body.reading :is(#focusRing,#alarmCue,#hands,#meterBox){visibility:hidden}
  #hud[data-take="4"] .tools{flex-wrap:nowrap;gap:5px}
  #hud[data-take="4"] #buttons{gap:5px;flex-wrap:nowrap}
  #hud[data-take="4"] .tools button{font-size:13px;padding:0 8px;white-space:nowrap}
- #meterBox[data-scene="2"]{top:25%}
  #hud[data-take="1"] #aural{bottom:31%}
  #hud[data-take="0"] #aural{bottom:36%}
 }
 @media(max-width:480px){
  #hud[data-take="4"] #buttons button,#undo{font-size:12px;padding:0 7px}
  #hud[data-take="4"] .tools{justify-content:flex-start}
- #hud[data-take="2"] #meterBox{width:217px;top:26%;padding:6px 10px}
  #hud #rule:not(:empty){font-size:12px}
  #hud .bookID{min-width:42px;padding:0 3px;letter-spacing:-.03em}
  #hud[data-take="1"] #aural{bottom:35%;font-size:14px}
@@ -362,7 +359,6 @@ body.reading :is(#focusRing,#alarmCue,#hands,#meterBox){visibility:hidden}
 @media(max-height:610px){
  #meterBox{bottom:24%;padding:6px 11px}
  #meterBox[data-scene="5"]{bottom:27%;padding:6px 11px}
- #meterBox[data-scene="2"]{top:17%;padding:6px}
  #hands{top:47%;padding:7px 0}
  #hands b{margin-top:1px;font-size:19px}
  #hud[data-take="1"] #aural{bottom:36%}
@@ -378,9 +374,6 @@ body.reading :is(#focusRing,#alarmCue,#hands,#meterBox){visibility:hidden}
 #rear.raised .viewBody em{width:83%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#101011 30%,#333134 34%,#252526 56%,#111 59%,#363233 62%);box-shadow:inset 0 -2px #6f6561,1px 3px 7px #0009}
 #rear.raised:after{display:none}
 @media(max-width:820px){#rear.raised .viewBody strong{display:none}}
-@media(min-width:880px){#hud #rule:not(:empty){font-size:14px}#meterBox[data-scene="2"]{top:var(--edge)}#hud[data-take="2"] #meterBox{left:49%;max-width:206px}}
-@media(min-width:881px) and (max-width:1130px){#hud[data-take="2"] #meterBox{top:auto;bottom:21%}}
-@media(max-width:880px){#hud[data-take="2"] #meterBox{top:24.5%}}
 /* The middle answer stays on the optical axis. After a choice only the caption remains. */
 #schoolOptions{display:none}
 #bridgeCall.asking{
@@ -475,7 +468,6 @@ body.reading #tilt{visibility:hidden}
  #hud #buttons.roomBtns button{min-height:33px}
  #hud #buttons{gap:5px}
  #hud[data-take="4"] #steer{bottom:28%}
- #meterBox[data-scene="2"]{top:17%}
  #hud #meterBox[data-scene="5"]{bottom:22%}
  #hud #aural{bottom:27%}
  #hud[data-take="1"] #aural{bottom:38%}
@@ -503,7 +495,6 @@ body.reading #tilt{visibility:hidden}
  #hud[data-take="5"] #meterBox{left:var(--gutter);transform:none;bottom:23%;width:24vw}
 }
 @media(orientation:portrait) and (max-width:430px){
- #hud #meterBox[data-scene="2"]{top:19%}
  #hud[data-take="2"] #aural{bottom:29%;font-size:14px}
 }
 
@@ -544,8 +535,8 @@ body.reading :is(#lakeTime,#nightLine){visibility:hidden}
 }
 
 
-#heel,#rewindFeed,#deskPin{position:absolute;pointer-events:none;z-index:2}
-body.reading :is(#heel,#rewindFeed,#deskPin){visibility:hidden}
+#heel,#vaultLive,#vaultLight{position:absolute;pointer-events:none;z-index:2}
+body.reading :is(#heel,#vaultLive,#vaultLight){visibility:hidden}
 #heel{top:55%;left:50%;width:min(67vw,278px);transform:translate(-50%,-50%);color:#ffd387;text-shadow:0 2px 7px #000;background:linear-gradient(90deg,transparent,#071116ed 15%,#071116ed 85%,transparent);padding:11px 27px 14px;text-align:center}
 #heel.hot{color:#ff856e}
 #heel strong{font:600 18px var(--serif);letter-spacing:1px;white-space:nowrap}
@@ -566,32 +557,44 @@ body.reading :is(#heel,#rewindFeed,#deskPin){visibility:hidden}
 #hud[data-take="1"] #buttons button{min-width:114px;flex:1;white-space:nowrap}
 #hud[data-take="1"] #buttons button:disabled{opacity:.54}
 #hud[data-take="1"] #lids{background:#000611;transition:none}
-#hud[data-take="2"] #meterBox{top:calc(var(--edge) + 64px);left:var(--gutter);width:min(22vw,210px);bottom:auto;transform:none;padding:8px 11px}
-#rewindFeed{left:50%;top:13%;width:min(45vh,49vw);height:min(24vh,26.14vw);transform:translate(-50%);box-shadow:0 0 0 5px #1c272a,0 0 0 6px #827762,0 12px 26px #000c,inset 0 0 20px #0005;color:#fdf6d7;font:12px/1.3 var(--num);display:flex;align-items:flex-start;justify-content:space-between}
-#rewindFeed span,#rewindFeed b{background:#020c10be;padding:3px 6px;font-weight:500;letter-spacing:1px}
-#rewindFeed b{color:#fba298}
-#rewindFeed i{background:repeating-linear-gradient(0deg,#0003 0px,transparent 1px 3px);position:absolute;inset:0;box-shadow:inset 0 0 0 1px #dfd1ae69}
-#rewindFeed.jump i{background:repeating-linear-gradient(0deg,#0008 1px,#fff3 2px,transparent 5px)}
-#rewindFeed.near span,#deskPin.near{background:#68190eec;color:#ffebe4}
-#deskPin{transform:translate(-50%,-100%);padding:4px 9px;background:#0c1a1de6;border:1px solid #d1b481ce;color:#f7d099;font:13px var(--num);white-space:nowrap}
-#deskPin:after{content:'';position:absolute;right:100%;top:calc(50% - 5px);border:5px solid transparent;border-right-color:#e6bd79}
 @media(max-width:740px) and (orientation:portrait){
  #hud[data-take="1"] #nightLine{top:22%;font-size:15px;padding:7px 12px}
- #hud[data-take="2"] #meterBox{top:calc(var(--edge) + 52px);bottom:auto;left:50%;transform:translateX(-50%);width:60vw;padding:5px 9px}
- #hud[data-take="2"]:has(#exitPractice:not([hidden])) #meterBox{left:var(--gutter);transform:none;width:min(53vw,200px)}
- #rewindFeed{top:max(19%,117px);width:min(61vw,36vh);height:min(32.5vw,19.2vh);font-size:11px}
 }
 @media(max-width:420px){
  #hud[data-take="1"] #buttons button{min-width:0;padding:0 7px}
 }
 @media(max-height:520px) and (orientation:landscape){
  #hud[data-take="1"] #nightLine{top:18%;padding:4px 11px;font-size:14px}
- #hud[data-take="2"] #meterBox{top:34%;padding:5px 6px;width:24vw;font-size:11px}
- #rewindFeed{top:17%;height:24vh;width:47vh;font-size:10px}
- #rewindFeed span,#rewindFeed b{padding:1px 4px;font-size:10px;letter-spacing:0}
- #deskPin{font-size:11px}
 }
 
+/* The entrance camera is a second 3D view. Its frame is transparent. */
+#vaultLive{right:var(--gutter);bottom:calc(var(--edge) + 110px);width:clamp(178px,20vw,330px);aspect-ratio:1.68;box-shadow:0 0 0 3px #0a1518,0 0 0 4px #a4aaa283,0 5px 22px #0009;font:11px/1.55 var(--num)}
+#vaultLive b{position:absolute;left:6px;top:6px;color:#ffe3cf;letter-spacing:.09em;font-weight:500;padding:0 5px;background:#0009}
+#vaultLive b:first-letter{color:#ff624a}
+#vaultLive i{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#07161437 0,transparent 1px 3px);box-shadow:inset 0 0 13px #06101255}
+#vaultLive.loose{width:clamp(208px,26vw,367px);box-shadow:0 0 0 3px #0a1518,0 0 0 4px #d48561bb,0 5px 22px #0009}
+#vaultLight{top:max(18%,88px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:7px;color:#ffcc82;background:#1a140cdd;letter-spacing:2px;font-size:15px;padding:6px 13px;white-space:nowrap}
+#vaultLight svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+#vaultLight.off{color:#9cbeca;background:#030a0edb}
+#hud[data-take="2"] #aural{font:500 16px/1.62 var(--serif);max-width:min(85vw,540px);width:max-content;bottom:26%;text-wrap:balance}
+#hud[data-take="2"] #buttons{flex-wrap:nowrap}
+#hud[data-take="2"] #lookWell[aria-pressed=true]{background:#f7dfb8;color:#17252b}
+#hud[data-take="2"] #restore{top:auto;bottom:calc(var(--edge) + 105px);left:var(--gutter);right:auto}
+@media(max-width:780px) and (orientation:portrait){
+ #vaultLive.loose{width:min(46vw,192px)}
+ #vaultLive{width:min(38vw,176px);bottom:calc(154px + env(safe-area-inset-bottom));font-size:9px}
+ #hud[data-take="2"] #aural{bottom:auto;top:28%;font-size:14px}
+ #hud[data-take="2"] #restore{bottom:calc(152px + env(safe-area-inset-bottom))}
+ #vaultLight{top:21%}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #vaultLive.loose{width:min(32vw,52vh)}
+ #vaultLive{width:min(28vw,41vh);bottom:calc(74px + env(safe-area-inset-bottom));font-size:9px}
+ #hud[data-take="2"] #aural{font-size:14px;bottom:auto;top:24%;max-width:58vw}
+ #hud[data-take="2"] #restore{bottom:76px}
+ #vaultLive b{left:3px;top:3px}
+ #vaultLight{top:24%;font-size:13px}
+}
 </style></head>
 <body>
 <div id="loading"><b>东川路八百号</b><span id="loadingMsg">正在装入 B 机的存储卡…</span></div>
@@ -608,8 +611,8 @@ body.reading :is(#heel,#rewindFeed,#deskPin){visibility:hidden}
 </header>
 <div id="aural" role="status" hidden></div><div id="tapTrace" hidden></div><div id="clockRoom" hidden></div>
 <div id="heel" hidden><strong id="heelTell"></strong><div><span></span><i></i></div></div>
-<div id="rewindFeed" hidden><b>● B　/　LIVE</b><span id="liveRow"></span><i></i></div>
-<div id="deskPin" hidden></div>
+<div id="vaultLive" hidden aria-label="架在入口的 B 机实时画面"><b>● B　 LIVE</b><i></i></div>
+<div id="vaultLight" role="status" hidden><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-3-3-3-3-7a6 6 0 0 1 12 0c0 4-3 4-3 7Z"/></svg><span></span></div>
 <div id="drumBeat" hidden><div id="boatTrack"><div id="boatFill"></div></div><span id="oarCount"></span></div>
 <div id="rear" hidden><div class="viewBody"><strong>SONG · B</strong><b></b><b></b><b></b><em></em></div><span>后录　/　B</span><i></i></div><div id="pressure" hidden></div>
 <div id="bridgeCall" hidden>
@@ -1407,168 +1410,290 @@ for(let s of [-1,1])for(let i=0;i<3;i++){
  sit.push(putObj('passenger',.797*s,1.73,z,-s*pi/2,{odd:true,z0:z}))}
 
 
-// The reading room / coffered ceiling, pale timber and deep window bays.
+// The stacks are a single open shaft. A flight drops 18 risers and the landing
+// turns around the void. The same coordinates are used on the way out.
 zone=2
-labelMap('libboard','#19322f','#f2e6cb','图书馆','CAMPUS LIBRARY    /    8F',64)
-labelMap('quiet','#813426','#fbeed9','请保持安静','S I L E N C E',67)
-labelMap('readingHall','#063835','#d6f0e1','第二阅览室','READING ROOM    02',73)
-MAT.libGlow=['libboard','f8eac8',13]
-MAT.greenGlass=['plain','43a382',13]
-MAT.dullLamp=['grain','183732',0]
-MAT.bookFloor=['terrazzo','f2d8c8',2,2.6]
-for(let [i,c] of ['文 学','历 史','艺 术','语 言','哲 学','社 科'].entries()){
- map('class'+i,'#ddcda6',(g,r,t)=>{
- r(0,0,512,187,'#2a4944');t('I K J H B C'.split(' ')[i],256,102,153,'#f6f0d8',song,700)
- t(c,256,271,85,'#29372e',song,700);r(54,344,402,4,'#624830')
- t('0'+(i+1)+'      /      0'+(i+2),256,405,49,'#27231e',hei,600)},5)
+const stairH=3.06, stairZ=2.88, stairR=1.94, stairStart=2.26
+const stairSpan=stairZ*2+pi*stairR
+const stairEdge=n=>stairStart+n*stairSpan
+const vaultEnd=stairEdge(7)+2*stairZ+1.62
+const storeys=['8F','B1','B2','B3','B4','B5','B6','B7','416']
+const vaultSide=n=>n%2?1:-1
+const vaultSpot=(n,x,y,z)=>[x*vaultSide(n),y-n*stairH,z*vaultSide(n)]
+const vaultAngle=n=>n%2?0:pi
+Object.assign(MAT,{
+ archiveWall:['vaultPaint','f3f1e8',0,3.1],archiveTile:['jade','b4afa5',0,1.35],
+ archiveTileB:['jade','b88873',0,1.03],archiveLower:['vaultPaint','966250',0,2.4],
+ stairFloor:['terrazzo','deded2',0,1.7],agedPaint:['lacquer','b28a70',0,.74],
+ wellSteel:['grain','365152',0,.7],wornEdge:['grain','a7a59a',0,.4],bookGlow:['plain','a7efcb',11],
+ waterMark:['terrazzo','94aea9',2,1.07],redTube:['plain','ff623e',11],
+ tubing:['grain','dfc3a0',0,.34],wellBolt:['grain','4b5353',0,.34],
+ vhsScreen:['plain','fffefe',24],dustLamp:['plain','fff0bb',11]
+})
+map('vaultPaint','#c6c2ac',(g,r,t,l)=>{
+ for(let i=0;i<390;i++){
+  let x=rand()*512,y=rand()*512
+  l(x,y,x+rand()*3-1.5,y+rand()**2*138,rand()*7+.2,rand()<.5?'#372a1611':'#f5f6dc11')
+ }
+ for(let j=0;j<13;j++){
+  let x=rand()*512,y=rand()*512
+  for(let i=0;i<25;i++){let u=x+rand()*19-9.5,v=y+rand()*6;l(x,y,u,v,rand()*1.4,'#44382b58');x=u;y=v}
+ }
+ for(let i=0;i<800;i++)r(rand()*512,rand()*512,rand()*4,rand()*2,'#2e29154a')
+},24)
+map('flaked','#000',(g,r)=>{
+ g.clearRect(0,0,S,S)
+ for(let i=0;i<260;i++){
+  let x=rand()*512,y=rand()**2*94
+  r(x,y,rand()*10+1,rand()**4*(460-y),'#35282044')
+  r(x,0,rand()*9+1,y+rand()*84,'#26261d99')
+ }
+},0)
+MAT.seep=['flaked','c6c0af',25]
+labelMap('stackEntry','#123530','#ebdfbc','地下书库','LIBRARY   /   CLOSED STACKS',82)
+labelMap('stackHush','#582b20','#f8debe','请保持安静','S I L E N C E',67)
+labelMap('stackName','#d1c7a8','#34322c','摄影   林遥','B   /   FILM   416',69,hei)
+MAT.entryGlow=['stackEntry','f1ffeb',13]
+MAT.nameGlow=['stackName','fffdee',13]
+map('examSheet','#e3dbbe',(g,r,t,l)=>{
+ t('期末考试安排',256,54,57,'#732718',song,700)
+ r(28,102,455,52,'#324e4c')
+ t('日期        科目        考场',245,129,25,'#f6e4c5')
+ for(let i=0;i<6;i++){
+  t('12 / '+(23+i)+'       '+['摄影基础','纪录片','影视史','视听语言','电影学','编导'][i]+'        '+(i+1)+'01',255,184+i*49,24,'#463728',hei)
+  l(30,208+i*49,482,208+i*49,1,'#634839')
+ }
+},6)
+for(let [n,name] of storeys.entries()){
+ let k='vaultSign'+n
+ map(k,n>=7?'#541f16':'#1a3737',(g,r,t,l)=>{
+  let paper=n>=7?'#ffcaaa':'#f7e8bb'
+  r(10,10,492,492,paper);r(14,14,484,484,n>=7?'#541f16':'#1a3737')
+  r(33,38,43,37,'#c04423');t('图 书 馆   /   藏 书 区',279,56,28,paper,hei,600)
+  l(34,95,478,95,3,paper)
+  t(name,252,258,n===8?211:257,paper,'Arial',750)
+  t(n===8?'04  /  16':n?'地 下 书 库':'八 层 阅 览 室',255,443,34,paper,hei,700)
+ },5)
+ MAT[k]=[k,'f9edda',13]
 }
-map('sections','#e2dbc1',(g,r,t,l)=>{
- t('图书馆',255,57,41,'#133432',song,800)
- r(29,103,454,53,'#2e4f46')
- t('楼 层 索 引    /    DIRECTORY',254,131,22,'#f1e4c4',hei)
- ;['8F      文学艺术     /     本层  •','7F      阅览室        /        自修区','6F      社科图书     /     研讨室','1F      总服务台     /      大厅'].forEach((u,i)=>{
- t(u,248,201+i*62,25,i===2?'#923724':'#183833',hei,700)
- r(44,228+i*62,424,1,'#84765e')})
- t('请轻声交谈  ·  请勿占座',255,473,19,'#2e3e35',song,700)
-},4)
-const libs=[]
-for(let num=0;num<6;num++)geo('bookcase'+num,()=>{
- B(0,1.233,0,3.63,2.46,.136,'oak')
+geo('stairFlight',()=>{
+ for(let i=0;i<18;i++){
+  const z=stairZ-.32*i,y=-.17*(i+1)
+  flat(-1.98,y,z-.16,2.145,.32,'stairFloor')
+  V(-1.98,y+.085,z,2.145,.17,'rough')
+  B(-1.98,y-.007,z-.02,2.135,.018,.047,'wornEdge')
+  flat(-1.98,y+.002,z-.079,2.132,.021,'dark')
+  if(i%3===0)flat(-.978,y+.003,z-.102,.082,.044,'bookGlow')
+  // Solid sawtooth cheek and narrow vertical bars on the open side.
+  const a=[-.91,y,z],b=[-.91,y,z-.32],c=[-.91,y-.242,z-.32]
+  tri(a,b,c,'rough')
+  B(-.969,y+.515,z-.175,.034,1.08,.034,'wellSteel')
+  if(i%3===0)B(-.969,y+.069,z-.175,.073,.14,.071,'iron')
+ }
+ Q([-1.98,-stairH/2-.263,0],[2.15,0,0],[0,stairH,5.76],'rough')
+ Q([-.912,-stairH/2-.155,0],[0,.316,0],[0,stairH,5.76],'wellSteel')
+ for(let x of [-.968,-2.972]){
+  R([x,.987,stairZ],[x,.987-stairH,-stairZ],.048,x> -2?'oak':'wellSteel',8)
+  R([x,.899,stairZ],[x,.899-stairH,-stairZ],.018,'alloy',5)
+  for(let j of [-1,1]){
+   B(x,-stairH*.5+j*stairH*.5+.464,j*stairZ,.069,1.054,.068,'wellSteel')
+   B(x,-stairH*.5+j*stairH*.5+.936,j*stairZ,.085,.05,.08,'brass')
+  }
+ }
+ for(let j=0;j<6;j++)R([-3.078,.96-.51*j,2.85-.96*j],[-2.975,.96-.51*j,2.85-.96*j],.025,'iron',5)
+})
+geo('landingRail',()=>{
+ B(0,.941,-2.959,1.95,.079,.064,'oak')
+ B(0,.116,-2.959,1.96,.051,.05,'iron')
+ for(let j=-5;j<=5;j++)B(j*.187,.474,-2.959,.036,.952,.032,'wellSteel')
+ for(let s of [-1,1]){
+  B(s*.968,.493,-2.92,.084,1.03,.092,'wellSteel')
+  B(s*.968,1.04,-2.92,.106,.037,.117,'brass')
+ }
+})
+geo('vaultRack',()=>{
+ B(0,1.33,0,1.683,2.615,.09,'pine')
+ for(let j of [-1,1])B(j*.831,1.326,.129,.058,2.626,.424,'wellSteel')
+ for(let i=0;i<=7;i++)B(0,.066+i*.36,.156,1.69,.037,.394,'wellSteel')
+ for(let x of [-.788,.788])B(x,1.33,.352,.018,2.543,.018,'brass')
+})
+geo('shelfStock',()=>{
+ for(let i=0;i<7;i++){
+  const y=.093+i*.36
+  V(0,y+.164,.276,1.56,.329,'books')
+  for(let j=0;j<4;j++){
+   const x=-.67+j*.367+rand()*.21,h=.187+rand()*.12
+   B(x,y+h/2,.214,.047,h,.208,pick(['sage','wax','birch','oak','enamel']))
+   B(x,y+.062,.325,.044,.034,.008,'white')
+  }
+ }
+})
+map('onlyName','#1a1413',(g,r,t)=>{
+ for(let i=0;i<6;i++){
+  const x=85*i,h=rand()*49+24
+  const c=pick(['#5f1915','#e9d5a6','#993222','#2b1a16'])
+  const ink=c==='#e9d5a6'?'#3e1f17':'#fddeb4'
+  r(x,h,81,512,c);r(x,h+9,81,5,ink)
+  t('林',x+41,h+90,69,ink,song,800);t('遥',x+41,h+174,69,ink,song,800)
+  r(x+5,391,70,85,'#eddbb9');r(x+5,403,70,8,'#9c2b20');t('416',x+40,442,35,'#291314','Arial')
+ }
+},5)
+geo('catalogued',()=>{
+ for(let i=0;i<7;i++)for(let k=-1;k<=1;k++)V(.529*k,.252+i*.36,.324,.529,.331,'onlyName')
+})
+geo('accessDoor',()=>{
+ B(0,1.147,0,1.164,2.301,.084,'wellSteel')
+ frame(0,1.15,.048,1.271,2.349,.057,.12,'iron')
+ frame(0,1.663,.043,.45,.62,.047,.049,'alloy')
+ B(0,1.663,.066,.372,.554,.013,'obsidian')
+ for(let i=-2;i<=2;i++)B(.067*i,1.663,.077,.01,.554,.009,'iron')
+ B(.43,1.028,.078,.083,.24,.031,'alloy');B(.351,1.07,.114,.212,.041,.058,'brass')
+ B(0,.232,.057,.986,.353,.018,'metal')
+ V(0,1.145,.052,.61,.244,'stackHush')
+})
+geo('vaultLight',()=>{
+ B(0,.033,-.016,1.533,.2,.105,'wellBolt')
+ B(0,.117,.06,1.587,.045,.199,'dark')
  for(let j of [-1,1]){
- B(j*1.804,1.261,0,.077,2.53,.667,'birch')
- if(j===1)for(let y of [.089,.431,.773,1.115,1.457,1.799,2.141,2.483])B(0,y,0,3.64,.051,.674,'birch')
- B(.888*j,1.241,0,.038,2.456,.658,'birch')
- A(0,0,0,j>0?0:pi,()=>{
- for(let v=0;v<7;v++)for(let i=0;i<4;i++){
- let x=(i-1.5)*.889,y=.269+v*.342
- if(rand()<.089){B(x,y-.048,.20,.497,.19,.282,'deskMat');V(x,y-.054,.342,.19,.055,'sections');continue}
- let rnd=rand()<.5?.5:0,offset=rand(),z=.255+rand()*.04
- let a=[x-.439,y-.154,z],b=[x+.439,y-.154,z],c=[x+.439,y+.154,z],d=[x-.439,y+.154,z]
- tri(a,b,c,'books',[[offset,rnd+.5],[offset+1,rnd+.5],[offset+1,rnd]])
- tri(a,c,d,'books',[[offset,rnd+.5],[offset+1,rnd],[offset,rnd]])
- if((i+v+num)%3===1){for(let m=0;m<4;m++){
- let w=.038+rand()*.044,xx=x+.097*m-.22,h=.118+rand()*.16,zz=.185+rand()*.03
- B(xx,y-.148+h*.5,zz,w,h,.239,pick(bookpaint));B(xx,y-.109,zz+.123,w*.89,.024,.007,'white')
- }}
+  B(0,j*.045,.069,1.427,.057,.056,'lamp')
+  B(.724*j,.008,.069,.052,.176,.079,'metal')
  }
- B(0,1.27,.272,.037,2.46,.14,'deskMat')
- B(0,2.32,.343,.535,.22,.026,'enamel');V(0,2.318,.36,.493,.20,'readingHall')
- })
- A(j*1.847,0,0,j*pi/2,()=>{
- B(0,1.69,.005,.433,.526,.022,'iron')
- V(0,1.69,.018,.413,.506,'class'+num);V(0,1.136,.014,.369,.402,'sections')
- B(0,.111,.012,.619,.165,.022,'metal')})
+ glow(0,0,.109,3.23,'ice',1.25)
+})
+// Utility risers and the void continue across storeys, including when looking down.
+make('wellShell',()=>{
+ B(0,3.91,0,6.48,.24,14.21,'rough')
+ B(0,-8*stairH-.82,0,6.38,.193,14.06,'obsidian')
+ for(let sign of [-1,1]){
+  B(sign*3.18,-10.54,0,.147,30.13,14.28,'archiveWall')
+  for(let k=0;k<3;k++){
+   const x=sign*(3.018-.116*k),z=sign*(2.286+k*.145)
+   R([x,-24.45,z],[x,3.91,z],k===0?.077:.038,k===0?'agedPaint':'iron',7)
+   for(let n=0;n<9;n++)B(x,1.78-n*stairH,z,.17,.047,.19,'wellBolt')
+  }
+  B(sign*3.052,-10.588,sign*3.092,.198,29.9,.33,'rough')
  }
- B(0,.073,0,3.49,.145,.596,'iron');shade(0,0,5.6,1.88,.008)
 })
-for(let k=0;k<2;k++)geo('bankLamp'+k,()=>{
- R([0,.001,0],[0,.033,0],.122,'brass',14,.097);R([0,.031,0],[0,.361,0],.017,'brass',10)
- ball(0,.088,0,.05,.067,.05,'brass',9,5)
- for(let s of [-1,1]){
- R([0,.298,0],[s*.201,.352,0],.009,'gold',6)
- R([s*.201,.35,0],[s*.201,.506,0],.01,'gold',6)
- R([s*.217,.488,0],[0,.488,0],.016,'gold',7)}
- for(let n=0;n<10;n++){
- const q=(i,j)=>[.184*j,.46+.093*Math.sin(pi*i/10),.112*Math.cos(pi*i/10)]
- sheet(q(n,-1),q(n,1),q(n+1,1),q(n+1,-1),k?'greenGlass':'dullLamp')}
- B(0,.453,0,.372,.022,.226,'brass')
- B(0,.44,0,.356,.014,.208,k?'nightgold':'metal')
- R([.145,.444,.049],[.145,.192,.049],.004,'gold',6)
- if(k){glow(0,.433,.11,1.27);glow(0,.436,.116,.44,'neon',.21)}
- shade(0,0,.48,.418,.003)
-})
-geo('readingDesk',()=>{
- B(0,.771,0,3.731,.082,1.641,'birch')
- for(let j of [-1,1]){
- B(j*1.706,.375,0,.096,.745,1.34,'deskMat')
- B(j*1.706,.019,0,.19,.034,1.46,'iron')
- B(0,.695,j*.657,3.456,.078,.057,'oak')
- B(j*.84,.956,0,1.633,.283,.043,'deskMat')
- B(j*.84,1.113,0,1.667,.026,.049,'brass')
- for(let k of [-1,1]){
- B(j*.85,.913,k*.022,.266,.097,.016,'white')
- B(j*.85,.923,k*.031,.101,.057,.009,'dark')
- }}
- shade(0,0,5.82,3.36,.008,'soft')
-})
-for(let s of [-1,1]){
- for(let i=0;i<5;i++){
- let x=(s<0?-1:1)*3.505,z=-1.22-i*3.27
- if(i%3==0&&s===1||s<0&&i===1||s===1&&i===1)continue
- putObj('bookcase'+((i*2+(s>0?1:0))%6),x,0,z,0)
- block(x,z,3.756,.706)
- }
- for(let i=0;i<6;i++){let x=s*7.11,z=-1.44-i*3.01
- putObj('bookcase'+(i+1)%6,x,0,z,pi*.5);block(x,z,.71,3.72)}
+for(let i=0;i<8;i++){
+ const xturn=i%2?pi:0
+ putObj('stairFlight',0,-i*stairH,0,xturn,{storey:i+.5})
+ make('stairSide'+i,()=>{
+  const c=i>5?'archiveTileB':i>1?'archiveTile':'archiveWall'
+  Q([-3.093,-stairH*.5+.53,0],[0,1.43,0],[0,stairH,5.76],c)
+  for(let v of [1.25,.097]){
+   R([-3.076,v,2.88],[-3.076,v-stairH,-2.88],.031,'wellSteel',5)
+  }
+  A(-3.066,.825,-1.77,pi/2,()=>{
+   B(0,0,0,.57,.17,.084,'metal')
+   B(0,0,.054,.5,.107,.029,i>5?'redTube':'lamp')
+   glow(0,0,.09,1.47,i>5?'ruby':'ice',.91)
+   V(.3,-.754,.012,.83,1.26,'seep')
+  })
+  for(let j=0;j<2;j++)R([-3.045,2.723+j*.104,2.91],[-3.045,2.723-stairH+j*.104,-2.92],.021,'wellBolt',5)
+ },0,-i*stairH,0,xturn,{storey:i+.5})
 }
-function readingCluster(x,z,k){
- putObj('readingDesk',x,0,z);block(x,z,3.78,1.67)
- for(let s of [-1,1]){for(let i of [-1,1]){
- let X=x+s*.941,Z=z+i*(1.03+rand()*.254)
- putObj('deskChair',X,0,Z,(i>0?0:pi)+rand()*.33-.165)
- block(X,Z,.54,.57)
- if(rand()>.5)putObj('reading',X-.13,.814,z+i*.538,rand()*.69)
- }
- putObj('bankLamp1',x+s*1.342,.813,z+.089)
- }
- make('study'+k,()=>{
- stacks(-.428,.816,.316,3);use('mug',.438,.816,.586,-.5)
- if(k===0||k===2)use('notebook',.886,.813,.431,.12)
- else thermos(-.578,.815,-.419)
- },x,0,z)
+for(let n=0;n<=8;n++){
+ const y=-n*stairH,angle=vaultAngle(n)
+ make('archiveLanding'+n,()=>{
+  B(0,-.115,-4.95,6.241,.23,4.14,'stairFloor')
+  if(n===8)B(0,-.128,1.954,6.3,.242,9.679,'rough')
+  use('landingRail',0,0,0)
+  if(n===0){
+   B(-.957,2.018,-6.989,4.413,4.277,.18,'archiveWall')
+   B(2.987,2.018,-6.989,.392,4.277,.18,'archiveWall')
+   B(1.99,3.114,-6.989,1.674,1.426,.18,'archiveWall')
+  }else B(0,2.866,-6.987,6.249,6.231,.172,n>6?'archiveLower':'archiveWall')
+  for(let sign of [-1,1]){
+   B(sign*3.067,.583,-4.886,.051,1.193,3.968,n>5?'archiveTileB':'archiveTile')
+   B(sign*3.04,1.184,-4.886,.074,.058,3.968,'wellSteel')
+   B(sign*3.025,.067,-4.886,.082,.134,3.968,'iron')
+   if(n>1)V(sign*1.428,1.862,-6.886,2.748,2.486,'seep')
+   if(n)B(sign*1.51,.551,-6.856,3.01,1.102,.06,n>=6?'archiveTileB':'archiveTile')
+   if(n)B(sign*1.51,1.12,-6.82,3.01,.044,.094,'wellSteel')
+   // Enamel number panels face both directions of travel.
+   if(n===0&&sign===1||n===8||n===7&&sign===1)continue
+   const x=n===7?0:sign*2.305
+   if(n===7){V(x,2.504,-6.079,.716,.797,'vaultSign7');continue}
+   B(x,1.812,-6.774,1.042,1.148,.128,'iron')
+   V(x,1.812,-6.703,.988,1.088,'vaultSign'+n)
+   B(x,2.428,-6.688,1.117,.054,.236,'wellSteel')
+   B(x,2.402,-6.656,.828,.023,.097,n>6?'redTube':'dustLamp')
+   shade(x,-6.738,1.721,.62,.007,'soft')
+  }
+  if(n!==8)use('vaultLight',0,2.917,-6.654)
+  for(let j=0;j<2;j++){
+   const t=3.27+j*.149
+   R([-3.11,t,-6.724],[3.11,t,-6.724],.042,j?'wellSteel':'agedPaint',6)
+   for(let x of [-2.55,-.54,1.943])B(x,t,-6.692,.068,.137,.151,'metal')
+  }
+  if(n===0){
+   use('accessDoor',-.57,0,-6.697)
+   V(-1.915,1.203,-6.693,.491,.67,'examSheet')
+   // Looking down the first flight, a suspended directory frames the stairs.
+   A(1.866,2.292,-2.517,pi,()=>{
+    B(0,0,0,2.011,.609,.107,'wellSteel')
+    V(0,0,.062,1.967,.563,'entryGlow')
+    for(let s of [-1,1])B(.854*s,.813,0,.02,1.168,.031,'iron')
+   })
+  }
+  if(n===1){
+   use('accessDoor',.756,0,-6.663)
+   B(-.825,1.509,-6.675,1.282,1.469,.139,'oak')
+   V(-.825,1.508,-6.589,1.186,1.371,'examSheet')
+   V(-1.423,1.51,-6.58,.291,.404,'notice')
+   use('clock',-.817,2.553,-6.624)
+  }
+  if(n===2){
+   use('accessDoor',0,0,-6.689)
+   use('bench',.16,0,-6.218)
+   V(-1.27,1.591,-6.72,.694,1.164,'poster')
+   V(1.207,1.628,-6.706,.49,.742,'notice')
+  }
+  if(n===3||n===5){
+   // A glazed reading bay with enough depth for the sleeper to sit behind it.
+   B(0,.224,-5.554,3.46,.448,.198,'pine')
+   frame(0,1.525,-5.543,3.426,2.228,.087,.095,'wellSteel')
+   for(let x of [-1.232,1.232])B(x,1.525,-5.544,.035,2.127,.061,'metal')
+   B(0,2.188,-5.551,3.41,.035,.061,'wellSteel')
+   B(0,1.486,-5.539,3.39,2.165,.009,'glass')
+   use('desk',0,0,-5.929)
+   use('chair',0,0,-6.478)
+   flat(.208,.795,-5.936,.285,.321,'pap')
+   B(-.467,1.13,-5.942,.021,.66,.021,'brass')
+   B(-.467,1.42,-5.942,.386,.144,.188,'pine')
+   B(-.467,1.346,-5.942,.324,.044,.132,'nightgold')
+   for(let x of [-1.411,1.411]){use('vaultRack',x,0,-6.716);use('shelfStock',x,0,-6.716)}
+   V(.851,2.399,-5.512,1.227,.365,'stackHush')
+  }
+  if(n===4)B(0,1.456,-6.732,3.468,2.703,.115,'pine')
+  if(n>0){
+   // Feet, shelving and the railing catch the fluorescent light unevenly.
+   shade(0,-6.524,6.54,1.411,.012,'soft')
+   for(let j of [-1,1]){
+    shade(2.986*j,-5.214,.743,4.78,.011,'soft')
+    if(n>=3&&n!==6)A(3.011*j,1.869,-4.53,-j*pi/2,()=>{
+     V(0,0,0,.426,.611,n===4?'notice':n===5?'examSheet':'paper')
+     B(0,.307,.005,.157,.042,.01,'tubing')
+    })
+   }
+  }
+  if(n===6){
+   use('accessDoor',0,0,-6.562)
+   for(let j of [-1,1]){V(j*1.183,1.47,-6.766,1.22,2.694,'seep');use('hydrant',j*1.087,0,-6.38)}
+   flat(0,.021,-4.901,5.96,3.775,'waterMark')
+  }
+  if(n===7||n===8){
+   for(let k=-1;k<=1;k++){
+    if(n===8&&k<1)continue
+    use('vaultRack',k*1.66,0,-6.521)
+    if(n===8)use('shelfStock',k*1.66,0,-6.521)
+   }
+  }
+ },0,y,0,angle,{storey:n})
 }
-readingCluster(3.749,-2.99,0);readingCluster(-3.742,-4.21,1)
-readingCluster(3.78,-11.04,2)
-readingCluster(-3.68,-16.78,3);readingCluster(3.91,-16.78,4)
-make('readingShell',()=>{
- B(0,-.102,-8.95,17.18,.2,22.24,'bookFloor')
- B(0,4.409,-8.95,17.18,.226,22.24,'wall')
- B(0,2.158,2.079,17.172,4.38,.194,'ash')
- for(let s of [-1,1]){
- B(s*8.49,2.138,-8.956,.19,4.361,22.25,'wall')
- B(s*1.277,2.071,1.951,.565,4.13,.126,'birch')
- for(let i=0;i<4;i++){
- let z=-1.07-i*5.138
- R([s*5.967,0,z],[s*5.967,4.29,z],.31,'coolstone',13)
- R([s*5.967,0,z],[s*5.967,.189,z],.319,'iron',13)}
- use('door',s*.582,0,1.91,pi)
- }
- use('returnSign',0,2.76,1.694,pi)
- for(let i=0;i<11;i++){
- let z=1.477-i*2.104
- B(0,4.13,z,17,.352,.151,'wall')
- for(let j=-3;j<=3;j++)if((i+Math.abs(j))%3!==0){
- B(j*2.1,4.223,z-.983,.234,.09,1.497,'metal')
- B(j*2.1,4.169,z-.983,.201,.022,1.439,i%4===0&&j%2===0?'alloy':'lamp')}}
- for(let i=-4;i<=4;i++)B(i*2.1,4.126,-8.9,.17,.365,22,'wall')
- for(let s of [-1,1]){
- for(let i=0;i<9;i++)B(s*(1.53+i*.095),3.96,-8.9,.068,.235,22,'birch')
- }
- B(0,.331,-19.792,17.14,.702,.221,'birch')
- B(0,.71,-19.645,17.132,.068,.625,'birch')
- for(let j=-5;j<=5;j++){
- let x=j*1.558;frame(x,2.287,-19.83,1.576,3.22,.048,.18,'iron')
- B(x,2.84,-19.768,1.542,.043,.082,'metal')
- V(x,2.278,-19.835,1.496,3.126,'glass')}
- V(0,2.71,-37,52,24,'city')
- for(let i=-4;i<=4;i++)V(i*3.93,-.217,-25+rand()*2,7,8,'moss')
- V(0,1.86,-33,21,3.8,'pic')
- B(0,2.977,-6.72,3.072,.893,.122,'iron')
- for(let i of [-1,1])B(1.207*i,3.756,-6.72,.024,1.116,.03,'dark')
- V(0,2.978,-6.654,2.993,.853,'libGlow')
- A(0,2.977,-6.789,pi,()=>V(0,0,0,2.84,.67,'readingHall'))
- for(let i of [-1,1]){
- B(i*1.53,2.648,-7.775,.294,.238,.096,'dark');B(i*1.53,2.669,-7.953,.064,.06,.602,'dark')
- V(i*1.53,2.654,-7.723,.277,.21,'quiet')}
- B(0,3.75,-14.37,.047,1.132,.04,'dark');use('clock',0,3.05,-14.37)
-})
-geo('loosePage',()=>{
- sheet([-.129,-.084,.038],[.12,-.092,.032],[.126,.025,-.007],[-.126,.035,-.017],'pap')
- sheet([-.126,.035,-.017],[.126,.025,-.007],[.124,.194,.018],[-.126,.197,.036],'pap')
-})
-const leaflets=[]
-for(let i=0;i<43;i++)leaflets.push(putObj('loosePage',0,0,0,0,{odd:true,seed:rand()*TAU,startY:rand()*3.399,depth:-3.38-rand()*10.27,width:.43+rand()*.93}))
 
+// Keep the following scenes on their existing procedural texture sequence.
+seed=4041356919
 
 // East gate. Swept corners, glazed ridges, painted lintels and bridge lions.
 zone=3
@@ -1796,7 +1921,7 @@ putObj('corridorLights')
 const spots=[
  {name:'思源湖',en:'SIYUAN LAKE',time:'23:46',message:'水面上的倒影，比岸上多了五个人。',shots:[[0,2.189,5.915,-.046,-.077,.938],[-.56,1.742,1.754,.116,-.121,.981],[2.621,1.369,3.201,-.663,-.091,1.034]]},
  {name:'宿舍',en:'DORMITORY 416',time:'00:17',message:'四张床，六双脚。',shots:[[.027,1.419,.959,-.021,-.025,1.213],[.057,1.203,-.916,-.865,-.141,1.073],[.057,1.52,-5.854,pi-.029,-.083,1.119]]},
- {name:'图书馆',en:'BAO YUGANG LIBRARY',time:'01:03',message:'这些书页一直在往上落。',shots:[[.33,1.53,1.3,-.066,-.062,1.028],[1.028,1.433,-1.372,.999,-.155,1.151],[-.155,1.523,-13.481,-.312,-.109,1.164]]},
+ {name:'地下书库',en:'CLOSED STACKS',time:'21:55',message:'不要吵醒他',shots:[[.33,1.53,1.3,-.066,-.062,1.028],[1.028,1.433,-1.372,.999,-.155,1.151],[-.155,1.523,-13.481,-.312,-.109,1.164]]},
  {name:'庙门',en:'EAST GATE',time:'02:41',message:'门后又是同一扇门。',shots:[[-.23,1.58,3.37,.008,.193,.937],[-3.87,1.52,-6.705,.498,.272,1.242],[.116,1.54,-10.634,-.02,.199,1.207]]},
  {name:'上院',en:'SHANG YUAN',time:'03:58',message:'有人在室内打伞。',shots:[[.235,1.56,-.726,-.104,-.051,1.116],[-.27,1.466,-5.173,.225,-.062,1.121],[-2.986,1.529,-2.51,-.866,-.136,1.163]]}
 ]
@@ -2065,7 +2190,7 @@ function tableau(t,normal=false){
  if(loc===1){fan.angle=t*1.36;sleeper.hidden=true;darkRoom(t)}
  if(loc===6)waterway(t)
  placeTags()
- if(loc===2)poseStacks(t)
+ if(loc===2)poseVault(t)
  if(loc===3){
  for(let a of [...gateLanterns,...watchdog])a.key=gate.signal==='go'||gate.signal==='wait'?'darkFestival':'festival'
  bridgeWatcher.hidden=gate.signal==='go'||gate.signal==='wait'
@@ -2455,7 +2580,7 @@ make('tripodMark',()=>{
 let labelLocations=[
  [0,1.091,.542,-6.159,.18,0],
  [6,0,.581,-1.428,.116,0],
- [2,-1.121,1.304,-1.893,.129,.04],
+ [2,-.968,.831,3.017,.174,-.224],
  [5,-1.092,1.933,.153,.113,0],
  [4,-1.554,1.609,.119,.214,.08],
  [3,2.91,1.019,-2.18,.231,0],
@@ -3041,41 +3166,8 @@ const cassette=make('archiveTape',()=>{
   for(let j of [-1,1])R([s*.198,j*.092,.035],[s*.198,j*.092,.04],.007,'brass',7)
  }
  V(0,-.069,.031,.346,.081,'cassetteLabel')
-},0,.905,.411,0,{pitchX:-pi/2})
-// Each desk is the same distance apart. Only one head and one lit lamp.
-const rowsOfDesks=[]
-geo('privateSeat',()=>{
- B(0,.764,0,2.39,.079,.696,'birch')
- B(0,.644,.276,2.302,.171,.034,'oak')
- for(const s of [-1,1]){
-  B(s*1.044,.371,.03,.054,.723,.606,'iron')
-  B(s*1.044,.037,.03,.147,.048,.661,'brass')
- }
- B(-.064,.81,.019,.581,.013,.296,'white')
- B(-.064,.817,.019,.007,.005,.295,'iron')
- B(-.746,.824,-.089,.304,.044,.212,'jade')
- B(-.735,.862,-.075,.28,.032,.192,'oak')
- B(-.758,.9,-.07,.299,.045,.18,'white')
- shade(0,0,3.01,1.53,.014)
-})
-for(let i=0;i<7;i++){
- const z=-2.05-i*1.87,k='seat'+i
- putObj('privateSeat',0,0,z)
- putObj('deskChair',-.03,0,z-.616,pi)
- map(k,'#113f3b',(g,r,t)=>{
-  r(8,12,496,488,'#d9bd84');r(15,31,482,450,'#163d39')
-  g.scale(1,2.04);t('0'+(i+1),256,132,196,'#f8e8be','Arial',700)
- },1)
- make('seatNo'+i,()=>{
-  B(0,.922,0,.436,.236,.034,'brass');V(0,.922,.02,.425,.224,k)
- },-.723,0,z+.217)
- rowsOfDesks.push({z,lamp:putObj('bankLamp0',.68,.804,z+.097)})
-}
-make('shelfCard',()=>{
- B(-1.12,1.197,-1.984,.054,.79,.072,'brass')
- B(-1.12,1.307,-1.933,.19,.252,.043,'iron')
-})
-const tiredReader=make('tiredReader',()=>{
+},1.659,-8*stairH+.977,5.549,pi,{pitchX:-.32,storey:8})
+geo('tiredReader',()=>{
  const wool='#853423',hem='#b0533f'
  for(const s of [-1,1]){
   R([s*.149,.491,-.56],[s*.174,.511,-.094],.097,'iron')
@@ -3093,7 +3185,7 @@ const tiredReader=make('tiredReader',()=>{
  }
  shade(0,.12,.82,.497,.824)
 })
-const readerFace=make('readerFace',()=>{
+geo('readerFace',()=>{
  ball(0,0,-.017,.191,.201,.168,'#111318',18,14)
  ball(0,-.028,.059,.142,.17,.133,'silt',20,12)
  for(let s of [-1,1]){
@@ -3107,58 +3199,155 @@ const readerFace=make('readerFace',()=>{
   R([x,.046,.188-.068*Math.abs(i)/7],[x-.026,.009-.013*Math.abs(i)+.017*Math.sin(i*3.6)-(Math.abs(i)>4?.198:0),.21-Math.abs(x)*.45],.027,'#13161b',7,.004)
  }
 })
-make('tapeDeck',()=>{
- B(0,.762,.337,2.48,.104,.968,'birch')
- for(let d of [-1,1])B(d*1.09,.396,.234,.096,.729,.724,'iron')
- B(0,.853,.403,.684,.078,.5,'iron')
- B(0,.892,.403,.65,.013,.454,'#4b5553')
- B(0,.904,.41,.483,.014,.308,'obsidian')
- for(let i=-3;i<=3;i++)if(i!==-2)B(.053*i,.915,.599,.046,.025,.066,'coolstone')
- for(let side of [-1,1]){
-  B(.21*side,.914,.584,.019,.016,.093,'#262e31')
-  B(.237*side,.912,.583,.006,.01,.097,'#999b87')
+// Documentary gear and the two versions of each landing.
+const copyAt=(key,n,x,y,z,a=0,opts={})=>putObj(key,...vaultSpot(n,x,y,z),vaultAngle(n)+a,{storey:n,...opts})
+const sleepingBays=[3,5].map(n=>[copyAt('tiredReader',n,0,0,-5.999),copyAt('readerFace',n,0,1.159,-5.88,0,{pitchX:1.46})])
+geo('stackReader',()=>{use('body2',0,0,0);use('head0',0,1.609,0)})
+const standingReader=copyAt('stackReader',5,.289,0,-6.395,pi)
+geo('lostBag',()=>{
+ B(0,.275,0,.448,.465,.242,'oxblood')
+ B(0,.215,.161,.379,.254,.129,'wool')
+ B(0,.306,.224,.38,.018,.021,'brass')
+ B(0,.372,.13,.379,.017,.031,'oak')
+ B(.075,.199,.228,.157,.078,.016,'white')
+ for(let s of [-1,1]){
+  B(.081*s,.53,0,.033,.111,.04,'iron')
+  R([s*.169,.413,-.099],[s*.251,.01,-.205],.037,'iron',6)
  }
- B(0,.817,.406,1.11,.007,.751,'#354344')
- for(let j=0;j<11;j++)B(-.416,.824,.178+j*.044,.041,.005,.002,'brass')
- for(let j=0;j<7;j++)B(.288,.911,.276+.029*j,.042,.013,.02,'obsidian')
- for(let i=0;i<14;i++)B(.28,.901,.262+.021*i,.054,.006,.012,'obsidian')
- for(let i=0;i<5;i++)B(-.28,.902,.254+.024*i,.042,.007,.009,i===4?'nightgold':'greenGlass')
- for(let j=0;j<3;j++)B(.708,.834+.04*j,.312,.481,.036,.351,j===1?'white':'jade')
- use('bankLamp1',-.737,.815,.12)
+ B(0,.581,0,.191,.031,.04,'iron')
+ shade(0,.089,1.07,.696,.004)
 })
-const rewindKey=make('rewindKey',()=>{
- B(0,0,0,.048,.029,.069,'#db3927')
- for(let k of [-1,1])tri([k*.009-.009,.015,0],[k*.009+.005,.015,.011],[k*.009+.005,.015,-.011],'eyemilk')
-},-.106,.921,.599)
-const needles=Array.from({length:7},(_,i)=>make('flicker'+i,()=>{
- B(.288,.92,.276+.029*i,.037,.004,.012,i<4?'exit':i<6?'amber':'ledRed')
-}))
-geo('tapeWheel',()=>{
- R([0,-.006,0],[0,-.003,0],.049,'#443733',22)
- R([0,-.004,0],[0,-.001,0],.034,'#0b1218',16)
- for(let i=0;i<3;i++)A(0,0,0,i*TAU/3,()=>B(0,0,.016,.009,.003,.026,'white'))
- B(0,0,0,.014,.003,.014,'brass')
+const forgottenBag=copyAt('lostBag',2,-.552,.493,-6.132,.26)
+const namedVolumes=[-1,0,1].map(i=>copyAt('catalogued',7,i*1.66,0,-6.52))
+map('lostDP','#e4d4a8',(g,r,t,l)=>{
+ r(12,13,488,483,'#852018');r(18,18,476,473,'#e7dfc5')
+ t('寻 人 启 事',256,65,63,'#8b2819',song,800)
+ r(114,113,278,267,'#868378')
+ g.fillStyle='#142326';g.beginPath();g.arc(246,205,67,0,TAU);g.fill()
+ r(195,165,102,132,'#c6ab8b');r(185,156,115,46,'#241e1e')
+ g.fillStyle='#9c733e';g.beginPath();g.ellipse(256,379,131,89,0,pi,TAU);g.fill()
+ r(213,206,124,76,'#272628');r(236,193,33,17,'#101115')
+ for(let j=0;j<3;j++){g.fillStyle=['#120f0f','#817a75','#161c20'][j];g.beginPath();g.arc(283,242,38-6*j,0,TAU);g.fill()}
+ t('林 遥　/　影视系',256,420,48,'#4e2015',song,700)
+ t('最后出现　图书馆八楼',256,459,27,'#4c3728',hei,500)
+ for(let j=0;j<74;j++)l(112,117+j*3.5,392,117+j*3.5,1,'#05060659')
+},6)
+for(let k of ['lostDP','wanted'])geo('lostWall'+k,()=>{
+ for(let i=-2;i<=2;i++)for(let j=0;j<=2;j++){
+  const x=i*.633+.03*Math.sin(37*i+j),y=.677+j*.782+.06*Math.cos(13*j+i)
+  V(x,y,.014*(j+1),.611,.819,k)
+  B(x,y+.387,.014*(j+1)+.003,.177,.037,.008,'tubing')
+ }
 })
-const spool=[-.118,.118].map(x=>putObj('tapeWheel',x,.948,.383))
-function poseStacks(t){
- rowsOfDesks.forEach(({z,lamp},i)=>{
-  const occupied=i+1===cart.row
-  lamp.key=occupied?'bankLamp1':'bankLamp0'
-  if(occupied){
-   const near=clamp((5-cart.row)/4,0,1)
-   const alarm=cart.row===1?ease(cart.threat/cart.interval):0
-   const waking=.64*near+.36*alarm
-   tiredReader.pos=[.004,.004*Math.sin(t*2),z]
-   readerFace.pos=[.004+.017*Math.sin(t*2.1),1.153+.264*waking+.006*Math.sin(t*2.8),z+.139-.226*waking]
-   readerFace.pitchX=1.57-1.71*waking;readerFace.roll=-.24*near
-   readerFace.angle=.022*Math.cos(t*3.6)+.058*near
-  }
+const posters4=copyAt('lostWallwanted',4,0,0,-6.624)
+make('vaultTop',()=>{
+ // Top landing opens directly into the service car on the return trip.
+ B(-1.94,-.038,8.011,2.283,.074,2.291,'stairFloor')
+ for(let j of [-1,1]){
+  B(-1.94+j*1.119,1.27,7.965,.093,2.53,2.373,'metal')
+  B(-1.94+j*.873,1.232,6.87,.161,2.46,.37,'iron')
+  B(-1.94+j*.829,1.234,6.684,.063,2.43,.031,'alloy')
+  B(-1.94+j*1.02,1.019,8.01,.083,.066,2.26,'gold')
+ }
+ B(-1.94,1.24,9.123,2.236,2.562,.119,'brushed')
+ B(-1.94,2.552,7.972,2.232,.122,2.27,'metal')
+ B(-1.94,2.453,7.97,1.6,.081,1.38,'lamp')
+ B(-1.94,1.103,9.033,2.211,.046,.087,'gold')
+ B(-1.94,2.4,6.844,1.844,.149,.29,'iron')
+ A(-1.94,2.691,6.762,pi,()=>V(0,0,0,.686,.291,'panel8'))
+ A(-1.94,1.655,8.99,pi,()=>V(0,0,0,.568,.792,'liftRules'))
+ A(-.818,1.268,6.831,pi,()=>{
+  B(0,0,0,.109,.238,.055,'metal')
+  B(0,0,.03,.047,.046,.018,'nightgold')
  })
- spool[0].angle=cart.turns*(.62+.83*cart.progress)
- spool[1].angle=cart.turns*(1.45-.83*cart.progress)
- rewindKey.pos[1]=.921-.014*ease(cart.down)
- for(let i=0;i<7;i++)needles[i].hidden=cart.down<.6||i>=2+(7-cart.row)*.78+Math.sin(t*15)*1.36
-}
+},0,0,0,0,{storey:0})
+geo('wellDoor',()=>{
+ B(0,1.162,0,.799,2.324,.077,'brushed')
+ B(0,1.161,-.04,.007,2.316,.006,'wellSteel')
+})
+const stackDoors=[-1,1].map(s=>putObj('wellDoor',-1.94+s*.4,0,6.923,0,{storey:0}))
+const mountPoint=[-.956,1.585,3.83]
+make('abandonedTripod',()=>{
+ for(let k=0;k<3;k++){
+  const x=Math.cos(k*TAU/3)*.4,z=Math.sin(k*TAU/3)*.4
+  R([0,1.244,0],[x,.016,z],.026,'iron',7)
+  R([x*.38,.777,z*.38],[x*.856,.169,z*.856],.019,'alloy',7)
+  R([0,.683,0],[x*.52,.603,z*.52],.013,'wellSteel',5)
+ }
+ R([0,.606,0],[0,1.448,0],.032,'alloy',8)
+ B(0,1.447,0,.193,.057,.176,'dark')
+ R([0,1.411,0],[-.144,1.328,.244],.017,'dark',6)
+ A(0,1.126,0,-.451,()=>{
+  B(0,0,.078,.473,.16,.015,'pine')
+  V(0,0,.089,.468,.155,'nameGlow')
+ })
+ shade(0,0,1.199,1.076)
+},mountPoint[0],0,mountPoint[2],0,{storey:0})
+geo('archiveCamera',()=>{
+ B(0,0,0,.268,.192,.307,'obsidian')
+ B(0,.116,0,.114,.047,.129,'dark')
+ B(0,.139,.014,.212,.031,.25,'iron')
+ B(-.169,.006,-.028,.092,.168,.227,'iron')
+ B(0,0,-.161,.189,.114,.017,'enamel')
+ B(.104,.066,-.165,.026,.024,.009,'vermilion')
+ for(let i=0;i<5;i++)R([0,.006,.127+.032*i],[0,.006,.16+.032*i],i===4?.122:.101,i===1?'metal':'obsidian',12)
+ R([0,.006,.29],[0,.006,.297],.093,'enamel',14)
+ R([0,.006,.297],[0,.006,.299],.074,'dark',14)
+ B(-.098,.078,.16,.028,.026,.018,'vermilion')
+})
+const wanderingLens=putObj('archiveCamera',...mountPoint,pi)
+make('lastScreen',()=>{
+ B(0,.795,.143,1.82,.087,1.082,'oak')
+ for(let s of [-1,1])B(s*.81,.402,.088,.088,.802,.867,'iron')
+ B(0,1.293,0,1.306,.916,.748,'#22242a')
+ B(0,1.321,.355,1.263,.788,.102,'#403d37')
+ frame(-.053,1.328,.412,1.083,.724,.052,.05,'dark')
+ V(-.053,1.328,.423,1.027,.67,'vhsScreen')
+ B(.544,1.023,.415,.044,.021,.017,'vermilion')
+ for(let j=0;j<10;j++)B(.544,1.189+j*.024,.419,.078,.008,.01,'dark')
+ for(let h of [1.537,1.633])R([.545,h,.394],[.545,h,.451],.036,'iron',12)
+ for(let s of [-1,1])R([0,1.69,0],[s*.457,2.151,-.038],.009,'iron',5)
+ V(0,2.306,-.312,1.083,.424,'room416')
+ B(-.567,.879,.491,.421,.077,.223,'paper')
+ B(-.532,.966,.48,.364,.074,.213,'pine')
+ B(-.575,1.031,.521,.403,.074,.204,'birch')
+ B(.281,.851,.535,.46,.026,.213,'iron')
+ shade(0,.176,2.82,1.837)
+
+},1.94,-8*stairH,6.185,pi,{storey:8})
+// The live and recorded lenses film separate figures. Neither is drawn
+// over the player's own first-person view.
+const archivePlayer=makeWalker(),recordedPlayer=makeWalker(),climber=makeWalker()
+const filmCameras=[archivePlayer,recordedPlayer].map((a,j)=>{
+ const o=putObj('archiveCamera',0,0,0,0,{scale:.75})
+ for(let p of [...a.all,o])p.lens=j?'tv':'live'
+ return o
+})
+const lastPassenger=makeWalker()
+for(const o of lastPassenger.all)o.lens='live'
+const belowRail=putObj('body2')
+const belowFace=putObj('readerFace')
+geo('puddleStudent',()=>{use('body0',0,0,0);use('head0',0,1.613,0);use('archiveCamera',.078,1.302,.275)})
+const puddlePair=[-1,1].map((s,i)=>copyAt(i?'visitor':'puddleStudent',6,s*.469,.019,-5.948,.062,{onlyMirror:true}))
+// A set of wet soles passes the threshold. The person casting them can
+// only be seen by the entrance camera, in the same place at the same time.
+map('soleMarks','#000',(g,r,t,l)=>{
+ g.clearRect(0,0,S,S)
+ g.fillStyle='#162c32'
+ for(let [x,y,w,h] of [[229,134,121,128],[213,223,97,104],[284,271,56,96],[251,412,89,89]]){
+  g.beginPath();g.ellipse(x,y,w,h,-.07,0,TAU);g.fill()
+ }
+ for(let i=0;i<=20;i++){
+  g.clearRect(0,i*25,512,5)
+  for(let k=0;k<18;k++)g.clearRect(rand()*512,rand()*512,rand()*31,rand()*8)
+ }
+},0)
+MAT.wetSole=['soleMarks','c0cbcc',16]
+geo('traceOfFeet',()=>flat(0,.019,0,.237,.302,'wetSole'))
+const wetSoles=Array.from({length:5},(_,i)=>putObj('traceOfFeet',-1.501+.11*(i%2?1:-1),0,5.39+.469*i,pi,{storey:0}))
+
+// Keep the following scenes on their existing procedural texture sequence.
+seed=4005804748
 
 // One jetty, two clocks. Reflection-only objects use the lake's mirrored camera.
 zone=0
@@ -3523,7 +3712,7 @@ layout(location=0) in vec3 p; layout(location=1) in vec3 n;
 layout(location=2) in vec2 tex; layout(location=3) in float idx;
 layout(location=4) in vec3 tint; layout(location=5) in float kind;
 uniform vec4 obj; uniform vec3 cam,rgt,up,dir; uniform vec2 pr;
-uniform float flip,time,roll,pitchX,stretch;
+uniform float flip,time,roll,pitchX,stretch,wellPlane;
 out vec3 P,N,C;out vec2 UV;flat out float I,K;
 void main(){
  float c=cos(obj.w),s=sin(obj.w);mat3 m=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
@@ -3532,7 +3721,7 @@ void main(){
  P=m*tilt*bend*(p*stretch)+obj.xyz;N=m*tilt*bend*n;UV=tex;C=tint;I=idx;K=kind;
  if(K==14.)P.x+=sin(time*1.24+p.z*.4+p.x*.5)*.052*tex.y;
  if(K==12.)P+=normalize(cam-P)*.05;
- vec3 v=P;v.y*=flip;v-=cam;
+ vec3 v=P;v.y=v.y*flip+wellPlane*(1.-flip);v-=cam;
  float z=dot(v,dir);gl_Position=vec4(dot(v,rgt)*pr.x,dot(v,up)*pr.y,1.0004*z-.080016,z);
 }`,fs=`#version 300 es
 precision highp float;
@@ -3542,7 +3731,8 @@ uniform vec3 cam,dir,accent; uniform vec2 cropOrigin;
 uniform float flip,time,power,brightness,season,unreal,cloudTex;
 uniform int scene; uniform sampler2D monitor; uniform float screenLens, lampLevel;
 uniform vec2 beam;
-uniform float mood,litLamp;
+uniform float mood,wellPlane;
+uniform vec3 stacksInfo;
 uniform vec3 lakeAction;
 uniform vec4 railPulse;
 uniform vec2 res;
@@ -3641,9 +3831,9 @@ void main(){
  bool lake=scene==0||scene==7,room=scene==1,lib=scene==2,gate=scene==3,wing=scene==4;
  bool outd=lake||gate;
  air=lake?vec3(.102,.239,.31):gate?vec3(.118,.204,.285):vec3(.064,.134,.16);
- vec3 eye=cam;eye.y*=flip;vec3 V=eye-P;float dist=length(V);V/=max(.0001,dist);
+ vec3 eye=cam;eye.y=eye.y*flip+wellPlane*(1.-flip);vec3 V=eye-P;float dist=length(V);V/=max(.0001,dist);
  vec2 st=(gl_FragCoord.xy-cropOrigin)/res,screen=st-.5;
- if(flip<0.&&(K==2.||K==8.||K==10.||P.y<-.012&&K!=9.))discard;
+ if(flip<0.&&(K==2.||K==8.||K==10.||P.y<wellPlane+(lib?.028:-.012)&&K!=9.))discard;
  vec3 n=normalize(N);if(dot(V,n)<0.)n=-n;
  float x=P.x,y=P.y,z=P.z;
  float look=sat(dot(V,n)); float dang=dot(-V,dir);
@@ -3691,6 +3881,24 @@ void main(){
  vec4 tex=texture(atlas,vec3(UV,I));
  if((K==6.||K==14.||K==16.)&&tex.a<.36)discard;
  vec3 base=tex.rgb*C, color=base;float alpha=1.;
+ if(K==25.){
+  if(tex.a<.21)discard;
+  base=mix(vec3(.713,.681,.577),base,.12+tex.a*.49);
+  base*=.986+.19*(noiseAt(P.xy*.67,1.)-.5);
+ }
+ if(K==24.){
+  vec2 q=UV-.5;
+  vec2 uv=q*(1.+.107*dot(q,q))+.5;
+  if(max(abs(uv.x-.5),abs(uv.y-.5))>.497||stacksInfo.z>.1){frag=vec4(.025,.041,.038,1.);return;}
+  float fuzz=rnd(vec2(floor(uv.y*229.),floor(time*15.)));
+  uv.x+=.004*(fuzz-.5);
+  vec3 c=texture(mirror,vec2(uv.x,1.-uv.y)).rgb;
+  c=mix(vec3(dot(c,vec3(.23,.64,.13)))*vec3(.63,.966,.85),c,.34);
+  c*=.96+.099*sin(uv.y*882.);
+  c+=.076*fuzz+.073*exp(-abs(uv.y-fract(time*.294))*68.);
+  if(length((uv-vec2(.074,.082))*vec2(1.53,1.))<.023)c=vec3(1.,.097,.039);
+  frag=vec4(c*(1.21-.86*dot(q,q)),1.);return;
+ }
  if(K==22.){frag=vec4(tex.rgb*vec3(.79,.91,.995)+vec3(.02,.03,.04),1.);return;}
  if(K==21.){
   float ar=res.x/(1.77777778*res.y);
@@ -3707,7 +3915,7 @@ void main(){
  vec2 p=UV*2.-1.;float r=length(p);
  float b=(.28*exp(-r*3.5)+.60*exp(-r*14.)+.055*exp(-abs(p.y)*85.-abs(p.x)*3.5))*(1.-smoothstep(.58,1.,r));vec3 haloColor=C;
  if(gate&&mood>0.&&mood<.5&&C.r>.69&&C.g<.5)haloColor=vec3(1.,.67,.11);
- frag=vec4(haloColor*b*brightness*1.25,1.);return;}
+ frag=vec4(haloColor*b*brightness*1.25*(lib?stacksInfo.x:1.),1.);return;}
  if(K==9.)color=clouds(-V);
  else if(K==8.){
  float t=time*.014;
@@ -3813,27 +4021,53 @@ void main(){
   if(K==16.) light+=vec3(1.49,.57,.45);
  }
  if(lib){
- light=vec3(.079,.143,.188)*(.87+.14*n.y);
- vec3 w=vec3(x-grid(x,3.),2.49,-19.7);
- light+=vec3(.22,.51,.77)*dotlamp(w,n,3.6)*1.46;
- float cx=x-grid(x,4.2),cz=z-grid(z+3.,5.);
- float u=cz< -12.?.98:abs(cx)>3.9?.74:cz< -5.?.25:.63;
- light+=vec3(.446,.789,.89)*dotlamp(vec3(cx,3.84,cz),n,2.14)*u;
- vec3 rd=vec3(sign(x)*3.72,1.335,z-grid(z+4.,5.));
- float f=rd.z< -12.?1.46:rd.x<0.?.91:.74;
- light+=vec3(1.,.618,.297)*dotlamp(rd,n,.879)*4.43*f;
- light+=vec3(1.,.56,.26)*dotlamp(vec3(-1.68,2.7,-2.55),n,1.46)*1.06;
- light+=vec3(.26,.59,.69)*dotlamp(vec3(.72,1.89,-11.6),n,2.6);
- if(y<.45&&abs(x)>2.)light*=.67;
- if(y>3.96)light*=.644;
- light*=.67+.33*smoothstep(.0,.7,abs(x));
- if(unreal>.5&&abs(x)<1.4)light+=vec3(.142,.188,.23);
- if(unreal>.5&&y>3.4)light*=.61;
- light+=vec3(1.,.693,.40)*dotlamp(vec3(.52,1.56,litLamp+.168),n,.6)*2.6;
- light+=vec3(.96,.69,.41)*dotlamp(vec3(-.45,1.38,.39),n,.49)*1.08;
- light*=mix(vec3(.54,.624,.67),vec3(.54,.49,.46),smoothstep(-.57,.22,z));
- light+=vec3(.92,.69,.49)*dotlamp(vec3(.21,1.97,litLamp+.63),n,.78)*2.02;
- if(y<.846&&z>-.139)light*=vec3(.74,.88,.91);
+  // Fixtures follow the two alternating flights and their landing heights.
+  float below=smoothstep(5.1,24.,-y);
+  float damp=smoothstep(10.,23.,-y);
+  float nearEnd=smoothstep(1.85,4.52,abs(z));
+  float lampY=y-grid(y-2.8-(z>0.?0.:3.06),6.12);
+  float signZ=sign(z);
+  vec3 tube=mix(vec3(.559,.84,.876),vec3(.962,.425,.175),below);
+  vec3 lower=mix(vec3(.166,.336,.405),vec3(.556,.096,.032),damp);
+  if(stacksInfo.y>.5)tube=mix(tube,vec3(.59,.774,.85),.35);
+  light=vec3(.129,.19,.226)*(.84+.18*n.y)+vec3(.091,.022,.007)*below;
+  light+=tube*(1.76*dotlamp(vec3(0.,lampY,signZ*6.43),n,2.14)
+            +.98*dotlamp(vec3(sign(x)*2.28,lampY-.41,signZ*6.22),n,1.177));
+  float slope=-sign(x)*z*.53125;
+  float railY=y-grid(y-slope-(x<0.?-.31:-3.37),6.12);
+  light+=tube*1.24*dotlamp(vec3(sign(x)*2.83,railY-.04,1.723*sign(x)),n,1.716);
+  light+=lower*.72*fall((abs(x)-1.1)*1.12);
+  light+=vec3(.734,.539,.312)*(.45*nearEnd)*fall((abs(z)-5.42)*1.33);
+  light+=vec3(.183,.228,.22)*fall(dist*.457);
+  float stain=noiseAt(vec2((x+z)*.41,y*.16),2.6);
+  if(abs(n.y)<.25&&abs(x)>2.95)light*=.41+stain*.93;
+  if(abs(x)>2.86||abs(z)>6.51)light*=.86;
+  float archiveRed=smoothstep(16.2,22.42,-y);
+  light*=mix(vec3(.91,.931,.973),vec3(.941,.472,.436),archiveRed);
+  light+=vec3(.256,.041,.012)*fall((y+22.4)*.79);
+  light+=vec3(.302,.151,.037)*fall((y+7.7)*3.1)*fall((z+5.72)*2.2);
+  if(stacksInfo.y>.5)light*=vec3(.821,.941,1.063);
+  if(signZ>0.&&y< -13.4&&y> -19.5)light*=vec3(.691,.896,1.13);
+  if(y< -21.5)light+=vec3(.294,.769,1.)*dotlamp(vec3(1.858,-23.092,5.258),n,1.18);
+  if(y>0.&&z>6.44)light+=vec3(.66,.83,.774)*dotlamp(vec3(-1.94,2.48,7.976),n,1.41);
+  light+=vec3(.543,.376,.187)*dotlamp(vec3(-1.27,1.889,4.089),n,1.003);
+  // Local ambient occlusion at the wall, along the slab, and under the rail.
+  float surface=abs(grid(y+3.06*(z<0.?1.:0.),6.12));
+  float seam=min(abs(abs(x)-3.11),abs(abs(z)-6.81));
+  light*=1.-nearEnd*.54*exp(-3.54*surface-4.8*seam);
+  if(n.y>.65&&abs(z)<2.88){
+   light*=.42+.58*smoothstep(.0,.53,1.071-abs(abs(x)-1.96));
+   float tread=fract((z*sign(x)-.0)/.32);
+   light*=.57+.43*smoothstep(.0,.441,tread);
+   float bars=abs(grid(z+.37*abs(x),.32));
+   light*=1.-.191*exp(-bars*24.-abs(abs(x)-1.093)*2.27);
+  }
+  if(abs(z)>2.89&&n.y>.69&&x> -3.1&&x<3.1){
+   float border=abs(z)-2.89;
+   light*=1.-.39*exp(-border*2.27-abs(x)*.35);
+   float sharp=abs(grid(x-.31*border,.187));
+   light*=1.-.264*exp(-sharp*38.-border*2.45)*sat(3.41-abs(x)*2.68);
+  }
  }
  if(gate){
  float a=abs(x);
@@ -3850,7 +4084,7 @@ void main(){
  if(y>6.3&&y<7.24&&abs(z+17.3)<3.)light*=.65;
  if(mood>0.)light+=vec3(1.587,mood<.5?.80:.096,.014)*dotlamp(vec3(sign(x)*3.4,1.213,z-grid(z+1.91,4.282)),n,2.194)*mood;
  }
- if(lib&&P.z>cam.z-2.1&&P.y<1.25){light+=vec3(.92,.72,.49)*(.4+.62*max(0.,n.y));}
+ if(lib)light+=vec3(.113,.119,.114)*(1.+.63*max(0.,n.y))*fall(dist*.265);
  if(wing){
  float bay=floor(-z*.2),side=1.-smoothstep(-2.4,-2.05,x);
  vec3 lpos=vec3(side>.5?(x<-5.5?-6.9:-4.1):0.,3.16,-(bay+.5)*5.);
@@ -3871,7 +4105,11 @@ void main(){
  vec2 off=vec2(w1*.003,(tex.r-.51)*.023+w1*.018);
  vec3 ref=reflected(st+off,vec2(.001,.0046));
  float wet=outd?(.72+sat(w1*5.+.32)*.45):.52;
- color=color*(outd?.76:.94)+ref*wet*(.14+.56*pow(1.-look,1.8));
+ if(lib){
+  float ripple=sin(time*4.87+length(P.xz-vec2(-1.49,5.12))*42.)*.003;
+  ref=reflected(st+vec2(.005*w1,ripple+w1*.037),vec2(.001,.002));
+  color=color*vec3(.114,.211,.235)+ref*.82+vec3(.012,.044,.058);
+ }else color=color*(outd?.76:.94)+ref*wet*(.14+.56*pow(1.-look,1.8));
  }
  if(K==1.)color=vec3(.89,1.,.906)*1.03;
  if(K==3.)color=tex.rgb*vec3(.87,1.38,1.);
@@ -3912,6 +4150,21 @@ float fog=1.-exp(-(lake?.0044:gate?.008:room?.016:lib?.025:.021)*dist);
  if(K==13.||K==11.)fog*=.64;
  if(lake||gate)fog+=.132*(1.-smoothstep(.0,3.2,y))*smoothstep(8.,32.,dist);
  color=mix(color,air,sat(fog)*.91);
+ if(lib){
+  float depth=smoothstep(1.,24.,-y);
+  if(K==1.)color=mix(vec3(.792,1.06,.981),vec3(1.155,.459,.174),depth);
+  float visibility=stacksInfo.x;
+  vec3 moon=vec3(.017,.032,.045)+vec3(.122,.223,.286)*base*fall(dist*.283);
+  moon+=vec3(.014,.033,.044)*fall((abs(x)-1.03)*.92);
+  if(K==11.||K==7.)moon+=color*.246;
+  if(K==13.)moon+=color*.098;
+  color=mix(moon,color,visibility);
+  color*=.96-.143*smoothstep(2.9,9.,dist);
+  if(stacksInfo.z<.5)color*=1.-.51*dot(screen,screen);
+  if(stacksInfo.z>.5){
+   color=mix(vec3(dot(color,vec3(.28,.58,.14)))*vec3(.828,1.08,.94),color,.429)+.021;
+  }
+ }
  if(wing&&mood>.001){
   float rel=grid(z+3.9,5.);
   vec3 ray=vec3(x,y-3.03,rel);
@@ -4006,7 +4259,8 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  f1('unlisted',k===5&&task.floor===404?1:0);
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
- gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',mood);f1('litLamp',k===2?-2.05-(cart.row-1)*1.87:-10)
+ gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',mood);f1('wellPlane',k===2?-6*stairH+.021:0)
+ f3('stacksInfo',[k===2?cart.fade:1,k===2&&cart.up?1:0,0])
  gl.uniform4f(idU('crossing'),k===6&&river.shadow?river.shadow.pass:0,k===6?river.from:1,k===6?river.course:0,k===6?river.distance:0)
  f1('boatX',k===6?river.x:0)
  const lampShot=k===0&&task.subject==='lamp'
@@ -4015,8 +4269,10 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  gl.uniform4f(idU('railPulse'),bed?1:0,bed?roomState.far:0,bed?roomState.near:0,bed?roomState.bend:0)
  let items=layerSets[k]
  gl.uniform2f(idU('cropOrigin'),0,0)
- function pass(b,crop=null){
- f1('flip',b?-1:1);gl.bindFramebuffer(gl.FRAMEBUFFER,b?fb:null);gl.bindTexture(tt,b?null:tex)
+ function pass(b,crop=null,lens=''){
+ const inWell=k===2,mirrorPass=b&&lens!=='tv'
+ const h=inWell?(lens?0:stairsAt(cart.s).h):0
+ f1('flip',mirrorPass?-1:1);gl.bindFramebuffer(gl.FRAMEBUFFER,b?fb:null);gl.bindTexture(tt,b?null:tex)
  let [ox,oy,w,H]=crop||[0,0,cv.width>>b,cv.height>>b]
  gl.viewport(ox,oy,w,H);gl.uniform2f(idU('res'),w,H);gl.uniform2f(idU('cropOrigin'),ox,oy)
  gl.clearColor(.054,.106,.144,1)
@@ -4026,27 +4282,42 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  if(j===2)gl.blendFunc(gl.ONE,gl.ONE)
  for(let item of items){
  if(item.hidden||(!crop&&item.rearOnly)||(b&&item.noMirror)||(!odd&&item.odd)||(odd&&item.plain)||(!b&&item.onlyMirror))continue
+ if(inWell){
+   if(item.lens&&item.lens!==lens||lens&&item===wanderingLens)continue
+   if(item.storey!=null&&Math.abs(item.storey-h)>(!lens&&cart.lean>.02?10:2.46))continue
+  }
  let {v,no,ng,nh}=buffers[item.key];if(j===1&&!ng||j===2&&!nh||!j&&!no)continue
  gl.bindVertexArray(v);f1('stretch',item.scale||1);f1('pitchX',item.pitchX||0);f1('roll',item.roll||0);gl.uniform4f(idU('obj'),...item.pos,item.angle||0);gl.drawArrays(gl.TRIANGLES,j===1?no:j===2?no+ng:0,j===1?ng:j===2?nh:no)
  }}
  gl.disable(gl.BLEND);gl.depthMask(true)}
- pass(1);pass(0);if(cinema)recordMonitor()
- // A second lens, on the same reader in the same room, tracks the moving seat.
- if(k===2){
-  const feed=$('rewindFeed')
-  feed.hidden=cart.down<=.43||!!finishState||reviewing||cinema
+ if(k!==2){
+  pass(1);pass(0);if(cinema)recordMonitor()
+ }else{
+  // B6 reflects in its own pool. Near 416 reuse the offscreen buffer for
+  // moving footage on the CRT. Neither extra lens can film its own output.
+  const feed=$('vaultLive')
+  feed.hidden=!cart.placed||!!finishState||reviewing||cinema||(!cart.up&&cart.s>8.7)
+  function extraView(shot,lens,aspect,type){
+   const right=norm(cross(shot.dir,[0,1,0]))
+   f3('cam',shot.eye);f3('rgt',right);f3('dir',shot.dir);f3('up',cross(right,shot.dir))
+   gl.uniform2f(idU('pr'),lens/aspect,lens)
+   f3('stacksInfo',[1,0,type]);f1('brightness',1.33)
+  }
+  if(cart.crt){
+   extraView(cart.crt,1.94,1.53,2)
+   pass(1,null,'tv')
+   f3('cam',cam);f3('rgt',h);f3('dir',d);f3('up',v)
+   gl.uniform2f(idU('pr'),a*cv.height/cv.width,a)
+   f3('stacksInfo',[cart.fade,cart.up?1:0,0]);f1('brightness',brightness)
+  }else if(Math.abs(stairsAt(cart.s).h-6)<1.66)pass(1)
+  pass(0)
   if(!feed.hidden){
    const box=feed.getBoundingClientRect(),sx=cv.width/innerWidth,sy=cv.height/innerHeight
    const rect=[Math.round(box.x*sx),Math.round(cv.height-box.bottom*sy),Math.round(box.width*sx),Math.round(box.height*sy)]
    if(rect[2]&&rect[3]){
     gl.enable(gl.SCISSOR_TEST);gl.scissor(...rect)
-    const target=rowsOfDesks[cart.row-1].z,eye=[-.058,1.71,-.391],focus=norm(sub([0,1.174,target],eye))
-    const right=norm(cross(focus,[0,1,0]))
-    f3('cam',eye);f3('rgt',right);f3('dir',focus);f3('up',cross(right,focus))
-    const lens=Math.hypot(target-eye[2],.536)/(.757-.249*(7-cart.row)/6)
-    gl.uniform2f(idU('pr'),lens*rect[3]/rect[2],lens)
-    f1('brightness',1.37)
-    pass(0,rect)
+    extraView(cart.live,1.47,rect[2]/rect[3],1)
+    pass(0,rect,'live')
     gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height)
    }
   }
@@ -4222,8 +4493,8 @@ function door(){
 
 // The same roll goes from the lake to the desk. One continuous ride, one wing.
 const route=[0,6,2,5,4,3,1]
-const halls=['思源湖','宿舍 416','图书馆','庙门','上院走廊','夜班电梯','三河口']
-const visits=['思源湖','龙舟夜渡','图书馆','夜班电梯','上院走廊','庙门','宿舍 416']
+const halls=['思源湖','宿舍 416','地下书库','庙门','上院走廊','夜班电梯','三河口']
+const visits=['思源湖','龙舟夜渡','地下书库','夜班电梯','上院走廊','庙门','宿舍 416']
 const clocks=['20:38','21:12','21:55','22:16','22:42','23:37','23:59']
 const nightRules=[
  '独自拍摄时，别随便回头。',
@@ -4240,13 +4511,13 @@ const nightRules=[
 const notes=[
  '我还没举起摄影机。',
  '黑影走了，船往哪边倒，就往反方向压。校名可以借。',
- '低头时他就换座。盯住他，他会坐回去。',
+ '灯灭的时候，我多走了一级台阶。他也多走了一级。',
  '等人跨过那道缝。按钮上没有四〇四。',
  '一间教室两扇门。那姑娘每天都从对面走来。',
  '黄灯我就松手了。它还数了半步。',
  '没戴红绳，或者伸出两只手，就把帘子拉上。'
 ]
-const levels=notes.map((note,i)=>({title:['湖边素材','跟船','旧录像带','下行','长镜头','返校','隔帘递物'][i],unit:['条','程','次','站','段','次','夜'][i],note}))
+const levels=notes.map((note,i)=>({title:['湖边素材','跟船','地下书库','下行','长镜头','返校','隔帘递物'][i],unit:['条','程','次','站','段','次','夜'][i],note}))
 const chooseOne=a=>a[Math.floor(Math.random()*a.length)]
 function shuffle(xs){
  const a=[...xs]
@@ -4352,7 +4623,7 @@ function home(){
  [0,2.25,5.74,-.012,-.127,.994],[0,1.479,-4.663,pi,-.009,1.115],[0,1.643,1.15,0,-.342,1.163],
  [0,1.58,3.37,0,.16,.98],[.045,1.552,-2.93,-.017,.012,1.12],[0,1.32,2.343,0,-.02,1.239],[0,1.688,.414,0,-.237,1.172]][loc]
  if(loc===3&&gate.started)z=3.37-gate.meters
- if(loc===2){y=1.61;({z,p,angle}=stackLens(0))}
+ if(loc===2){vaultCenter();vaultView();return}
  if(loc===4&&!task.run){z=wingState.entry?5.55:-1.22;a=0;p=0}
  if(loc===0){
   if(opening)a=-.087
@@ -4372,13 +4643,9 @@ function field(){
  if(loc===6&&pov.atBridge)w-=.73*pov.atBridge
  if(loc===1&&roomState.inBed)return Math.max(pov.angle,2*Math.atan(.291/aspect))
  if(loc===5&&task.floor===404)w-=.48*ease((cab.time-1.32)/.93)
- if(loc===2)w-=.47*ease(cart.down)
+ if(loc===2)w=cart.state==='tape'||cart.state==='turn'?1.065:1.131
  let angle=Math.max(pov.angle,Math.min(loc===2?2.185:1.94,2*Math.atan(w*.5/aspect)))
- if(loc===2&&aspect<.83)angle=Math.min(angle,2.18-.96*ease(cart.down))
  return zoom?Math.min(.665,angle*.65):angle
-}
-function freshCart(){
- return {progress:0,down:0,row:7,threat:0,watch:0,interval:1.31,turns:0}
 }
 function touchMode(){return navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||innerWidth<760}
 function noteID(){return task.run?'run':level}
@@ -4393,7 +4660,7 @@ function enterRound(lobby=false){
  $('bottom').hidden=false;$('black').style.opacity=0;$('evidence').replaceChildren();$('pulse').replaceChildren()
  $('hud').hidden=false;document.body.classList.remove('reading')
  gate={started:false,seconds:0,meters:0,signal:'wait',phase:0,limit:0}
- cart=freshCart();resetEvents()
+ cart=loc===2?newVault():{};resetEvents()
  task=lobby?{floor:1,lobby:true,id:0}:deck[round]
  if(task.riders)task={...task,riders:task.riders.map(g=>({...g}))}
  setTake()
@@ -4402,6 +4669,7 @@ function enterRound(lobby=false){
  for(let d of doors){d.want=d.open=0;moveDoor(d,0)}
  home();setupHUD();acoustics(loc)
  if(loc===5)cue('drag',.25)
+ if(loc===2)hear('小蕙　「B 机架在入口就好。」',4.3)
  tableau(elapsed);syncPanel();filmRecord();forcePaint=true
 }
 function panelButton(id,text,cls,act){
@@ -4439,8 +4707,7 @@ function setupHUD(){
   setInstruction('只接真人　·　按一次关门')
   panelButton('go','关门'+space,'major',shutCab)
  }else if(loc===2){
-  setInstruction('按住倒带机　·　松开抬头')
-  holdElement(panelButton('go','按住倒带'+space,'major'),moveHold)
+  vaultPanel()
  }else{
   holdElement(panelButton('go','按住前进'+space,'major'),moveHold)
  }
@@ -4448,6 +4715,7 @@ function setupHUD(){
 function inspectAt(x,y){
  if(frozen()||task.run||pickLabel(x,y)||loc===1)return
  if(loc===6)tapDrum(x,y)
+ if(loc===2)touchVault(x,y)
 
 }
 function failureRestart(){return !practice&&data.hard?0:level}
@@ -4590,7 +4858,7 @@ function syncPanel(){
  let live=!frozen()
  if(!finishState){
   if(loc===5)showCab()
-  if(loc===2)showStacks()
+  if(loc===2)showVault()
   if(loc===0)showLake()
   if(loc===4&&!task.run)$('stepCount').textContent=wingState.entry?'入口　00':pad2(round+1)+' / 08 段'
  }
@@ -4643,7 +4911,7 @@ function tick(dt){
  if(loc===0){advanceLake(dt);checkBehind()}
  if(loc===4)passAlong(dt)
  if(asideTime>0){asideTime=Math.max(0,asideTime-dt);jolt=data.soft?ease((.79-asideTime)/.24)*ease(asideTime/.29):0}
- if(loc===2)rewind(dt)
+ if(loc===2)walkVault(dt)
  if(loc===3)crossGate(dt)
  if(loc===4&&age>nextCreak){cue('drag',.12,-.6,.8);nextCreak=age+8.8}
 }
@@ -4651,7 +4919,7 @@ function drawWorld(angle){
  tableau(elapsed)
  if(loc===6&&pov.shotAngle!=null)angle=pov.shotAngle
  mood=task.run?ease((chase.intro-.13)/.86):loc===5&&task.floor===404?.87:loc===3?(gate.signal==='stop'?1:gate.signal==='warn'?.36:0):loc===5&&finishState&&!finishState.good?1:0
- let odd=loc===2||(task.id>0&&loc===4)
+ let odd=task.id>0&&loc===4
  render(loc,[pov.x,pov.y,pov.z],pov.a,pov.p,angle,elapsed,torch?1:0,odd,[1.22,1.18,1.14,1.13,1.09,1.15,1.14][loc])
 }
 function drawFrame(){
@@ -4738,8 +5006,8 @@ let opening=true,cinema=false,reviewing=false,unlocking=false,wantSound=true,cut
 const film=newRoll()
 const recorderLines=[
  '龙舟队长　「拍完湖景就来码头吧。今晚这趟夜训，给你留了个机位。」',
- '龙舟队长　「小蕙借的那盘旧带子，我放在图书馆八楼的倒带机里了。」',
- '小蕙　「走廊那段洗掉了。坐电梯下来，去上院补条空镜吧。」',
+ '小蕙　「旧带子收进地下书库了。图书馆八楼有个楼梯，顺着往下走。」',
+ '小蕙　「你身后那位也去上院吗？正好，让他陪你补条走廊空镜。」',
  '小蕙　「我先回 416 剪片。上院的灯还亮着，你一个人能拍吗？」',
  '小蕙　「够了，别再拍了。从庙门绕回来，快。」',
  '小蕙　「我上床了。我的东西就隔着帘子递给我吧。」',
@@ -5259,7 +5527,7 @@ function drawEvents(){
 }
 function resetEffects(){
  $('aural').classList.remove('incoming')
- $('heel').hidden=$('rewindFeed').hidden=$('deskPin').hidden=true
+ $('heel').hidden=$('vaultLive').hidden=$('vaultLight').hidden=true
  $('tilt').disabled=false
  $('bridgeCall').classList.remove('asking')
  $('bridgeCall').hidden=$('aural').hidden=$('tapTrace').hidden=true
@@ -5612,7 +5880,7 @@ function setTake(){
  takeClock={time:0,played:0,ready:false,sounded:false}
  $('rule').textContent=''
  $('lakeTime').hidden=loc!==0||opening
- $('meterBox').hidden=![2,5].includes(loc)||!!task.lobby
+ $('meterBox').hidden=loc!==5||!!task.lobby
  $('meterBox').dataset.scene=loc
  $('meterBox').className=''
  $('meterBox').querySelector('i').style.width='0%'
@@ -5738,56 +6006,302 @@ function focusAhead(){
  if(loc===4&&!task.run){
   wingState.turn=null;pov.p=.002;pov.a=0;zoom=false;torch=false;$('restore').hidden=true;return
  }
+ if(loc===2){vaultCenter();vaultView();return}
  home()
 }
-// Keep the deck in reach with the reader visible, then lean forward over the reels.
-function stackLens(u){
- const tall=innerWidth/innerHeight<.83
- return {z:1.15+(tall?.263:.141)*(1-u),p:tall?-.182-.508*u:-.282-.365*u,angle:1.308-.524*u}
+
+// Signed distance along one stairwell. Walking back samples the same path in
+// reverse, including the two landings on either side of every flight.
+function stairsAt(distance){
+ const s=clamp(distance,0,vaultEnd),n=clamp(Math.floor((s-stairStart)/stairSpan),0,7)
+ const d=s-stairEdge(n),side=n%2?-1:1
+ const h=n+clamp(d/(2*stairZ),0,1),u=n===7?0:Math.max(0,(d-2*stairZ)/stairR)
+ const x=-side*stairR*Math.cos(u),z=side*(stairZ-Math.min(d,n===7?vaultEnd:2*stairZ)-stairR*Math.sin(u))
+ const yaw=n*pi+u
+ return {x,y:-stairH*h,z,yaw,h,n,u,s}
 }
-// Rewind only with the deck in view. A brief glance freezes his chair,
-// a sustained look sends it back. Rapid taps cannot erase the time spent looking away.
-function rewind(dt){
- const c=cart,down=pressing()
- c.down=clamp(c.down+(down?1:-1)*dt*2.54,0,1)
- const u=ease(c.down)
- Object.assign(pov,stackLens(u))
- if(down&&c.down>.73){
-  c.watch=0;c.progress+=dt/14.6;c.turns+=dt*9.6
-  if(age>=(c.next||0)){cue('motor',.12,.014,1.49);c.next=age+.59}
-  c.threat+=dt
-  if(c.threat>=c.interval){
-   if(c.row===1){resolveRound(false,'录音里，两个人一起抬了头。');return}
-   c.row--;c.threat=0;c.interval=c.row===1?1.12:1.04+Math.random()*.71
-   cue('drag',.36-c.row*.03,.33,.86+Math.random()*.17)
-   c.jump=age
-  }
-  if(c.progress>=1){c.progress=1;cue('latch',.43);resolveRound(true,'上院　／　空镜')}
- }else if(!down&&c.down<.28){
-  c.watch+=dt
-  if(c.watch>.46)c.threat=Math.max(0,c.threat-dt*2.46)
-  if(c.watch>.81&&c.row<7){
-   c.row++;c.jump=age;c.watch=.149;c.threat=0;c.interval=1.23+Math.random()*.44
-   cue('linen',.23,-.22,1.27)
-  }
+function vaultOutages(up){
+ const flights=up?[6,chooseOne([3,4]),chooseOne([1,2])]:[1,chooseOne([2,3]),chooseOne([5,6])]
+ return flights.map((n,i)=>({
+  at:stairEdge(n)+(up?5.73:.38)+(Math.random()-.5)*1.14,
+  warning:(i===0?1.63:1.34)+Math.random()*.23,
+  duration:2.32+Math.random()*.75,
+  guest:up?[1,2,chooseOne([0,1])][i]:[0,1,2][i]
+ }))
+}
+function newVault(){
+ return {s:0,state:'down',up:false,moving:false,walk:0,fade:1,queue:vaultOutages(false),event:null,
+  pan:0,tilt:0,lean:0,looking:false,glances:0,at:0,phase:0,
+  timeOnTape:0,live:null,crt:null,tapeOut:false,open:0,placed:false}
+}
+const vaultHeld=()=>pressing()||keys.has('KeyW')||keys.has('ArrowUp')
+const onStairs=()=>cart.state==='up'||cart.state==='down'
+function vaultCenter(){
+ cart.pan=cart.tilt=0;cart.looking=false;dragPoint=null;zoom=false
+ cv.classList.remove('dragging');$('restore').hidden=true
+}
+function peerDown(){
+ if(frozen()||!onStairs())return
+ const on=!cart.looking
+ vaultCenter();cart.looking=on
+ if(on){cart.counted=false;cue('linen',.155,-.38)}
+}
+function stageVault(name){
+ const c=cart
+ c.state=name;c.phase=0;c.moving=false
+ releaseKeys();vaultCenter()
+}
+function collectTape(){
+ const c=cart
+ if(frozen()||loc!==2)return
+ if(c.state==='tape'){
+  stageVault('turn')
+  c.tapeOut=true;c.timeOnTape=0
+  cue('latch',.32);cue('motor',.17,.21,.7)
+ }else if(c.state==='door'){
+  stageVault('close');cue('switch',.32)
  }
 }
-function showStacks(){
- const low=cart.down>.43
- gauge(low?'◀◀　倒带':cart.progress?'Ⅱ　暂停':'倒带机','00:'+pad2(Math.ceil(46*(1-cart.progress))),cart.progress,cart.row<3?'danger':cart.row<5?'amber':'')
- $('go').textContent=(pressing()?'松开抬头':'按住倒带')+(touchMode()?'':'　空格')
- $('liveRow').textContent='第 '+pad2(cart.row)+' 排'
- $('rewindFeed').classList.toggle('near',cart.row<3)
- $('rewindFeed').classList.toggle('jump',age-cart.jump<.19)
- const pin=$('deskPin'),p=aim([.035,1.651,rowsOfDesks[cart.row-1].z])
- pin.hidden=!p||cart.down>.06||!!finishState
- if(!pin.hidden){
-  pin.textContent='第 '+pad2(cart.row)+' 排'
-  pin.style.left=Math.min(innerWidth-46,p[0]+Math.max(95,Math.min(innerHeight*.252,innerWidth*.31)))+'px'
-  pin.style.top=Math.min(innerHeight*.44,p[1]-3)+'px'
-  pin.classList.toggle('near',cart.row<3)
+function touchVault(x,y){
+ if(cart.state!=='tape')return
+ const spot=aim(cassette.pos)
+ if(spot&&Math.abs(x-spot[0])<Math.max(31,spot[2]*.31)&&Math.abs(y-spot[1])<Math.max(29,spot[2]*.227))collectTape()
+}
+function vaultPanel(){
+ panelButton('lookWell','探身','',peerDown)
+ holdElement(panelButton('go','按住下楼','major'),down=>{
+  if(down&&!onStairs()){collectTape();return}
+  moveHold(down)
+ })
+ // Native keyboard activation for a focused action button.
+ $('go').onclick=e=>{if(!e.detail)collectTape()}
+}
+function showVault(){
+ const c=cart,m=touchMode(),walk=onStairs(),take=c.state==='tape',door=c.state==='door'
+ const button=$('go'),look=$('lookWell'),q=c.event
+ const different=(el,s)=>{if(el.textContent!==s)el.textContent=s}
+ $('meterBox').hidden=true
+ $('buttons').hidden=!(walk||take||door)
+ look.hidden=!walk
+ different(look,(c.looking?'收回':'探身')+(m?'':'　Q'))
+ look.setAttribute('aria-pressed',String(c.looking))
+ button.classList.toggle('on',walk&&vaultHeld())
+ different(button,walk?(c.up?'按住上楼':'按住下楼'):(take?'拿走录像带':'关门')+(m?'':'　空格'))
+ setInstruction(walk?(m?'按住行走　·　拖动环顾':'按住 W 行走　·　拖动环顾'):take?'上院　/　空镜':door?'8 F　·　2 号梯':'')
+ const warning=$('vaultLight')
+ warning.hidden=!q
+ if(q){
+  warning.classList.toggle('off',q.dark)
+  different(warning.querySelector('span'),q.dark?'灯灭了':'灯管闪烁')
  }
- $('go').classList.toggle('on',pressing())
+ const h=Math.ceil(stairsAt(c.s).h-.34)
+ different($('method'),(c.up?'↑　':'↓　')+storeys[clamp(h,0,8)])
+ $('vaultLive').classList.toggle('loose',c.up&&c.s<15)
+}
+function lampTick(dt){
+ const c=cart
+ let e=c.event
+ if(!e&&c.queue.length&&(c.up?c.s<=c.queue[0].at:c.s>=c.queue[0].at)){
+  let next=c.queue.shift()
+  e=c.event={...next,t:0,dark:false,exposed:0}
+  cue('switch',.33,-.44,.63)
+ }
+ if(!e)return
+ e.t+=dt
+ if(e.t<e.warning){
+  const t=e.t/e.warning
+  c.fade=1-.57*Math.pow(Math.sin(t*pi*2),4)-.29*ease((t-.78)/.22)
+  return
+ }
+ if(!e.dark){e.dark=true;cue('latch',.27,0,.64);e.start=c.s}
+ e.black=e.t-e.warning
+ if(e.black>=e.duration){
+  c.event=null;c.fade=1;cue('switch',.37,.38)
+  return
+ }
+ c.fade=.042+.3*ease((e.black-e.duration+.17)/.17)
+ if(e.black>.48&&e.black<e.duration-.15&&vaultHeld()){
+  e.exposed+=dt
+  if(e.exposed>.18){resolveRound(false,'灯灭以后，楼梯上还有脚步。');return}
+ }
+ if(e.guest&&e.black>.61&&!e.passed){e.passed=true;cue('step',.21,.43,.79)}
+ if(e.guest&&e.black>1.27&&!e.brushed){e.brushed=true;cue('linen',.28,-.66,.761)}
+}
+function walkVault(dt){
+ const c=cart
+ c.phase+=dt
+ if(c.tapeOut)c.timeOnTape+=dt
+ if(onStairs()){
+  const go=vaultHeld()
+  if(go&&c.looking)vaultCenter()
+  c.lean=clamp(c.lean+dt*(c.looking?1:-1)*2.03,0,1)
+  if(c.looking&&c.lean>.83&&!c.counted){c.glances++;c.counted=true;c.at=age}
+  if(go&&!dragPoint){
+   const decay=Math.exp(-dt*4.2)
+   c.pan*=decay;c.tilt*=decay
+   if(Math.abs(c.pan)+Math.abs(c.tilt)<.015)vaultCenter()
+  }
+  lampTick(dt)
+  if(finishState)return
+  c.moving=go&&!c.event?.dark&&c.lean<.01
+  if(c.moving){
+   const prev=c.s,step=stairsAt(prev),turn=step.u>0
+   const arc=c.up?pi-step.u:step.u
+   const speed=turn?3.31-1.34*Math.exp(-((arc-.784)**2)/.146):3.26
+   c.s=clamp(prev+dt*speed*(c.up?-1:1),0,vaultEnd)
+   c.walk+=Math.abs(c.s-prev)
+   steps(Math.abs(c.s-prev)*.944)
+   if(!c.placed){c.placed=true;cue('frame',.27,.58);$('vaultLive').hidden=false}
+   if(c.s>=vaultEnd&&!c.up){stageVault('tape');cue('motor',.17)}
+   if(c.s<=0&&c.up){stageVault('board');cue('latch',.36)}
+  }
+  if(c.up&&c.s<16&&!c.detach){c.detach=true;cue('motor',.27,.41,.78)}
+ }else if(c.state==='turn'){
+  if(c.phase>3.77){c.up=true;c.queue=vaultOutages(true);stageVault('up')}
+ }else if(c.state==='board'){
+  if(c.phase>2.68)stageVault('door')
+ }else if(c.state==='close'){
+  while((c.lastStep||0)<4&&c.phase>.41+.281*(c.lastStep||0)){
+   c.lastStep=(c.lastStep||0)+1;cue('step',.142+c.lastStep*.057,.49,.78)
+  }
+  if(c.phase>1.42&&!c.crossed){c.crossed=true;cue('linen',.33,.51)}
+  if(c.phase>2.29&&!c.shut){c.shut=true;cue('latch',.4)}
+  if(c.phase>2.96){resolveRound(true,'B 机　／　带子已取回');return}
+ }
+ vaultView()
+}
+function vaultView(){
+ const c=cart,r=stairsAt(c.s),t=c.phase
+ const b=matchMedia('(prefers-reduced-motion: reduce)').matches?0:.013
+ const incline=ease((r.s-.15)/2)*(1-ease((r.s-vaultEnd+2.6)/2.6))
+ const landing=Math.sin(r.u)**2
+ const turn=c.up?1:c.state==='turn'?ease((t-2.21)/1.53):0
+ const lift=c.state==='board'?ease((t-.26)/1.74):['close','door'].includes(c.state)?1:0
+ c.open=1-ease((c.s-1.7)/5.4)
+ if(!c.up)c.open=0
+ if(c.state==='close')c.open=1-ease((t-1.43)/.87)
+ const around=c.state==='board'?ease((t-1.37)/1.3):lift
+ const monitor=ease((r.s-vaultEnd+2.81)/2.81)*(1-turn)
+ let x=r.x,y=r.y+1.549+Math.sin(c.walk*6.33)*b,z=r.z+3.028*lift
+ let yaw=r.yaw+pi*turn+pi*around
+ let pitch=-.232+incline*(-.235+.733*turn)
+ pitch+=.135*(1-ease(c.s/2.12))*(1-turn)
+ pitch=pitch*(1-landing)+(-.078)*landing
+ pitch=pitch*(1-lift)-.098*lift
+ pitch+=.143*turn*(1-incline)*(1-lift)
+ pitch-=.014*monitor
+ if(r.u>0){
+  // Let the gaze linger on the bay before leading the turn toward the next flight.
+  const arc=c.up?pi-r.u:r.u
+  const focus=Math.abs(Math.sin(arc))**.85*(1-ease((arc-1.13)/1.34))
+  const gaze=ease((arc+.106)/.75)*(1-ease((arc-1.2)/.973))
+  yaw+=(c.up?1:-1)*.261*focus
+  const low=r.n===5
+  const interest=low?-.878:r.n===1?-.382:r.n===2||r.n===4?-.22:-.086
+  pitch+=gaze*(interest-pitch)
+ }
+ const lean=ease(c.lean)
+ if(lean>0){
+  const facingWell=Math.atan2(-x,z)
+  const offset=Math.atan2(Math.sin(facingWell-yaw),Math.cos(facingWell-yaw))
+  yaw+=offset*lean
+  x=x*(1-lean)+clamp(x*.166,-.39,.39)*lean
+  z=z*(1-lean)+clamp(z*.43,-1.57,1.57)*lean
+  pitch+=(-1.42-pitch)*lean
+ }
+ const baseFov=1.176-.157*monitor+.092*lean+.048*landing
+ Object.assign(pov,{x,y,z,a:yaw+c.pan,p:clamp(pitch+c.tilt,-1.513,1.345),angle:baseFov})
+}
+function setFigure(actor,point,back,step,moving,offset=0,hue=0){
+ const {x,y,z,yaw}=point
+ walkActor(actor,'ok',hue,x+Math.cos(yaw)*offset,z+Math.sin(yaw)*offset,(back?0:pi)-yaw,step,moving)
+ for(const o of actor.all)if(!o.hidden)o.pos[1]+=y
+ actor.shadow.hidden=true
+}
+function filmActor(rig,point,back,step,moving,prop){
+ setFigure(rig,point,back,step,moving)
+ const yaw=rig.body.angle
+ // The ochre sleeve and black camera also appear on the notices.
+ rig.arms[1].pitchX=-1.04;rig.arms[0].pitchX=-.85
+ prop.pos=plus(rig.body.pos,rot([.119,1.285,.388],yaw));prop.angle=yaw
+}
+function archiveAngles(c,t){
+ const board=c.state==='board',inside=['door','close'].includes(c.state)
+ const ride=inside?1:board?ease((c.phase-.26)/1.74):0
+ const player=stairsAt(c.s)
+ player.z+=ride*3.028
+ player.yaw+=pi*(inside?1:board?ease((c.phase-1.37)/1.3):0)
+ filmActor(archivePlayer,player,c.up,c.walk*3.9+ride*11,c.moving||board?1:0,filmCameras[0])
+ const follows=c.up?ease((16-c.s)/10):0
+ const dist=5.24*follows
+ const lift=stairsAt(dist)
+ const cross=ease((6.4-c.s)/5.5)*follows
+ let eye=plus(mountPoint,mul(sub([lift.x+.63,lift.y+1.642,lift.z],mountPoint),follows))
+ eye=plus(eye,mul(sub([-1.583,1.509,2.789],eye),cross))
+ const rush=c.state==='close'?ease(c.phase/1.373):0
+ eye[2]+=ride*1.86+2.699*rush
+ eye[1]+=(.051*Math.sin(t*5.17)+.029*Math.sin(t*8.23))*follows
+ const aimAt=[player.x,player.y+1.201,player.z]
+ const seek=c.up?ease((12-c.s)/3.6):0
+ let anchor=[-1.851,.082,.13]
+ let target=plus(anchor,mul(sub(aimAt,anchor),seek))
+ let dir=norm(sub(target,eye))
+ c.live={eye,dir}
+ wanderingLens.pos=eye
+ wanderingLens.angle=Math.atan2(dir[0],dir[2])
+ wanderingLens.pitchX=-Math.asin(dir[1])
+ // On the stairs only its live image gives away the second camera's motion.
+ wanderingLens.hidden=!!c.detach
+ const closing=c.state==='close'
+ const walkIn=closing?ease((c.phase-.076)/1.52):0
+ for(let i=0;i<wetSoles.length;i++)wetSoles[i].hidden=!closing||walkIn<.035+i*.209
+ if(closing&&c.phase>.026){
+  const x=-.519-.961*ease(walkIn*1.52),z=5.12+2.65*walkIn
+  setFigure(lastPassenger,{x,y:0,z,yaw:0},true,walkIn*15.62,1-ease((walkIn-.87)/.13),0,2)
+  lastPassenger.head.pitchX=.103
+  lastPassenger.head.angle=-.216-.62*ease((c.phase-1.427)/.76)
+ }else ghostOut(lastPassenger)
+ // Re-enact the first flight on the physical CRT even after the tape leaves it.
+ if(c.s>vaultEnd-10){
+  let d=c.tapeOut?2.18+2.18*c.timeOnTape:2.18
+  const rec=stairsAt(d)
+  filmActor(recordedPlayer,rec,false,d*5.18,c.tapeOut?1:.16,filmCameras[1])
+  const cam=[-1.137,2.48,4.88]
+  c.crt={eye:cam,dir:norm(sub([rec.x,rec.y+.866,rec.z],cam))}
+ }else c.crt=null
+}
+function poseVault(t){
+ const c=cart
+ for(let [i,[body,head]] of sleepingBays.entries()){
+  body.hidden=head.hidden=c.up
+  head.pos[1]=-(3+i*2)*stairH+1.13+.009*Math.sin(t*2.1)
+ }
+ standingReader.hidden=!c.up
+ forgottenBag.hidden=c.up
+ for(const book of namedVolumes)book.hidden=c.up
+ posters4.key=c.up?'lostWalllostDP':'lostWallwanted'
+ for(const p of puddlePair)p.hidden=!c.up
+ cassette.hidden=c.tapeOut
+ sceneTags[2].hidden=sceneTags[2].hidden||c.s>5.73||c.up
+ for(let [i,d] of stackDoors.entries())d.pos[0]=-stairR+(i*2-1)*(.4+.813*c.open)
+ archiveAngles(c,t)
+ const e=c.event
+ if(e?.dark&&e.guest){
+  const u=e.black/e.duration,travel=c.up?-1:1
+  const d=clamp(e.start+travel*(3.794-7.41*u),0,vaultEnd)
+  const step=stairsAt(d)
+  setFigure(climber,step,!c.up,d*4.81,1,data.soft?.51:.778,2)
+  climber.head.key=e.guest===2?'head3':'head0'
+  climber.head.angle+=travel*1.48*ease((u-.23)/.43)
+ }else ghostOut(climber)
+ belowRail.hidden=belowFace.hidden=c.lean<.29||c.glances<2||stairsAt(c.s).h>6.43
+ if(!belowRail.hidden){
+  const p=stairsAt(c.s),k=Math.ceil(p.h)+1,side=k%2?1:-1
+  const y=-stairH*(k+.5)
+  belowRail.pos=[side*1.211,y,.066];belowRail.angle=-side*pi/2
+  belowFace.pos=[side*.979,y+1.591,.043];belowFace.scale=1.089;belowFace.angle=-side*pi/2
+  belowFace.pitchX=c.glances>=3?-.051-1.314*ease((age-c.at)/.7):.499
+ }
 }
 
 // Pointer, touchscreen and keyboard all feed the same action functions.
@@ -5816,36 +6330,37 @@ cv.onpointerdown=e=>{
  dragPoint={x:e.clientX,y:e.clientY,a:pov.a,p:pov.p,id:e.pointerId,moved:false,touch:e.pointerType==='touch'}
  cv.setPointerCapture(e.pointerId);beamAt(e.clientX,e.clientY)
  if(loc===2){
-  const p=aim([0,.914,.406])
-  if(p&&Math.abs(e.clientX-p[0])<.352*p[2]&&Math.abs(e.clientY-p[1])<.218*p[2]){
-   dragPoint.rewind=true;moveHold(true)
-  }
+  if(!onStairs()||cart.looking)return
+  dragPoint.pan=cart.pan;dragPoint.tilt=cart.tilt
  }
 }
 cv.onpointermove=e=>{
  if(frozen())return
  let q=dragPoint;beamAt(e.clientX,e.clientY)
- if(!q||q.id!==e.pointerId||task.run||[1,2,3,5,6].includes(loc))return
+ if(!q||q.id!==e.pointerId||task.run||[1,3,5,6].includes(loc)||loc===2&&q.pan==null)return
  let dx=e.clientX-q.x,dy=e.clientY-q.y
  if(Math.hypot(dx,dy)<6&&!q.moved)return
  q.moved=true
  if(loc===1&&q.touch)return
  cv.classList.add('dragging');$('restore').hidden=false
  let v=field()/Math.max(240,innerHeight)*1.47
+ if(loc===2){
+  cart.pan=clamp(q.pan-dx*v,-pi,pi);cart.tilt=clamp(q.tilt+dy*v,-1.685,1.565)
+  vaultView();return
+ }
  pov.a=q.a-dx*v;pov.p=clamp(q.p+dy*v,-1.19,1.24)
  checkBehind()
  
 }
 cv.onpointerup=e=>{
  if(!dragPoint||dragPoint.id!==e.pointerId)return
- if(dragPoint.rewind){dragPoint=null;moveHold(false);return}
  let click=!dragPoint.moved,dragPointX=dragPoint.x;dragPoint=null;cv.classList.remove('dragging')
  if(task.run){if(Math.abs(e.clientX-dragPointX)>21)runLane(Math.sign(e.clientX-dragPointX));return}
  if(loc===6&&Math.abs(e.clientX-dragPointX)>18){nudgeBoat(Math.sign(e.clientX-dragPointX));return}
  if(click){beamAt(e.clientX,e.clientY);inspectAt(e.clientX,e.clientY)}
 }
-cv.onlostpointercapture=cv.onpointercancel=()=>{if(dragPoint?.rewind)moveHold(false);dragPoint=null;cv.classList.remove('dragging')}
-cv.oncontextmenu=e=>{e.preventDefault();if(!frozen()&&!task.run&&![1,2,3,5,6].includes(loc))focusAhead()}
+cv.onlostpointercapture=cv.onpointercancel=()=>{dragPoint=null;cv.classList.remove('dragging')}
+cv.oncontextmenu=e=>{e.preventDefault();if(!frozen()&&!task.run&&![1,3,5,6].includes(loc))focusAhead()}
 cv.addEventListener('wheel',e=>{
  e.preventDefault()
  if(cinema&&!cut.paused){cut.wheel=clamp((cut.wheel||0)-e.deltaY*.004,0,1);return}
@@ -5884,7 +6399,7 @@ $('sprintPractice').onclick=()=>beginPractice(4,true)
 for(let [i,k] of route.entries()){
  const b=document.createElement('button')
  b.dataset.page=pad2(i+1)
- b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','第七排 · 倒带','八站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
+ b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','下楼取带 · 原路返回','八站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
  b.onclick=()=>beginPractice(i);$('drills').appendChild(b)
 }
 addEventListener('keydown',e=>{
@@ -5915,6 +6430,10 @@ addEventListener('keydown',e=>{
   if(['Space','KeyW','ArrowUp'].includes(c))launchRun()
   return
  }
+ if(loc===2){
+  if(c==='KeyQ'){peerDown();return}
+  if((c==='Space'||c==='KeyE'||c==='Enter')&&!onStairs()){e.preventDefault();collectTape();return}
+ }
  keys.add(c)
  if(loc===0&&['Digit1','Digit2','Numpad1','Numpad2'].includes(c))judgeLake(c.endsWith('2'))
  if(loc===1){
@@ -5924,7 +6443,7 @@ addEventListener('keydown',e=>{
  if(loc===6&&c==='Space')toggleRow()
  if(loc===5&&c==='Space')shutCab()
  if(c==='KeyF')flashlight()
- if(c==='KeyC'&&![1,2,3,5,6].includes(loc))focusAhead()
+ if(c==='KeyC'&&![1,3,5,6].includes(loc))focusAhead()
  if(c==='KeyE'&&!task.run)door()
  if(c==='KeyQ'&&loc===4)turnWing()
  if(c==='KeyQ'&&loc===0){pov.a+=pi;checkBehind();$('restore').hidden=false}
