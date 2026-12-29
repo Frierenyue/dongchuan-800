@@ -326,14 +326,6 @@ body.reading #rear,body.reading #pressure{visibility:hidden}
 #meterBox[data-scene="2"]{bottom:auto;top:21%}
 #meterBox[data-scene="1"]{bottom:auto;top:21%}
 #meterBox[data-scene="5"]{bottom:16.5%;max-width:221px}
-#focusRing{color:#f0e6c4bd;position:absolute;top:50%;left:50%;width:clamp(69px,13.5vh,142px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid currentColor;border-radius:100%;box-shadow:inset 0 0 12px #0b0d1059,0 0 12px #0b0d1044}
-#focusRing b{position:absolute;inset:0;transform:rotate(var(--direction))}
-#focusRing b:after{content:'';position:absolute;top:50%;left:100%;width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translate(60%,-50%) rotate(45deg);box-shadow:1px -1px 1px #07101155}
-#focusRing i{position:absolute;inset:13%;border-radius:100%;border:1px dashed currentColor;opacity:.76}
-#focusRing:after{content:"";position:absolute;inset:calc(50% - 2px);border-radius:100%;background:currentColor}
-#focusRing.locked{color:#b9ffdf;box-shadow:0 0 0 3px #65b39061,inset 0 0 23px #79ffdd26}
-#focusRing.locked b{display:none}
-#focusRing.reverse{color:#ff7858}
 #hud .pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:100%;border:1px solid #ffdc96;box-shadow:0 0 0 3px #07121944,0 1px 16px #1118;color:#ffdc96;background:#04101593;font:13px var(--num)}
 #go.on,#walkOn:active{background:#d7b97b;color:#121718;border-color:#ffd287}
 #hud[data-take="4"] #doorTag{top:61%}
@@ -515,6 +507,52 @@ body.reading #tilt{visibility:hidden}
  #hud[data-take="2"] #aural{bottom:29%;font-size:14px}
 }
 
+
+
+/* The lake footage replays in place. The transport never labels a take as normal. */
+#lakeTime{position:absolute;left:var(--gutter);top:calc(var(--edge) + 106px);font:13px/1.35 var(--num);letter-spacing:.04em;color:#f2ebd7;text-shadow:0 1px 5px #000}
+#lakeTime>div{width:100%;height:2px;margin-top:6px;background:#d9e0d346}
+#lakeTime i{display:block;height:100%;background:#edd09b}
+#hud[data-take="0"] .tools button{min-width:148px;font-size:16px;letter-spacing:.05em;height:48px;color:#fff7e6;border-color:#ead8b899;background:#071417da}
+#hud[data-take="0"] .tools button:not(:disabled):hover{color:#191c1a;background:#ffedcd}
+#hud[data-take="0"] .tools button:disabled{opacity:.56}
+#hud[data-take="0"] #dropClip:not(:disabled){border-color:#d79e85;color:#ffd6c4}
+#hud[data-take="0"] #dropClip:not(:disabled):hover{color:#30231c}
+#hud[data-take="0"] #restore{background:#081213c4}
+body.reading :is(#lakeTime,#nightLine,#railSound){visibility:hidden}
+#railSound{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.railHit{position:absolute;transform:translate(-50%,-72%);font:600 23px var(--serif);text-shadow:0 1px 6px #090e14,0 0 9px #19140d;color:#fff2d1}
+.railHit.distant{font-size:19px}
+.railHit:before,.railHit:after{content:"";position:absolute;left:50%;top:56%;width:3.4em;height:3.4em;border:1px solid #ffefc5c7;border-radius:100%;transform:translate(-50%,-50%) scale(var(--wave));box-shadow:0 0 10px #ffc1776b}
+.railHit:after{width:2.5em;height:2.5em;opacity:.58}
+#nightLine{position:absolute;left:50%;width:max-content;max-width:90vw;top:23%;transform:translateX(-50%);padding:4px 13px;color:#fffbed;text-shadow:0 1px 4px #06080b,0 0 9px #080e11,0 0 21px #050304;font:500 clamp(17px,2vw,23px)/1.61 var(--serif);letter-spacing:.05em}
+#answerRail{min-width:166px;position:relative;overflow:hidden;font-size:16px;letter-spacing:.05em}
+#answerRail:disabled{opacity:.91;color:#cfcfc8;background:#041112a3;border-color:#b3bcb53b}
+#answerRail i{background:#a2462f;height:4px;position:absolute;inset:auto 0 0;transform-origin:0 50%;pointer-events:none}
+@media(max-width:740px) and (orientation:portrait){
+ #lakeTime{top:calc(var(--edge) + 78px);font-size:12px}
+ #hud[data-take="0"] .tools button{font-size:16px;min-width:0;flex:1}
+ #hud:is([data-take="0"],[data-take="1"]) #buttons{width:100%;display:flex;flex-wrap:nowrap}
+ #hud[data-take="0"] #rule:not(:empty){display:none!important}
+ #hud[data-take="0"] .tools{margin-top:8px}
+ #hud[data-take="0"] h1{font-size:24px}
+ #hud[data-take="1"] #answerRail{min-width:0;flex:1}
+ #hud[data-take="1"] #clockRoom{top:calc(var(--edge) + 57px);font-size:17px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #lakeTime{top:calc(var(--edge) + 78px);font-size:11px}
+ #hud[data-take="0"] .tools button{min-width:0;padding-inline:12px;height:40px;font-size:14px}
+ #hud[data-take="0"] #rule:not(:empty){display:none!important}
+ #hud[data-take="1"] #clockRoom{left:var(--gutter);top:18%;font-size:15px;transform:none}
+ #nightLine{top:27%;font-size:17px}
+ #hud[data-take="1"] #answerRail{height:43px}
+}
+@media(max-height:660px) and (orientation:portrait){
+ #hud[data-take="1"] #rule:not(:empty){display:none!important}
+ #hud[data-take="1"] .tools{margin-top:6px}
+ #hud[data-take="1"] h1{font-size:23px}
+}
+
 </style></head>
 <body>
 <div id="loading"><b>东川路八百号</b><span id="loadingMsg">正在装入 B 机的存储卡…</span></div>
@@ -540,7 +578,7 @@ body.reading #tilt{visibility:hidden}
 </div>
 <div id="counts" hidden><div id="beads"></div><span id="stepCount"></span></div>
 <div id="wallNumber" hidden></div>
-<button id="tilt" hidden aria-pressed="false">体感</button><button id="restore" hidden>视角归位</button><div id="focusRing" hidden><b></b><i></i></div>
+<button id="tilt" hidden aria-pressed="false">体感</button><button id="restore" hidden>视角归位</button><div id="lakeTime" hidden><span></span><div><i></i></div></div><div id="railSound" hidden></div><div id="nightLine" role="status" hidden></div>
 <div id="meterBox" hidden><div class="line"><span id="meterLine"></span><strong id="meterVal"></strong></div><div class="road"><i></i></div></div>
 <div id="hands" hidden><span id="callTime"></span><b id="callerName"></b><small>来电</small></div>
 <div id="alarmCue" hidden>跑</div>
@@ -592,7 +630,7 @@ body.reading #tilt{visibility:hidden}
  <section>
   <small>上海交通大学闵行校区　·　影视系</small>
   <h1>东川路八百号</h1>
-  <div class="prologue">期末周，你和室友小许留校拍纪录片作业。<br>她剪片，你补拍思源湖和龙舟队夜训。<br>明早交片。可卡里已经有了最后一条。<br>416 寝室，明天凌晨四点十六分。</div>
+  <div class="prologue">期末周，你和室友小蕙留校拍纪录片作业。<br>她剪片，你补拍思源湖和龙舟队夜训。<br>明早交片。可卡里已经有了最后一条。<br>416 寝室，明天凌晨四点十六分。</div>
   <div class="callSheet"><b>B 机　／　场记贴纸</b><p>换了场景，记得翻翻<span>守则</span>。页脚会有新留言。<br>现场红签上的数字，按场序排好就是密码。</p></div>
   <div class="firstActions"><button id="boot" class="major">开机</button><button id="optAudio">声音　开</button><button id="optJolt">轻突脸　开</button></div>
   <p class="rating">虚构故事，含突脸与血迹。可关闭轻突脸。</p>
@@ -1236,8 +1274,8 @@ for(let k=0;k<4;k++){
  for(let j=-4;j<=4;j++)B(j*.225,2.917,1.071,.028,.083,.018,'white')
  let mat=['curtain','sage','sage','curtain'][k]
  let gap=k===1?.58:k===2?.193:.032
- cloth(-.53-gap*.25,1.056-gap*.5,1.726,1.203,1.108,mat)
- cloth(.53+gap*.25,1.056-gap*.5,1.752,1.18,1.104,mat)
+ if(k!==3)cloth(-.53-gap*.25,1.056-gap*.5,1.726,1.203,1.108,mat)
+ if(k!==3)cloth(.53+gap*.25,1.056-gap*.5,1.752,1.18,1.104,mat)
  A(-1.034,0,.53,-pi/2,()=>cloth(0,1.074,1.734,1.21,0,mat,6))
  A(1.034,0,.53,pi/2,()=>cloth(0,1.074,1.734,1.21,0,mat,6))
  if(k===0||k===3){
@@ -1981,7 +2019,7 @@ wrongDoor.hidden=wrongLintel.hidden=true
 // Anomalies are chosen before drawing. A normal comparison never updates progress.
 function tableau(t,normal=false){
  let id=normal?0:task.id
- if(loc===0)poseLake()
+ if(loc===0)poseLake(t)
  if(loc===1){fan.angle=t*1.36;sleeper.hidden=true;darkRoom(t)}
  if(loc===6)waterway(t)
  placeTags()
@@ -2049,17 +2087,6 @@ geo('wrongClock',()=>{use('clock',0,0,0)
 const hallClock=putObj('clock',1.448,2.419,-10,.018)
 const hallPegs=actors.filter(a=>a.plate!==undefined),firstExit=actors.find(a=>a.tag==='exit')
 
-// Only the reflected pass changes. Open water and the shore share one camera.
-function waterline(t){
- stoneFace.key=task.id===4?'runnyStone':'engraving'
- for(let [i,s] of sails.entries())s.noMirror=task.missing===i
- for(let [i,b] of buoys.entries()){
-  for(let [part,signal] of [[b.main,task.above[i]],[b.water,task.below[i]]]){
-   part.key='beacon'+signal[0]+'_'+signal[1]
-   part.pos[1]=.026*Math.sin(1.08*t+1.45*i)
-  }
- }
-}
 // A pair of independently posed legs for each walking passenger.
 // Local -Y is the rest direction of each bone, +Z is forward in the coat's frame.
 zone=5
@@ -2326,24 +2353,12 @@ const bolt=make('bolt',()=>{
 const bedside=make('bedside',()=>{
  B(0,0,0,1.024,.022,.012,'nightgold')
 },0,.013,1.135)
-const blinds=[]
-for(let j of [-1,1]){
- let obj=make('fold'+j,()=>cloth(0,.967,-.878,1.739,0,'curtain',10))
- blinds.push(obj)
-}
 function darkRoom(t){
- const u=age-(roomState.peek??-8)
- let arc=roomState.lock?0:1.12*ease(u/.51)*ease((2.34-u)/.62)
- if(roomState.time>=12&&!roomState.lock)arc+=.084*ease((roomState.time-15)/1.22)*ease((22.1-roomState.time)/1.68)
- nightDoor.angle=pi-arc;nightDoor.pos=[.565-.565*Math.cos(arc),0,1.247-.565*Math.sin(arc)]
- bolt.pos=plus(nightDoor.pos,rot([roomState.lock?.492:.351,1.18,.112],nightDoor.angle));bolt.angle=-arc
- let tape=sceneTags[6];tape.pos=plus(nightDoor.pos,rot([.294,1.726,.123],nightDoor.angle));tape.angle=nightDoor.angle
- bedside.hidden=roomState.time<10||roomState.time>20||Math.floor(roomState.time*3)===43
- blinds.forEach((o,j)=>{
-  o.hidden=cinema||roomState.drape<.002
-  o.pos=[(2*j-1)*(.513+.934*(1-roomState.drape)),2.141,-1.87]
-  o.angle=pi;o.roll=.006*Math.sin(t*1.17)
- })
+ nightDoor.angle=pi;nightDoor.pos=[0,0,1.247]
+ bolt.pos=plus(nightDoor.pos,rot([.492,1.18,.112],pi));bolt.angle=0
+ let tape=sceneTags[6];tape.pos=plus(nightDoor.pos,rot([.294,1.726,.123],pi));tape.angle=pi
+ bedside.hidden=cinema||roomState.phase!=='entry'
+ poseRail(t)
 }
 // A desk facing the balcony, and the recorder's red crew patch on its occupant.
 const deskShot=[]
@@ -2404,7 +2419,7 @@ make('tripodMark',()=>{
  B(2.91,1.019,-2.224,.335,.271,.059,'dark')
 })
 let labelLocations=[
- [0,1.75,.769,.113,.205,0],
+ [0,1.091,.542,-6.159,.18,0],
  [6,0,.581,-1.428,.116,0],
  [2,-1.121,1.304,-1.893,.129,.04],
  [5,-1.092,1.933,.153,.113,0],
@@ -2836,25 +2851,6 @@ function poseWing(){
  walkActor(classmate,task.faults.find(k=>['float','turn','back'].includes(k))||'ok',2,passer.x,passer.z,0,passer.beat,passer.speed,true)
 }
 
-zone=0
-// Sound rings travel along the actual water plane and reflect into the lens.
-geo('hydrophone',()=>{
- for(let j=0;j<48;j++){
-  const v=i=>[Math.sin(i*pi/24),0,Math.cos(i*pi/24)]
-  if(j%7!==0)R(v(j),v(j+1),.012,'cold',5)
- }
-})
-const traces=Array.from({length:3},()=>putObj('hydrophone'))
-function poseLake(){
- waterline(elapsed)
- const s=soundPoint()
- for(let [j,o] of traces.entries()){
-  const t=(age*.61+j/3)%1
-  o.hidden=task.track===2||t>.92
-  o.pos=[s[0],.025,s[2]]
-  o.scale=.09+.92*t
- }
-}
 zone=2
 map('cassetteLabel','#dfd5bb',(g,r,t)=>{
  r(0,0,512,42,'#983b24');g.scale(1,3)
@@ -2955,6 +2951,305 @@ function poseStacks(t){
  for(let w of spool)w.angle=cart.turns
 }
 
+// One jetty, two clocks. Reflection-only objects use the lake's mirrored camera.
+zone=0
+const landingZ=-6.60,planks=.183
+map('landingText','#193734',(g,r,t)=>{
+ r(9,20,494,474,'#d1b48b');r(14,34,484,446,'#163731');g.scale(1,3.21)
+ t('思　源　湖',256,61,65,'#f9ecd1',song,700)
+ t('S I Y U A N    L A K E',256,120,21,'#f9ecd1','Arial',600)
+},3)
+MAT.lakeBoard=['landingText','ffffff',13]
+const landing=make('timberLanding',()=>{
+ for(let i=-20;i<=20;i++)B(i*.205,.137,0,.202,.092,1.23,i%3?'oak':'birch')
+ B(0,.073,.594,8.5,.13,.084,'#563826')
+ for(let d of [-1,1]){
+  for(let i=0;i<4;i++){
+   const x=d*(1.75+i*.8)
+   B(x,.527,-.52,.096,.994,.103,'trim')
+   B(x,1.034,-.52,.137,.043,.137,'gold')
+   if(i<3){
+    B(x+d*.4,.829,-.52,.78,.058,.063,'oak')
+    B(x+d*.4,.412,-.52,.78,.033,.033,'oak')
+   }
+  }
+  for(let v of [.478,-.47])R([d*1.54,0,v],[d*1.54,.384,v],.065,'iron',8)
+  for(let i=0;i<2;i++)B(d*(1.54+i*1.3),.079,0,.155,.153,1.33,'iron')
+  B(d*1.093,.43,.314,.145,.58,.142,'trim')
+  B(d*1.093,.71,.314,.171,.033,.173,'gold')
+  B(d*1.093,.747,.314,.128,.04,.131,'nightgold')
+  glow(d*1.093,.754,.39,.381,'neon')
+  stand(d*2.975,-.455,2.5)
+  for(let j=0;j<20;j++){
+   const x=d*(1.745+j*.132)
+   let y=.99-.106*Math.sin(pi*j/6)
+   if(j%2===0){ball(x,y-.04,-.43,.019,.032,.019,'nightgold',7,4);glow(x,y-.044,-.38,.237)}
+  }
+ }
+ B(1.091,.546,.407,.266,.229,.05,'iron')
+ B(-2.346,.653,-.408,1.119,.365,.039,'brass')
+ V(-2.346,.653,-.38,1.102,.35,'lakeBoard')
+},0,0,landingZ)
+geo('landingLamp',()=>{
+ R([0,0,0],[0,.21,0],.181,'trim',12,.143)
+ R([0,.21,0],[0,1.182,0],.072,'iron',12,.046)
+ for(let h of [.16,.26,1.013,1.17])R([0,h,0],[0,h+.046,0],h<.3?.148:.089,'brass',12)
+ B(0,1.211,0,.455,.092,.44,'trim')
+ B(0,1.716,0,.53,.073,.515,'trim')
+ for(let x of [-1,1])for(let z of [-1,1])B(x*.19,1.471,z*.19,.039,.494,.044,'iron')
+ R([0,1.75,0],[0,1.908,0],.38,'iron',4,.075)
+ ball(0,1.927,0,.048,.078,.048,'gold',9,6)
+})
+for(let i of [0,1])geo('lampCore'+i,()=>{
+ B(0,1.464,0,.34,.421,.339,i?'nightgold':'#16373b')
+ if(i){glow(0,1.47,.22,1.99);glow(0,1.47,.225,.94)}
+})
+geo('rainSilk',()=>{
+ for(let j=0;j<16;j++){
+  const pt=(i,h,w)=>[Math.sin(i*pi/8)*w,h,Math.cos(i*pi/8)*w]
+  const color=j%2?'#c52c19':'#ea4930'
+  tri([0,.33,0],pt(j,.212,.426),pt(j+1,.212,.426),color)
+  sheet(pt(j,.212,.426),pt(j+1,.212,.426),pt(j+1,0,.716),pt(j,0,.716),color)
+  R([0,.332,0],pt(j,.214,.429),.006,'brass',4)
+  R(pt(j,.214,.429),pt(j,.001,.717),.006,'brass',4)
+ }
+ R([0,.312,0],[0,.401,0],.015,'gold')
+})
+geo('umbrellaPole',()=>R([0,-.086,0],[0,.994,0],.013,'brass',7))
+geo('lensB',()=>{
+ B(0,.012,0,.392,.238,.252,'obsidian')
+ B(.014,.151,0,.276,.039,.07,'iron')
+ for(let d of [-1,1])B(d*.119,.13,0,.036,.074,.055,'dark')
+ B(-.191,-.007,.015,.074,.151,.22,'iron')
+ R([.029,.003,.14],[.029,.003,.274],.091,'obsidian',17)
+ for(let z of [.133,.232,.273])R([.029,.003,z],[.029,.003,z+.012],.106,'alloy',17)
+ R([.029,.003,.278],[.029,.003,.294],.079,'#0a232c',17)
+ ball(.047,.033,.296,.023,.012,.002,'cold')
+ ball(-.143,.062,.143,.023,.023,.019,'vermilion');glow(-.143,.062,.169,.222,'ruby')
+ V(-.116,-.023,.131,.113,.058,'filmLogo')
+})
+for(let hue of [0,2])for(let part of [0,1])geo('shoreLimb'+hue+part,()=>{
+ R([0,0,0],[0,-.316,0],part?.072:.087,coatMats[hue],9,part?.056:.071)
+ ball(0,0,0,.078,.083,.078,coatMats[hue],9,6)
+ if(part){
+  R([0,-.263,0],[0,-.31,0],.059,'#ccbeac',9)
+  ball(0,-.331,0,.054,.075,.059,'#e6b791',9,6)
+ }
+})
+// Two fixed-length arm bones meet the same prop at each frame.
+function reachLake(bones,a,b,s,hue){
+ const v=sub(b,a),d=Math.hypot(...v),dir=norm(v),guide=[s*.82,-1,-.13]
+ const dot=guide.reduce((m,t,i)=>m+t*dir[i],0)
+ const side=norm(sub(guide,mul(dir,dot)))
+ const elbow=plus(plus(a,mul(v,.5)),mul(side,Math.sqrt(Math.max(0,.316*.316-d*d/4))))
+ for(let i=0;i<2;i++){
+  const seg=bones[i],origin=i?elbow:a,[x,y,z]=sub(i?b:elbow,origin)
+  seg.hidden=false;seg.key='shoreLimb'+hue+i;seg.pos=origin
+  seg.angle=Math.atan2(x,z);seg.pitchX=-Math.atan2(Math.hypot(x,z),-y)
+ }
+}
+const lakeCasts=[0,1].map(mirror=>{
+ const begin=layerSets[0].length,rig=makeWalker(),add=k=>putObj(k)
+ const obj={rig,beacon:add('landingLamp'),bulb:add('lampCore1'),camera:add('lensB'),silk:add('rainSilk'),pole:add('umbrellaPole'),
+  arms:[[add('shoreLimb20'),add('shoreLimb21')],[add('shoreLimb20'),add('shoreLimb21')]]}
+ obj.items=layerSets[0].slice(begin)
+ for(let a of obj.items){a.onlyMirror=!!mirror;a.noMirror=!mirror;a.hidden=true}
+ return obj
+})
+function poseCast(group,time){
+ const {rig,beacon,bulb,camera,silk,pole,arms}=group,k=task.subject
+ for(let a of group.items)a.hidden=true
+ const h=planks,z=landingZ,s=task.dir,p=ease(time/.89)
+ if(k==='lamp'){
+  beacon.hidden=bulb.hidden=false
+  beacon.pos=bulb.pos=[0,h,z];bulb.key=time<0?'lampCore1':'lampCore0'
+  return
+ }
+ const moving=k==='walk',turn=k==='turn',own=k==='self'
+ const u=clamp((time+.353)/1.42,0,1),x=moving?s*(-.82+1.64*(1-(1-u)**1.36)):0
+ const heading=moving?s*pi/2:turn?s*pi*(1-p):0
+ const step=moving?(x*s+.82)*6.56:turn?p*TAU:0
+ const coat=own?2:moving?1:0
+ walkActor(rig,'ok',coat,x,z,heading,step,moving?ease((1-u)*5):turn?.35*Math.sin(p*pi):0,turn)
+ if(turn)rig.head.angle=s*pi*(1-ease((time+.033)/.693))
+ for(let a of rig.all)if(!a.hidden&&a!==rig.shadow)a.pos[1]+=h
+ rig.shadow.pos=[x,h+.005,z]
+ if(moving||turn)return
+ if(own){
+  camera.hidden=false
+  camera.pos=[0,h+1.595-.603*p,z+.338+.086*Math.sin(p*pi)]
+  camera.pitchX=.21*p
+  for(let j of [-1,1]){
+   let i=(j+1)/2
+   rig.arms[i].hidden=true
+   reachLake(arms[i],[.204*j,h+1.355,z],[.198*j,camera.pos[1]-.045,camera.pos[2]+.012],j,2)
+  }
+ }else{
+  rig.arms[1].hidden=true
+  let hand=[.204,h+.989+.215*p,z+.292]
+  reachLake(arms[1],[.196,h+1.351,z],hand,1,0)
+  silk.hidden=pole.hidden=false;pole.pos=hand
+  silk.pos=[hand[0],h+1.932+.121*p,hand[2]];silk.scale=.058+.942*p
+ }
+}
+function poseLake(t){
+ const showing=!opening,clock=takeClock.time-task.at
+ landing.hidden=!showing
+ for(let [i,sail] of sails.entries()){sail.hidden=showing&&i===1;sail.pos[0]=showing?[-5.45,0,5.65][i]:(i-1)*3.15+.57}
+ for(let [i,b] of buoys.entries()){
+  for(let a of [b.main,b.water]){
+   a.key='beacon'+['02','12','01','21','11'][i][0]+'_'+[2,2,1,1,1][i]
+   a.hidden=showing&&i!==0&&i!==4
+   a.pos[1]=.026*Math.sin(1.08*t+1.45*i)
+  }
+ }
+ stoneFace.key=round===3?'runnyStone':'engraving'
+ if(!showing){for(let c of lakeCasts)for(let a of c.items)a.hidden=true;return}
+ poseCast(lakeCasts[0],clock);poseCast(lakeCasts[1],clock-task.lag)
+}
+function lakePanel(mobile){
+ setInstruction('岸上与水里　·　循环回放')
+ panelButton('saveClip',mobile?'保留素材':'保留素材　1','',()=>judgeLake(false))
+ panelButton('dropClip',mobile?'删除素材':'删除素材　2','',()=>judgeLake(true))
+ $('method').textContent=({lamp:'栈桥灯',turn:'回头',walk:'停步',umbrella:'撑伞',self:'B 机自拍'})[task.subject]
+}
+function advanceLake(dt){
+ const q=takeClock
+ q.time+=dt
+ if(q.time>=task.duration){
+  q.time-=task.duration;q.played++;q.sounded=false
+ }
+ if(!q.sounded&&q.time>=task.at){
+  q.sounded=true
+  cue(({lamp:'switch',turn:'linen',walk:'step',umbrella:'linen',self:'motor'})[task.subject],.29,.07)
+ }
+ if(q.time>=task.at+Math.max(0,task.lag)+(task.subject==='walk'?1.05:task.subject==='lamp'?.25:.87))q.ready=true
+}
+function showLake(){
+ const q=takeClock
+ $('saveClip').disabled=$('dropClip').disabled=!q.ready
+ const stamp=$('lakeTime')
+ stamp.querySelector('span').textContent='B　/　'+pad2(round+1)+'　　 00:0'+Math.floor(q.time)+':'+pad2(Math.floor(q.time%1*24))
+ stamp.querySelector('i').style.width=(q.time/task.duration*100)+'%'
+}
+function judgeLake(drop){
+ if(frozen()||loc!==0||!takeClock.ready)return
+ const early=task.lag<0
+ const msg=drop?'已删除':'已保留'
+ resolveRound(drop===early,drop===early?msg:early?'岸上还没动，水里已经动了。':'那一条，只是慢了半拍。')
+}
+
+// 416 from the top bunk. The sliding curtains, two rails and hands are all in world space.
+zone=1
+const nearFolds=[-1,1].map(s=>make('homeFold'+s,()=>{
+ cloth(0,1.062,1.727,1.192,0,'curtain',11)
+ for(let j=0;j<6;j++)B(j*.192-.465,2.922,0,.026,.074,.019,'white')
+},.887,0,-4.19+s*.539,pi/2))
+const railStart=layerSets[1].length
+MAT.bedCotton=['fibres','c3b8a2',0,1.12]
+MAT.coolSleeve=['fibres','617985',0,.24]
+MAT.tapGold=['plain','fedca1',13]
+const farFold=make('facingFold',()=>{
+ cloth(0,2.128,1.88,1.02,0,'bedCotton',16)
+ for(let i=-6;i<=6;i++){
+  const x=i*.153
+  R([x,2.914,0],[x,2.99,0],.009,'gold',6)
+  B(x,2.887,.002,.034,.065,.011,'birch')
+ }
+ R([-1.07,2.977,0],[1.07,2.977,0],.024,'metal',9)
+},-.792,0,-4.19,pi/2)
+const nightRails=[0,1].map(k=>make('bedRail'+k,()=>{
+ const y=k?2.092:2.066
+ R([-1.051,y,0],[1.051,y,0],k?.016:.021,'alloy',12)
+ for(let j of [-1,1]){
+  for(let x of [.226,.614,.944])R([x*j,1.931,0],[x*j,y,0],.012,'alloy',8)
+  for(let i=0;i<5;i++)B(j*(.061+.125*i),y+.003,.018,.015+.004*i,.005,.001,'#586767')
+ }
+ if(!k){
+  R([-.41,y-.017,.018],[-.41,y+.016,.018],.027,'oxblood')
+  R([-.41,y,.018],[-.40,y-.128,.018],.004,'brass')
+  B(-.405,y-.143,.014,.056,.035,.021,'brass')
+ }
+},k?.816:-.722,0,-4.19,pi/2))
+// A small, familiar charm moves when the opposite bed shakes.
+const chickBell=make('familiarCharm',()=>{
+ R([0,0,0],[0,-.273,0],.0034,'#8c4e36')
+ for(let y of [-.104,-.158,-.234])ball(0,y,0,.009,.012,.009,'gold',7,5)
+ ball(0,-.331,0,.063,.063,.059,'#eebc53')
+ for(let i of [-1,1]){
+  ball(i*.026,-.322,.053,.0055,.007,.005,'#221814',8,5)
+  ball(i*.058,-.344,.004,.019,.031,.02,'#df8934',8,6)
+ }
+ ball(0,-.334,.06,.016,.009,.012,'#c4561d',8,5)
+ for(let n=-1;n<=1;n++)ball(n*.012,-.269,.004,.011,.017,.01,'#ca4431',8,5)
+ R([0,-.39,0],[0,-.418,0],.019,'brass',12,.023)
+},-.686,2.935,-4.458,pi/2)
+make('bunkFixtures',()=>{
+ for(let s of [-1,1]){
+  const x=.747*s
+  R([x,1.958,-5.188],[x,2.96,-5.188],.022,'iron')
+  R([x,1.958,-3.186],[x,2.96,-3.186],.022,'iron')
+ }
+ R([-.673,2.88,-4.88],[-.673,2.622,-4.88],.007,'#404137')
+ R([-.673,2.615,-4.88],[-.673,2.52,-4.88],.048,'brass',16,.089)
+ ball(-.673,2.535,-4.88,.066,.064,.066,'nightgold')
+ A(-.586,2.514,-4.88,pi/2,()=>glow(0,0,0,.54))
+})
+// Each wrist carries one red thread. Bend the fingers around the top of the rail.
+for(const which of [-1,1,-2])geo('threadHand'+which,()=>{
+ const side=Math.sign(which)
+ const skin='#d5ad91',joint='#b58973'
+ if(which===-2){
+  R([.285,-.081,-.101],[.738,-.332,-.118],.061,'coolSleeve',13,.084)
+  R([.689,-.308,-.118],[1.14,-.596,-.114],.081,'coolSleeve',13,.104)
+ }
+ R([.30,-.088,.107*side],[.133,-.016,.037*side],.061,'coolSleeve',13,.049)
+ R([.145,-.021,.040*side],[.074,.005,.012*side],.034,skin,12,.031)
+ R([.147,-.018,.039*side],[.131,-.01,.035*side],.052,'#b4b8ac',12)
+ R([.108,-.006,.026*side],[.102,-.003,.024*side],.037,'#b53329',12)
+ ball(.106,.024,.012*side,.005,.005,.006,'gold',9,6)
+ ball(.054,.006,.008*side,.054,.024,.041,skin,13,8)
+ for(let i=0;i<4;i++){
+  const z=(i-1.5)*.018*side
+  const a=[.044,.005,z+.005*side],b=[.002+.005*Math.abs(i-1),-.002,z],d=[-.021+.006*Math.abs(i-1),-.028,z+.002*side]
+  R(a,b,.011,skin,8,.009)
+  ball(...b,.0103,.0097,.009,skin,8,5)
+  R(b,d,.009,skin,8,.008)
+  ball(...d,.008,.008,.008,joint,8,5)
+ }
+ R([.066,.003,-.013*side],[.041,-.014,-.039*side],.012,skin,8)
+ R([.042,-.014,-.039*side],[.022,-.025,-.038*side],.012,skin,8,.01)
+})
+const restingWrist=putObj('threadHand1'),rightWrist=putObj('threadHand-1'),thirdWrist=putObj('threadHand-2')
+const bunkProps=layerSets[1].slice(railStart)
+function poseRail(t){
+ const q=roomState,inBed=q.inBed&&!cinema
+ for(let a of bunkProps)a.hidden=!inBed
+ const size=inBed?clamp(.94*innerWidth/innerHeight,.37,1.89):0
+ for(let [i,a] of nearFolds.entries()){
+  const dir=i?1:-1
+  a.pos[2]=-4.19+dir*(.537+.232*size)
+  a.roll=inBed?.008*Math.sin(t*1.82+i):0
+ }
+ if(!inBed)return
+ const a=q.time-q.farAt,b=q.time-q.nearAt
+ farFold.pos[0]=-.798+.012*Math.sin(t*1.9)+.016*q.bend
+ chickBell.roll=.035*Math.sin(t*1.36)+.28*Math.exp(-a*1.76)*Math.sin(a*11.6)
+ nightRails[0].pos[1]=.009*q.far*Math.sin(a*63)
+ nightRails[1].pos[1]=.007*q.near*Math.sin(b*73)
+ const bounce=v=>ease((v+.178)/.13)*(1-ease((v+.05)/.061))+.22*ease(v/.042)*(1-ease((v-.045)/.13))
+ const own=bounce(q.time-q.myTap),copy=bounce(q.time-q.otherTap)
+ restingWrist.pos=[.817+.012*own,2.124+own*.047,-4.086]
+ restingWrist.roll=-.21*own
+ rightWrist.pos=[.818,2.124,-4.29]
+ // Both of my hands stay in frame as the other sleeve slips between them.
+ thirdWrist.hidden=q.extra<.001
+ const reach=1-q.extra
+ thirdWrist.pos=[.817+.081*reach+.007*copy,2.124+.039*copy+.125*reach+.087*Math.sin(q.extra*pi),-4.19-.65*reach]
+ thirdWrist.angle=.89+.19*reach
+ thirdWrist.roll=1.04-.19*copy
+}
+
 const vs=`#version 300 es
 precision highp float;
 layout(location=0) in vec3 p; layout(location=1) in vec3 n;
@@ -2981,6 +3276,8 @@ uniform float flip,time,power,brightness,season,unreal,cloudTex;
 uniform int scene; uniform sampler2D monitor; uniform float screenLens, lampLevel;
 uniform vec2 beam;
 uniform float mood,litLamp;
+uniform vec3 lakeAction;
+uniform vec4 railPulse;
 uniform vec2 res;
 in vec3 P,N,C;in vec2 UV;flat in float I,K;out vec4 frag;
 float sat(float a){return clamp(a,0.,1.);}
@@ -3099,9 +3396,11 @@ void main(){
  float dropWave=exp(-abs(length(ringPos)-poolPhase*.492)*56.)*pow(1.-poolPhase,1.62);
  wt+=dropWave*.26;
  vec2 dp=vec2(w1*.035,(wt*.044+w2*.014))*(.26+.57*min(1.,dist*.06));
- vec3 rr=reflected(st+.79*dp,vec2(.0009,.0021));
+ bool footage=scene==0&&lakeAction.x>.5;
+ vec3 rr=reflected(st+(footage?.235:.79)*dp,footage?vec2(.00047,.00076):vec2(.0009,.0021));
+ if(footage)rr*=vec3(1.225,1.131,1.116);
  color=vec3(.004,.026,.035)+rr*vec3(.69,.87,.91)*(.89-.64*look)+vec3(.031,.067,.082)*(1.+wt*1.88);
- color+=vec3(.4,.59,.67)*pow(sat(wt*2.1+.49),9.)*(.066+.93*fall((V.x+.44)*14.));
+ color+=vec3(.4,.59,.67)*pow(sat(wt*2.1+.49),9.)*(.066+.93*fall((V.x+.44)*14.))*(footage?.34:1.);
  color+=.066*flash+vec3(.132,.191,.218)*dropWave*1.25;
  }else{
  vec3 light=vec3(.16,.24,.34);
@@ -3138,6 +3437,11 @@ void main(){
  
  if(y<.06&&z>0.)light*=.75;
  }
+ if(scene==0&&lakeAction.x>.5){
+    light+=vec3(.62,.78,.94)*dotlamp(vec3(.34,2.73,-4.65),n,2.38);
+    light+=vec3(.98,.58,.28)*dotlamp(vec3(-1.79,2.76,-5.9),n,1.77)*1.28;
+    light+=vec3(1.18,.69,.21)*dotlamp(vec3(.02,1.6,-6.5),n,1.115)*(flip<0.?lakeAction.z:lakeAction.y);
+ }
  if(scene==7){
    light+=vec3(.164,.195,.186);
    light+=warm*1.96*dotlamp(vec3(sign(x)*8.28,3.526,1.-8.*floor((1.-z)/8.+.5)),n,2.41);
@@ -3161,6 +3465,23 @@ void main(){
  if(abs(x)>1.68&&y>1.41&&y<1.78)light*=.72;
  if(y<1.58&&y>.73)light*=.58+.42*smoothstep(0.,.28,1.582-y);if(y>.79)light*=.78+.22*smoothstep(0.,.28,3.17-y);
  light+=max(0.,lampLevel)*vec3(.49,.488,.409);
+  if(railPulse.x>.5){
+    light+=vec3(.43,.76,1.07)*dotlamp(vec3(1.014,2.625,-3.993),n,.92)*1.05;
+    light+=vec3(.88,.42,.18)*dotlamp(vec3(-.548,2.426,-4.879),n,.42)*1.91;
+    light+=vec3(1.,.67,.32)*dotlamp(vec3(-.46,2.131,-4.41),n,.31)*2.6*railPulse.y;
+    light+=vec3(.86,.65,.43)*dotlamp(vec3(1.01,2.207,-4.242),n,.169)*2.42*railPulse.z;
+    if(x>-.884&&x<-.722&&abs(z+4.19)<1.082&&y>1.88&&y<2.926){
+     float lean=railPulse.w;
+     vec2 d=vec2(z+4.116+.155*lean+.005*sin(time*.91),y-2.391+.058*lean-.011*sin(time*1.96));
+     float halo=fall(length(vec2((z+4.56)*1.92,(y-2.39)*2.54)));
+     vec3 behind=vec3(1.46,.78,.38)*halo*(.74+.32*railPulse.y);
+     float h=length(d/vec2(.144,.179));
+     float shoulder=length((d+vec2(-.048,.386))/vec2(.288,.294));
+     float locks=length((d+vec2(-.059,.146))/vec2(.132,.18));
+     float shadow=1.-smoothstep(.56,1.22,min(min(h,shoulder),locks));
+     light=(light*.72+behind*(.69+.31*abs(n.x)))*(1.-(.594+.226*lean)*shadow);
+    }
+  }
   if(lampLevel<0.)light+=vec3(.26,.59,.72)*dotlamp(vec3(.144,1.3,-5.658),n,.68)*1.82;
   if(K==16.) light+=vec3(1.49,.57,.45);
  }
@@ -3346,6 +3667,10 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
  gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',mood);f1('litLamp',k===2?-2.05-(cart.row-1)*1.87:-10)
+ const lampShot=k===0&&task.subject==='lamp'
+ f3('lakeAction',[k===0&&!opening?1:0,lampShot&&takeClock.time<task.at?1:0,lampShot&&takeClock.time<task.at+task.lag?1:0])
+ const bed=k===1&&!cinema&&roomState.phase!=='entry'&&roomState.phase!=='climb'
+ gl.uniform4f(idU('railPulse'),bed?1:0,bed?roomState.far:0,bed?roomState.near:0,bed?roomState.bend:0)
  let items=layerSets[k]
  gl.uniform2f(idU('cropOrigin'),0,0)
  function pass(b,crop=null){
@@ -3441,6 +3766,12 @@ Object.assign(cues,{
  breath:physicalCue('inhaling',2.69,Array.from({length:93},(_,i)=>[.025*i,.041,.133*Math.sin(i*pi/93),.19+.23*Math.sin(i*pi/93),0,0]))
 })
 
+// A hollow metal bed frame. Distance changes resonance and apparent width.
+Object.assign(cues,{
+ ironFar:physicalCue('other bunk',.92,[[0,.019,.61,.8,0,0],[.004,.091,.56,.24,293,.061],[.009,.18,.39,.145,826,.021],[.02,.182,.153,.14,1431,-.03]]),
+ ironNear:physicalCue('beside pillow',.73,[[0,.021,.87,.81,0,0],[.002,.078,.67,.62,166,.13],[.009,.14,.444,.38,512,.07],[.012,.246,.198,.28,973,.047]])
+})
+
 // Non-musical ambience. Air, foliage, fan blades, paper friction and transformer hum.
 let weatherNode=null
 const roomsounds=[]
@@ -3534,26 +3865,26 @@ const visits=['思源湖','龙舟夜渡','图书馆','夜班电梯','上院走�
 const clocks=['20:38','21:12','21:55','22:16','22:42','23:37','23:59']
 const nightRules=[
  '独自拍摄时，别随便回头。',
- '收音灯变红时，留一段空白。',
- '过了零点，睡着的人不应门。',
+ '水里的东西，可以慢一点。',
+ '过了零点，不管谁叫你，都别开口。',
  '只给活人留门。',
  '不要吵醒他',
  '灯笼看得见脚步。',
  '黑影过船底，停桨，停鼓。',
  '见异折返，无异直行。',
  '有人问校名，别说自己的。',
- '她贴着床帘呼吸时，你就不用了。'
+ '你这边的床栏，只有你能敲。'
 ]
 const notes=[
- '第三条环境音，我把话筒贴在了刻字的石头上。',
+ '我还没举起摄影机。',
  '舵交给你。队长说，校名可以借。',
  '我上次抬头，他还在第七排。',
  '听见背后多了一双脚步，我才敢关门。按钮上没有四〇四。',
  '一间教室两扇门。那姑娘每天都从对面走来。',
  '黄灯我就松手了。它还数了半步。',
- '小许说她在剪片。可我听见她在门外找钥匙。'
+ '小蕙在对床敲两下，我回一下。多一下都不算。'
 ]
-const levels=notes.map((note,i)=>({title:['环境收音','跟船','旧录像带','下行','长镜头','返校','熄灯后'][i],unit:['轨','程','次','站','段','次','夜'][i],note}))
+const levels=notes.map((note,i)=>({title:['湖边素材','跟船','旧录像带','下行','长镜头','返校','隔帘暗号'][i],unit:['条','程','次','站','段','次','夜'][i],note}))
 const chooseOne=a=>a[Math.floor(Math.random()*a.length)]
 function shuffle(xs){
  const a=[...xs]
@@ -3608,8 +3939,14 @@ function hallDeck(){
 function deal(f){
  switch(route[f]){
  case 0:{
-  const above=shuffle(['01','12','02','11','21'])
-  return [0,1,2].map(track=>({id:track===2?4:0,track,above,below:above,missing:-1}))
+  // A late reflection is possible. An early one violates causality.
+  const cast=['lamp',...shuffle(['turn','walk','umbrella']),'self']
+  const early=[false,...shuffle([false,true,Math.random()<.52]),true]
+  return cast.map((subject,i)=>({
+   id:0,subject,at:1.57+Math.random()*.27,
+   lag:(early[i]?-1:1)*(i===4?1.19:i===0?1.07:.71+Math.random()*.25),
+   dir:chooseOne([-1,1]),duration:5.42
+  }))
  }
  case 5:return rideDeck()
  case 4:return hallDeck()
@@ -3644,7 +3981,7 @@ function moveHold(v){
  $('go')?.classList.toggle('on',heldGo)
 }
 function releaseKeys(){
- if(roomState)roomState.grip=roomState.hold=false;keys.clear();moveHold(false);stickVec=[0,0];$('stick').style.transform='';cv.classList.remove('dragging')
+ keys.clear();moveHold(false);stickVec=[0,0];$('stick').style.transform='';cv.classList.remove('dragging')
  dragPoint=null
  if(river)river.steer=0
 }
@@ -3655,14 +3992,23 @@ function home(){
  if(loc===3&&gate.started)z=3.37-gate.meters
  if(loc===2){y=1.61;z=1.15;p=-.135;angle=1.04}
  if(loc===4&&!task.run){z=wingState.entry?5.55:-1.22;a=0;p=0}
- if(loc===0)a=-.087
+ if(loc===0){
+  if(opening)a=-.087
+  else{x=0;y=1.28;z=.74;a=0;p=-.202;angle=.844}
+ }
  pov={x,y,z,a,p,angle};beam=[.5,.5];zoom=false;$('restore').hidden=true
 }
 function field(){
+ if(loc===0&&!opening){
+  const canopy=task.subject==='umbrella'?1.077-.166*clamp((innerHeight-355)/413,0,1):0
+  const base=Math.max(pov.angle,canopy,.91+.115*clamp(1-innerWidth/innerHeight,0,1))
+  return zoom?base*.71:base
+ }
  if(cinema)return 2*Math.atan(Math.tan(pov.angle/2)*clamp(1.61*cv.height/cv.width,1,4))
  let aspect=innerWidth/innerHeight,w=[1.256,.824,1.18,1.32,1.245,1.43,1.581][loc]
  // At the bridge, frame the speakers above the choices even on a portrait screen.
  if(loc===6&&pov.atBridge)w-=.73*pov.atBridge
+ if(loc===1&&roomState.inBed)return pov.angle+.086*clamp(.9-aspect,0,1)
  if(loc===2)w-=.47*ease(cart.down)
  let angle=Math.max(pov.angle,Math.min(loc===2?2.185:1.94,2*Math.atan(w*.5/aspect)))
  if(loc===2&&aspect<.83)angle=Math.min(angle,2.18-.96*ease(cart.down))
@@ -3719,8 +4065,7 @@ function setupHUD(){
  if(loc===1||loc===6){eventPanel();return}
  const mobile=touchMode(),space=mobile?'':'　空格'
  if(loc===0){
-  setInstruction('拖动或点按对准声源　·　红灯松手')
-  holdElement(panelButton('go','按住收音'+space,'major'),moveHold)
+  lakePanel(mobile)
  }else if(loc===4){
   if(wingState.entry)$('method').textContent='入口'
   setInstruction(mobile?'拖动环顾　·　摇杆行走':'W / S 行走　·　拖动环顾')
@@ -3740,7 +4085,7 @@ function setupHUD(){
 function inspectAt(x,y){
  if(frozen()||task.run||pickLabel(x,y)||loc===1)return
  if(loc===6)tapDrum(x,y)
- if(loc===0)pointCamera(reticle(x,y,9))
+
 }
 function failureRestart(){return !practice&&data.hard?0:level}
 function resolveRound(good,note,admit=false){
@@ -3749,9 +4094,9 @@ function resolveRound(good,note,admit=false){
  let end=round+1===deck.length&&(loc!==5||task.lobby)
  let duration=!good?Infinity:end&&!practice?3.18:loc===5&&!task.lobby?1.02:loc===4?1.53:end?1.42:1.05
  if(!good&&loc===5)home()
- $('focusRing').hidden=$('meterBox').hidden=$('hands').hidden=$('alarmCue').hidden=true
+ $('meterBox').hidden=$('hands').hidden=$('alarmCue').hidden=true
  resetEffects();asideTime=0;jolt=0
- if(!good&&loc===1&&task.id){let p=aim(sleeper.pos);if(p)beam=[p[0]/innerWidth,p[1]/innerHeight]}
+ $('lakeTime').hidden=$('railSound').hidden=$('nightLine').hidden=$('clockRoom').hidden=true
  finishState={good,note,t:0,admit,end,delay:duration,shock:!good&&data.soft}
  $('tilt').hidden=$('bottom').hidden=$('marker').hidden=$('doorTag').hidden=$('restore').hidden=$('steer').hidden=true
  $('volumesUI').hidden=true
@@ -3759,6 +4104,7 @@ function resolveRound(good,note,admit=false){
  $('reply').hidden=loc===5&&good&&!task.lobby
  $('stamp').textContent=good?(end?(practice?'单关通过':'第 '+pad2(level+1)+' 场　／　停机'):'已通过　'+(round+1)+' / '+deck.filter(q=>!q.run).length):loc===4?'又回到了白线前':'记录不符'
  if(end&&good&&!practice)film.messages[level]=recorderLines[level]
+ if(loc===0&&good&&!end)$('stamp').textContent='B 机　/　'+pad2(round+1)
  $('verdict').textContent=end&&good&&!practice?recorderLines[level]:note
  $('retry').textContent=failureRestart()!==level?'回到思源湖':loc===4?'从第一段重走':loc===5?'重新发车':'本关重来'
  $('retryRow').hidden=true
@@ -3808,7 +4154,7 @@ function showRules(plain){
   sheet.appendChild(li)
  })
  ink.hidden=plain
- ink.textContent=plain?'':task.run?'小许说后面没人。她在看前置镜头。':levels[level].note
+ ink.textContent=plain?'':task.run?'小蕙说后面没人。她在看前置镜头。':levels[level].note
  $('manual').scrollTop=0
  if(!plain){
   $('manual').scrollTop=$('manual').scrollHeight
@@ -3843,7 +4189,7 @@ function openMenu(){
  if(menuOpen||readingRules||reviewing||cinema||opening)return
  restView();menuOpen=true;$('cover').hidden=false;$('credits').hidden=true
  $('hud').inert=$('reply').inert=true
- $('keys').textContent=touchMode()?'拖动环顾，点画面取景。龙舟和追逐可左右滑动，或点「体感」后左右倾斜手机。每到新地点，翻翻规则怪谈。':'WASD 移动，拖动环顾，Q 转身，C 归位，E 开门，空格操作。龙舟和追逐用左右键，R 翻规则，Esc 暂停。'
+ $('keys').textContent=touchMode()?'拖动环顾，点红签记数。龙舟和追逐可左右滑动，或点「体感」后左右倾斜手机。每到新地点，翻翻规则怪谈。':'WASD 移动，拖动环顾，Q 转身，C 归位，E 开门，空格操作。龙舟和追逐用左右键，R 翻规则，Esc 暂停。'
  $('best').textContent='通过 '+pad2(data.best)+' / 07　成片 '+data.clears+' 次'
  $('intro').textContent=won?'拍摄结束。':(practice?'练习中　':'拍摄暂停　')+pad2(level+1)+' 场　'+halls[loc]+' · '+levels[level].title
  $('restart').textContent=practice?'返回主线':'重开主线'
@@ -3882,7 +4228,7 @@ function syncPanel(){
  if(!finishState){
   if(loc===5)showCab()
   if(loc===2)showStacks()
-  if(loc===0)showField()
+  if(loc===0)showLake()
   if(loc===4&&!task.run)$('stepCount').textContent=wingState.entry?'入口　00':pad2(round+1)+' / 08 段'
  }
  if(loc===3){
@@ -3930,8 +4276,8 @@ function tick(dt){
  eventTick(dt)
  if(finishState)return
  if(task.run){driveRun(dt);return}
- if([0,4].includes(loc)){walk(dt);checkBehind()}
- if(loc===0)recordField(dt)
+ if(loc===4)walk(dt)
+ if(loc===0){advanceLake(dt);checkBehind()}
  if(loc===4)passAlong(dt)
  if(asideTime>0){asideTime=Math.max(0,asideTime-dt);jolt=data.soft?ease((.79-asideTime)/.24)*ease(asideTime/.29):0}
  if(loc===2)rewind(dt)
@@ -4025,12 +4371,12 @@ let opening=true,cinema=false,reviewing=false,unlocking=false,wantSound=true,cut
 const film=newRoll()
 const recorderLines=[
  '龙舟队长　「拍完湖景就来码头吧。今晚这趟夜训，给你留了个机位。」',
- '龙舟队长　「小许借的那盘旧带子，我放在图书馆八楼的倒带机里了。」',
- '小许　「走廊那段洗掉了。坐电梯下来，去上院补条空镜吧。」',
- '小许　「我先回 416 剪片。上院的灯还亮着，你一个人能拍吗？」',
- '小许　「够了，别再拍了。从庙门绕回来，快。」',
- '小许　「你回来先睡。我剪完再叫你。」',
- 'B 机　「期末作业 · 最后一条　　导出时间　04:16」'
+ '龙舟队长　「小蕙借的那盘旧带子，我放在图书馆八楼的倒带机里了。」',
+ '小蕙　「走廊那段洗掉了。坐电梯下来，去上院补条空镜吧。」',
+ '小蕙　「我先回 416 剪片。上院的灯还亮着，你一个人能拍吗？」',
+ '小蕙　「够了，别再拍了。从庙门绕回来，快。」',
+ '小蕙　「老规矩，我在对床敲两下。你要是还醒着，就回一下。」',
+ '小蕙　「刚到楼下。你还醒着吗？」'
 ]
 function newRoll(){
  return {digits:Array.from({length:route.length},()=>Math.floor(Math.random()*10)),images:[],notes:Array(route.length).fill(null),targets:[],messages:[]}
@@ -4040,7 +4386,7 @@ function newSession(){
  $('studio').hidden=$('endRoll').hidden=true;deskShot.forEach(o=>o.hidden=true)
 }
 function filmRecord(){
- if(practice||film.images[level])return
+ if(opening||practice||film.images[level])return
  let w=cv.width,h=cv.height,old=zoom
  zoom=false
  size(1152,648)
@@ -4073,8 +4419,8 @@ function storeDigit(n){
 }
 function pickLabel(x,y){
  let v=sceneTags[level],p=aim(v.pos)
- if(!p||v.hidden||roomState.eyes||roomState.shut)return false
- let radius=Math.max(13,p[2]*v.scale*.733)
+ if(!p||v.hidden||loc===1&&roomState.phase!=='entry')return false
+ let radius=Math.max(touchMode()?21:13,p[2]*v.scale*.733)
  if(Math.abs(x-p[0])>radius||Math.abs(y-p[1])>radius*.98)return false
  if(practice)toast('试拍不计入正片。')
  else storeDigit(level)
@@ -4238,7 +4584,8 @@ function hear(text,seconds=1.8){
 }
 function resetEvents(){
  river=driftState()
- roomState={light:true,time:0,lock:false,bed:false,shut:false,drape:0,climb:0,eyes:false,started:false,events:0,safe:false}
+ roomState=quietRoom()
+ $('railSound').hidden=$('nightLine').hidden=true;$('railSound').replaceChildren()
  $('buttons').classList.remove('roomBtns')
  $('lids').style.opacity=0
  resetEffects()
@@ -4246,7 +4593,7 @@ function resetEvents(){
  knockAt=.62;knockStart=-5
 }
 function eventPanel(){
- if(loc===1)bedControls()
+ if(loc===1)railPanel()
  if(loc===6){
   panelButton('port','←','',()=>nudgeBoat(-1)).setAttribute('aria-label','向左调整')
   panelButton('go',touchMode()?'起桨':'起桨　空格','major',toggleRow)
@@ -4371,51 +4718,6 @@ function tapDrum(x,y){
  if(++r.drumCount===3){r.drumCount=0;r.answerAt=age+.68}
 }
 
-function bedControls(){
- let q=roomState
- if(q.vigil){vigilButtons(q);return}
- $('buttons').classList.add('roomBtns')
- let cmds=[
-  ['lamp',q.light?'关灯':'开灯',!q.light],
-  ['boltBtn',q.lock?'开锁':'反锁',q.lock],
-  ['bunk',q.bed?'下床':'上床',q.bed],
-  ['curtain',q.shut?'掀开床帘':'拉上床帘',q.shut],
-  ['doze',q.eyes?'睁眼':'装睡',q.eyes],
-  ['respond','应声',false],
-  ['outside','开门',false]
- ]
- $('buttons').replaceChildren()
- for(let [id,name,on] of cmds){
-  let b=panelButton(id,name,on?'selected':'',()=>bedAct(id))
-  b.disabled=(q.eyes&&!['doze','respond'].includes(id))||((id==='doze'||id==='curtain')&&!q.bed)||(q.bed&&['boltBtn','outside'].includes(id))
-  b.setAttribute('aria-pressed',String(on))
- }
-}
-function bedAct(id){
- if(frozen()||loc!==1)return
- const q=roomState;q.started=true
- let midnight=q.time>=12
- if(id==='respond'){
-  if(midnight){resolveRound(false,'你刚出声，她就在门外用你的声音又说了一遍。');return}
-  hear('“谁呀？”',1.6)
- }
- if(id==='outside'){
-  if(q.lock)hear('咔。',.86)
-  else if(midnight){resolveRound(false,'门外没人，门把手却没松开。');return}
-  else{hear('走廊空着。',1.45);q.peek=age}
- }
- if(id==='doze'&&q.bed){
-  if(q.eyes&&midnight&&!q.safe){resolveRound(false,'你睁眼时，对床还没有翻身。');return}
-  q.eyes=!q.eyes
-  if(!q.eyes&&q.safe){resolveRound(true,'门外的脚步走远了。');return}
- }
- if(id==='lamp')q.light=!q.light
- if(id==='boltBtn'&&!q.bed){q.lock=!q.lock;q.peek=null}
- if(id==='bunk'){q.bed=!q.bed;q.shut=false;q.eyes=false}
- if(id==='curtain'&&q.bed)q.shut=!q.shut
- cue(['bunk','curtain','doze'].includes(id)?'linen':id==='lamp'?'switch':'latch',.46,0,1.12)
- bedControls()
-}
 function corridorKnock(){
  if(!task.faults.includes('knock')||Math.abs(pov.z+12.5)>7.6)return
  if(age>=knockAt){
@@ -4443,12 +4745,7 @@ function drawEvents(){
   $('oarCount').textContent=Math.max(0,riverLength-river.distance).toFixed(1)+' m'
   if($('port')){$('port').classList.toggle('selected',river.course<-.07);$('star').classList.toggle('selected',river.course>.07)}
  }
- if(loc===1){
-  let q=roomState
-  let v=Math.floor(q.time)
-  $('clockRoom').textContent=v<12?'23:59:'+pad2(48+v):'00:00:'+pad2(v-12)
-  $('lids').style.opacity=q.eyes&&!finishState?'.987':'0';showVigil()
- }
+ if(loc===1&&!finishState)showRail()
  if(loc===4&&task.faults.includes('knock')&&Math.abs(pov.z+12.5)<7.61&&!finishState){
   let u=age-knockStart
   let f=[0,.416,.71].map(x=>u-x).filter(x=>x>=0).pop()
@@ -4468,7 +4765,7 @@ function resetEffects(){
 }
 function startSession(){
  if(!opening)return
- opening=false;$('coldOpen').hidden=true;$('hud').hidden=false
+ opening=false;$('coldOpen').hidden=true;enterRound()
  if(wantSound&&muted)toggleMute()
  toast('');cue('frame',.38);openRules(true)
 }
@@ -4685,118 +4982,168 @@ function alarmIntro(dt){
  rearScreen()
 }
 
-// Midnight: the phone, the fabric and the other person's breathing are separate inputs.
-// During a call or a struggle the clock runs only if the player is in control.
-function startVigil(q){
- q.vigil=true;q.safe=false;q.air=1;q.gap=0;q.round=-1
- q.sequence=chooseOne([['phone','breath','pull','breath'],['pull','phone','breath','pull'],['phone','pull','breath','phone']])
- q.wait=.79;q.event=null;q.silenced=false
- bedControls()
-}
-function visitBed(q){
- q.round++
- q.event=q.sequence[q.round]||'turn'
- q.silenced=false;q.air=1;q.gap=0;q.beat=0;q.reserve=0
- q.who=q.round>1?'我自己':'小许'
- q.duration=({phone:3.93,pull:4.31,breath:4.73,turn:5.2})[q.event]+.42*Math.random()
- if(q.event==='turn'){
-  q.safe=true;cue('linen',.71,-.81,.77);hear('对床翻了个身。',5.4)
- }else if(q.event==='phone'){
-  cue('buzz',.53,.36);hear('枕头下面，手机在震。',1.89)
- }else if(q.event==='pull'){
-  cue('linen',.52,-.61);hear('床帘被掀开了一指。',2.71)
- }else{
-  cue('step',.49,.52,.77);hear('有脚步停在床边。',1.49)
+// One voluntary gesture. The response window begins only after a complete phrase.
+function quietRoom(){
+ const two=()=>['far','far']
+ const wrong=chooseOne([['far'],['far','far','far']])
+ const middle=shuffle([wrong,two(),['near','near']])
+ return {
+  phase:'entry',light:true,time:0,inBed:false,clock:0,turn:-1,sent:0,
+  sequence:[two(),...middle,['far','near']],signals:[],far:0,near:0,bend:0,
+  farAt:-8,nearAt:-8,myTap:-8,otherTap:-8,extra:0,text:'',until:0,answered:0
  }
- bedControls()
 }
-function vigilButtons(q){
- const host=$('buttons')
- host.replaceChildren()
- panelButton('wake','睁眼','',()=>bedAct('doze'))
- panelButton('muteCall',q.silenced?'已静音':'按掉来电',q.silenced?'selected':'',()=>{
-  if(q.event!=='phone'||q.silenced)return
-  q.silenced=true;cue('switch',.26);$('muteCall').textContent='已静音'
-  hear('通话记录　·　04:16',1.46)
- })
- holdElement(panelButton('grip','按住床帘',''),v=>{q.grip=v})
- holdElement(panelButton('air','按住屏息',''),v=>{q.hold=v})
- panelButton('answerNight',q.event==='phone'?'接听':'应声','',()=>bedAct('respond'))
+function railPanel(){
+ const b=panelButton('answerRail','','major',tapRail)
+ b.innerHTML='<span></span><i></i>'
+ setInstruction('小蕙的台灯还亮着。')
 }
-function guardBed(dt){
+function railText(words,duration){
  const q=roomState
- if(!q.event){q.wait-=dt;if(q.wait<=0)visitBed(q);return}
- const event=q.event
- q.beat+=dt
- let grip=q.grip||keys.has('KeyD'),hold=q.hold||keys.has('Space')
- q.air=clamp(q.air+dt*(hold?-.222:.58),0,1)
- if(q.air===0){resolveRound(false,'你猛吸了一口气。床帘外也吸了一口。');return}
- if(event==='phone'){
-  if(!q.silenced&&q.beat>(q.vibe??.8)){cue('buzz',.51,.36);q.vibe=q.beat+.83}
-  if(!q.silenced&&q.beat>=q.duration){resolveRound(false,'第四次震动时，枕头下面传出一句“喂”。');return}
-  if(q.silenced&&q.beat>1.38)q.beat=q.duration
- }
- if(event==='pull'){
-  q.gap=clamp(q.gap+dt*(grip?-.82:q.beat<q.duration-.64?.46:0),0,1)
-  q.drape=1-.72*q.gap
-  if(q.gap>=1){resolveRound(false,'她替你拉开了床帘。');return}
-  if(q.beat>2.02&&!q.hiss){q.hiss=true;cue('linen',.34,.24,.59);hear('“我看见你了。”',1.35)}
- }
- if(event==='breath'){
-  if(q.beat>=1.13&&!q.near){cue('breath',.63,.66);q.near=true;hear('呼吸声贴上了床帘。',2.49)}
-  if(q.beat>2.22&&q.beat<q.duration-.71&&!hold)q.reserve+=dt
-  if(q.reserve>.32){resolveRound(false,'你的呼吸跟它重在了一起。');return}
-  if(q.beat>q.duration-.71&&!q.gone){q.gone=true;cue('step',.24,-.51,.82);hear('脚步远了。',1.16)}
- }
- if(q.beat<q.duration)return
- if(q.safe){resolveRound(true,'对床翻了个身。');return}
- q.wait=1.15;q.event=null;q.gap=0;q.near=q.hiss=q.gone=false;q.vibe=.81
- q.air=1;q.grip=q.hold=false;bedControls()
+ q.text=words;q.until=q.time+duration
 }
-function showVigil(){
- let q=roomState
- if(!q.vigil||finishState)return
- let e=q.event,hold=q.hold||keys.has('Space')
- $('air').classList.toggle('selected',!!hold)
- $('grip').classList.toggle('selected',!!q.grip||keys.has('KeyD'))
- $('meterBox').hidden=!e||q.safe
- $('hands').hidden=e!=='phone'||q.silenced
- if(e==='phone'){
-  $('callerName').textContent=q.who;$('callTime').textContent=q.round>1?'04:16':'00:00'
-  gauge('振动',q.silenced?'已停止':'来电',q.beat/q.duration,'amber')
+function switchBunk(phase){
+ const q=roomState
+ q.phase=phase;q.clock=0
+}
+function nextKnocks(){
+ const q=roomState
+ q.turn++;q.sent=0
+ if(q.turn===q.sequence.length){
+  switchBunk('after')
+  q.text='';cue('linen',.23,.68,.79)
+  return
  }
- if(e==='pull')gauge('帘缝',Math.floor(100*q.gap)+'%',q.gap,q.gap>.53?'danger':'')
- if(e==='breath')gauge('余气',Math.floor(100*q.air)+'%',q.air,q.air<.3?'amber':'')
- $('lids').style.opacity=e==='pull'?.58-.33*q.gap:e==='phone'&&!q.silenced?.73:.968
+ switchBunk('listen')
+ const pattern=q.sequence[q.turn]
+ q.pattern=pattern
+ q.delay=q.turn===0?1.48:1.15+Math.random()*.69
+ q.between=.56+Math.random()*.085
+ q.window=q.turn===0?5:3.94
+ q.expected=pattern.length===2&&pattern.every(place=>place==='far')
+ if(q.turn===0)railText('“睡了吗？”',1.36)
+ if(pattern[0]==='near')railText('“再回我一下。”',1.84)
+ if(q.turn===4)railText('“小声一点。”',1.95)
+}
+function railHit(place){
+ const q=roomState,far=place==='far',own=place==='own',other=place==='other'
+ if(far){q.farAt=q.time;q.far=1}
+ else{q.nearAt=q.time;q.near=1}
+ const pos=far?[-.719,2.077,-4.421]:[.816,2.102,own?-4.086:-4.19]
+ const el=document.createElement('span')
+ el.className='railHit'+(far?' distant':'')
+ el.textContent='叩'
+ $('railSound').appendChild(el)
+ q.signals.push({at:q.time,el,pos})
+ cue(far?'ironFar':'ironNear',far?.49:own?.35:.57,far?.38:own?-.26:.03,other?.95:1)
+}
+function tapRail(){
+ const q=roomState
+ if(frozen()||loc!==1)return
+ if(q.phase==='entry'){
+  q.light=false;switchBunk('climb')
+  cue('switch',.41);cue('linen',.36,.24,.95);setInstruction('')
+  return
+ }
+ if(q.phase!=='reply')return
+ q.myTap=q.time+.156
+ switchBunk('tap')
 }
 function nightRoom(dt){
  const q=roomState
- if(q.started||age>=8)q.time+=dt
- q.climb+=clamp((q.bed?1:0)-q.climb,-dt*1.36,dt*1.36)
- q.drape+=clamp((q.shut?1:0)-q.drape,-dt*2.17,dt*2.17)
- let u=ease(q.climb)
- pov.y=1.479+u*.761+.032*Math.sin(age*.83)*u
- pov.z=-4.663+u*2.088;pov.a=pi+(q.peek!=null&&age-q.peek<1.2?.078*Math.sin((age-q.peek)*2.62):0)
- pov.p=-.009-.262*u
- if(q.vigil){guardBed(dt);return}
- if(q.eyes&&q.time<10)q.time+=dt*2.3
- let times=[3.8,10.74,12.04,14.66,16.33]
- if(q.time<times[q.events])return
- switch(q.events++){
- case 0:cue('step',.32,-.51);hear('门外　·　脚步声',1.49);break
- case 1:cue('latch',.33);hear('钥匙在锁孔里转了一圈。',1.36);break
- case 2:cue('knock',.76,-.25);hear('咚。咚、咚。',2);break
- case 3:
-  if(q.light){resolveRound(false,'门缝底下，漏出去一线灯光。');return}
-  cue('latch',.51,.14);hear('“是我。没带钥匙。”',2.57);break
- case 4:
-  if(!q.lock){resolveRound(false,'门把手向下压了一下。门开了。');return}
-  if(!q.bed||!q.shut||!q.eyes){resolveRound(false,'“你还醒着啊。”');return}
-  startVigil(q);break
+ if(q.phase==='entry')return
+ q.time+=dt;q.clock+=dt
+ const t=q.clock
+ q.far=Math.exp(-8*(q.time-q.farAt));q.near=Math.exp(-9*(q.time-q.nearAt))
+ if(q.phase==='climb'){
+  const dark=ease(t/.47)*(1-ease((t-.77)/.96))
+  $('lids').style.opacity=dark
+  if(t>=.49&&!q.inBed){
+   q.inBed=true
+   pov={x:1.404,y:2.297,z:-4.19,a:-pi/2,p:-.107,angle:1.014}
+  }
+  if(t>1.76){
+   $('lids').style.opacity=0;setInstruction('不回应就装睡')
+   nextKnocks()
+  }
+  return
+ }
+ const sway=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1
+ pov.y=2.297+.005*sway*Math.sin(q.time*1.78)
+ pov.p=-.107+.004*sway*Math.cos(q.time*1.61)-.022*q.near*sway
+ pov.a=-pi/2+.0026*sway*Math.sin(q.time*.67)
+ const lean=q.phase==='listen'&&q.pattern[q.sent]==='far'?ease((t-q.delay+.86)/.76):q.phase==='reply'&&q.pattern[0]==='far'?.7:0
+ q.bend+=(lean-q.bend)*(1-Math.exp(-dt*3))
+ if(q.phase==='listen'){
+  if(t>=q.delay&&q.sent<q.pattern.length){
+   railHit(q.pattern[q.sent++])
+   q.delay=t+(q.sent===2?.84:q.between)
+   q.last=t
+  }
+  if(q.sent===q.pattern.length&&t-q.last>.52)switchBunk('reply')
+ }else if(q.phase==='reply'){
+  if(t>=q.window){
+   if(q.expected){resolveRound(false,'对床敲了两下。她一直在等你。');return}
+   switchBunk('quiet')
+  }
+ }else if(q.phase==='tap'){
+  if(q.myTap>0&&q.time>=q.myTap&&!q.hit){
+   q.hit=true;railHit('own')
+  }
+  if(t>.57){
+   q.hit=false
+   if(!q.expected){
+    const msg=q.pattern.includes('near')?'回应你的那只手，和你在同一侧。':'小蕙只敲两下。'
+    resolveRound(false,msg);return
+   }
+   q.answered++;switchBunk('heard')
+   railText(q.answered===1?'“嗯，还醒着就好。”':'“你那边……还有谁？”',2.02)
+  }
+ }else if(q.phase==='heard'){
+  if(t>1.94)nextKnocks()
+ }else if(q.phase==='quiet'){
+  if(t>.65)nextKnocks()
+ }else if(q.phase==='after'){
+  // The player kept still. A third hand wearing the same thread answers for them.
+  q.extra=ease((t-.27)/1.34)
+  if(t>.58&&!q.rustle){q.rustle=true;cue('breath',.28,.74,.83)}
+  if(t>1.69&&q.otherTap<0)q.otherTap=q.time+.32
+  if(q.otherTap>0&&q.time>=q.otherTap&&!q.echo){
+   q.echo=true;railHit('other')
+  }
+  if(t>3.2&&!q.buzz){q.buzz=true;cue('buzz',.53,-.32)}
+  if(t>3.92)resolveRound(true,recorderLines[level])
  }
 }
+function showRail(){
+ const q=roomState,btn=$('answerRail')
+ if(!btn)return
+ const entry=q.phase==='entry',live=q.phase==='reply'
+ let second=Math.floor(q.time)
+ $('clockRoom').textContent=second<2?'23:59:'+pad2(58+second):'00:00:'+pad2(second-2)
+ $('clockRoom').hidden=q.phase==='climb'||q.phase==='after'
+ $('bottom').hidden=['climb','after'].includes(q.phase)
+ btn.disabled=!entry&&!live
+ const name=(entry?'上床':live?'轻敲一下':q.phase==='tap'?'叩':q.phase==='quiet'?'装睡':'静听')
+ const label=btn.querySelector('span'),txt=name+(!touchMode()&&(live||entry)?'　空格':'')
+ if(label.textContent!==txt)label.textContent=txt
+ btn.querySelector('i').style.transform='scaleX('+(live?clamp(1-q.clock/q.window,0,1):0)+')'
+ const line=$('nightLine')
+ line.hidden=!q.text||q.time>=q.until
+ if(!line.hidden&&line.textContent!==q.text)line.textContent=q.text
+ $('railSound').hidden=!q.inBed
+ q.signals=q.signals.filter(({el,pos,at})=>{
+  const u=(q.time-at)/.46
+  if(u>=1){el.remove();return false}
+  const p=aim(pos)
+  if(!p){el.hidden=true;return true}
+  el.hidden=false;el.style.left=p[0]+'px';el.style.top=p[1]+'px'
+  el.style.opacity=1-ease((u-.48)/.52);el.style.setProperty('--wave',(.38+u*.91).toFixed(3))
+  return true
+ })
+}
 
-let cab={},passer={},mic={},wingState={}
+let cab={},passer={},takeClock={},wingState={}
 const pressing=()=>heldGo||keys.has('Space')
 function setTake(){
  cab={open:0,time:0,button:false,failed:null}
@@ -4804,10 +5151,10 @@ function setTake(){
  wingState={entry:loc===4&&!task.run&&round===0,turn:null,near:0,far:0}
  if(wingState.entry)wingState.near=0
  if(loc===4&&!task.run)passer.z=-33.7
- mic={fill:0,signal:0,pan:0,ping:0,pulse:0,wrong:0,settle:0}
+ takeClock={time:0,played:0,ready:false,sounded:false}
  $('rule').textContent=''
- $('focusRing').hidden=loc!==0
- $('meterBox').hidden=![0,2,5].includes(loc)||!!task.lobby
+ $('lakeTime').hidden=loc!==0||opening
+ $('meterBox').hidden=![2,5].includes(loc)||!!task.lobby
  $('meterBox').dataset.scene=loc
  $('meterBox').className=''
  $('meterBox').querySelector('i').style.width='0%'
@@ -4895,12 +5242,6 @@ function showCab(){
  btn.disabled=!cab.ready||cab.button
  btn.classList.toggle('on',cab.button)
 }
-function reticle(x,y,d){
- const dir=facing(pov.a,pov.p),side=[Math.cos(pov.a),0,Math.sin(pov.a)],up=cross(side,dir)
- const k=2*Math.tan(field()/2)/innerHeight
- let ray=plus(dir,plus(mul(side,(x-innerWidth/2)*k),mul(up,(innerHeight/2-y)*k)))
- return plus([pov.x,pov.y,pov.z],mul(ray,d))
-}
 function turnWing(){
  if(loc!==4||task.run||frozen()||wingState.turn)return
  let dest=Math.cos(pov.a)>=0?pi:0
@@ -4940,50 +5281,6 @@ function focusAhead(){
  }
  home()
 }
-function soundPoint(){
- if(task.track===2)return inscriptionPoint
- if(task.track===1)return [-2.76+1.21*Math.sin(age*.67),.025,-4.52+.956*Math.cos(age*.68)]
- return [2.48+.24*Math.sin(age*1.28),.025,-6.17]
-}
-function pointCamera(pos){
- const n=norm(sub(pos,[pov.x,pov.y,pov.z]))
- pov.a=Math.atan2(n[0],-n[2]);pov.p=clamp(Math.asin(n[1]),-1.19,1.24);$('restore').hidden=false
-}
-function recordField(dt){
- let m=mic,down=pressing(),dir=norm(sub(soundPoint(),[pov.x,pov.y,pov.z]))
- let da=Math.atan2(dir[0],-dir[2])-pov.a,dp=Math.asin(dir[1])-pov.p
- let d=Math.hypot(Math.atan2(Math.sin(da),Math.cos(da)),dp)
- m.pan=clamp(Math.sin(da)*2.8,-1,1)
- m.angle=Math.atan2(-dp,Math.atan2(Math.sin(da),Math.cos(da)))
- m.signal=clamp(1-d*1.65,.07,1)
- m.on=d<(zoom?.061:.094)+(task.track===1?.017:0)
- let s=age%6.3
- m.warn=task.track>0&&s>3.34&&s<5.38
- m.red=m.warn&&s>4.24
- if(m.warn&&!m.was){cue('under',.46,-m.pan,.82);hear('水下　·　“再来一条。”',1.86)}
- m.was=m.warn
- if(age>=m.ping&&!m.warn){
-  cue(['drop','linen','knock'][task.track],.116+.46*m.signal,m.pan,[1,.86,.77][task.track])
-  m.ping=age+(task.track===2?1.8:1.33)
- }
- if(down&&m.red){
-  m.wrong+=dt
-  if(m.wrong>.64){resolveRound(false,'水下的声音盖过了你。');return}
- }else m.wrong=Math.max(0,m.wrong-dt*2.2)
- if(down&&m.on&&!m.red)m.fill=Math.min(1,m.fill+dt/[1.89,2.8,2.4][task.track])
- else if(down&&!m.on)m.fill=Math.max(0,m.fill-.04*dt)
- if(m.fill>=1)resolveRound(true,['水声。','风声。','石头上，传来三下敲门声。'][task.track])
-}
-function showField(){
- let m=mic,ring=$('focusRing')
- ring.className=(m.on?'locked ':'')+(m.red?'reverse':'')
- ring.style.setProperty('--direction',(m.angle||0)+'rad')
- let msg=m.red?'逆相 · 水下':m.warn?'水下信号 ↑':m.on?'● 已对准':Math.round(m.signal*100)+'%　信号'
- gauge(msg,(pressing()?'REC　':'')+Math.floor(m.fill*100)+'%',m.fill,m.red?'danger':m.warn?'amber':'')
- $('go').classList.toggle('on',pressing())
-
-}
-
 // Rewind only with the deck in view. A brief glance freezes his chair,
 // a sustained look sends it back. Rapid taps cannot erase the time spent looking away.
 function rewind(dt){
@@ -5103,7 +5400,7 @@ $('sprintPractice').onclick=()=>beginPractice(4,true)
 for(let [i,k] of route.entries()){
  const b=document.createElement('button')
  b.dataset.page=pad2(i+1)
- b.innerHTML=visits[i]+'<small>'+['三轨收音','划船过桥','第七排 · 倒带','八站下行','八段回廊 · 追逐','红灯停步','零点来电'][i]+'</small>'
+ b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','第七排 · 倒带','八站下行','八段回廊 · 追逐','红灯停步','隔帘暗号'][i]+'</small>'
  b.onclick=()=>beginPractice(i);$('drills').appendChild(b)
 }
 addEventListener('keydown',e=>{
@@ -5135,6 +5432,8 @@ addEventListener('keydown',e=>{
   return
  }
  keys.add(c)
+ if(loc===0&&['Digit1','Digit2','Numpad1','Numpad2'].includes(c))judgeLake(c.endsWith('2'))
+ if(loc===1&&c==='Space')tapRail()
  if(loc===6&&c==='Space')toggleRow()
  if(loc===5&&c==='Space')shutCab()
  if(c==='KeyF')flashlight()
@@ -5145,7 +5444,7 @@ addEventListener('keydown',e=>{
 })
 addEventListener('keyup',e=>{keys.delete(e.code);if(cinema&&(e.code==='Space'||e.code==='KeyZ'))cut.hold=false})
 addEventListener('blur',()=>{releaseKeys();lastTime=0})
-document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){releaseKeys();if(cinema&&!cut.paused)pauseFilm();else if(!frozen()&&(task.run||[1,2,3,5,6].includes(loc)))openMenu()}})
+document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){releaseKeys();if(cinema&&!cut.paused)pauseFilm();else if(!frozen()&&(task.run||[0,1,2,3,5,6].includes(loc)))openMenu()}})
 addEventListener('resize',()=>{forcePaint=true})
 // Use a small neutral zone around the way the player held the phone on activation.
 const motion={on:false,base:null,value:0,angle:null,pending:false,timer:0}
