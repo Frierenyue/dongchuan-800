@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#090e11"><title>东川路八百号</title>
-<meta name="description" content="一段拍摄时间在明天的录像。天亮前，跟着 B 机回到 416。原创校园微恐游戏。">
+<meta name="description" content="期末周，你留在学校拍摄纪录片作业。存储卡里却有一段明天凌晨的录像。">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="东川路八百号">
 <meta property="og:description" content="一部没拍完的校园纪录片。七处夜景，一台 B 机。">
@@ -436,6 +436,85 @@ body.reading :is(#focusRing,#alarmCue,#hands,#meterBox){visibility:hidden}
  #hud .meter .unit{display:none}
  #hud nav button{padding-inline:5px}
 }
+
+/* Phone gestures are optional. Keep every action reachable with one finger. */
+#tilt{position:absolute;top:calc(var(--edge) + 57px);right:var(--gutter);padding:0 14px;height:40px;pointer-events:auto;color:#f5e3b9;font-size:13px}
+#tilt[aria-pressed="true"]{border-color:var(--jade);color:var(--jade)}
+body.reading #tilt{visibility:hidden}
+#buttons #port,#buttons #star{min-width:49px;height:47px;font:20px var(--num)}
+#buttons #go:disabled{opacity:.56}
+#buttons #go.on:disabled{opacity:.97}
+#hud[data-take="6"] #buttons{flex-wrap:nowrap}
+#hud[data-take="6"] #buttons #go{min-width:107px}
+#coldOpen,#cover,#manual,#studio{touch-action:pan-y;overflow-y:auto;overscroll-behavior:contain}
+#coldOpen .prologue{max-width:29em;text-wrap:pretty}
+#coldOpen .firstActions button{height:45px}
+#coldOpen .firstActions{flex-wrap:wrap}
+#coldOpen{padding-top:max(5vh,env(safe-area-inset-top));padding-bottom:max(5vh,env(safe-area-inset-bottom))}
+@media(pointer:coarse),(max-width:760px){
+ #hud #steer{display:block}
+ #hud #buttons>button{min-height:44px;touch-action:none}
+ #hud #buttons.roomBtns button{min-height:39px}
+ #hud #buttons{gap:8px}
+ #hud #buttons #go{min-width:112px}
+ #hud{padding: max(var(--edge),env(safe-area-inset-top)) max(var(--gutter),env(safe-area-inset-right)) max(calc(5px + var(--edge)),env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left))}
+ #hud[data-take="run"] #tilt,#hud[data-take="6"] #tilt{top:calc(var(--edge) + 57px)}
+ #hud[data-take="run"]:has(#exitPractice:not([hidden])) #tilt,#hud[data-take="6"]:has(#exitPractice:not([hidden])) #tilt{top:calc(var(--edge) + 93px)}
+}
+@media(max-width:550px){
+ #coldOpen .firstActions button{min-width:0;font-size:13px;padding-inline:9px;flex:1}
+ #coldOpen .firstActions{width:100%;flex-wrap:nowrap}
+ #coldOpen>section{width:100%}
+ #coldOpen .callSheet p{font-size:clamp(12px,3.6vw,15px)}
+ #coldOpen .callSheet{padding-left:10px}
+ #hud[data-take="4"] .tools{justify-content:flex-end}
+ #hud[data-take="4"] #steer{bottom:calc(141px + env(safe-area-inset-bottom));left:var(--gutter)}
+ #hud #buttons:not(.roomBtns)>button{font-size:15px;padding:0 14px}
+ #hud[data-take="4"] #walkOn{min-width:100px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #coldOpen{padding:12px 6vw}
+ #coldOpen h1{font-size:10.8vh;line-height:1.05;margin:4px 0 6px}
+ #coldOpen .prologue{font-size:13px;line-height:1.62}
+ #coldOpen .callSheet{margin:9px 0 11px}
+ #coldOpen .callSheet p{font-size:12px;line-height:1.5;margin-top:3px}
+ #coldOpen .rating{margin:4px 0;font-size:12px}
+ #coldOpen .firstActions button{height:39px}
+ #hud #buttons.roomBtns button{min-height:33px}
+ #hud #buttons{gap:5px}
+ #hud[data-take="4"] #steer{bottom:28%}
+ #meterBox[data-scene="2"]{top:17%}
+ #hud #meterBox[data-scene="5"]{bottom:22%}
+ #hud #aural{bottom:27%}
+ #hud[data-take="1"] #aural{bottom:38%}
+}
+
+
+@media(orientation:landscape) and (max-height:510px) and (min-width:560px){
+ #manual{padding:8px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left));justify-content:center}
+ #manual .paper{max-width:728px;padding:9px 19px 10px 31px}
+ #manual #clauses{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:15px;margin:4px 0;padding:5px 0}
+ #manual #clauses li{font-size:clamp(12px,2vw,15px);line-height:1.7;gap:7px;letter-spacing:0}
+ #manual #clauses li span{font-size:10px;width:37px}
+ #manual #verse{font-size:14px;min-height:0;padding-top:7px}
+ #manual .turnPage{margin-top:5px}
+ #manual .titleRow{margin:0}
+ #manual .chop{width:32px;height:32px;font-size:11px}
+}
+@media(max-width:365px){#coldOpen .firstActions button{font-size:12px;padding-inline:4px}}
+
+
+@media(max-height:520px) and (orientation:landscape) and (max-width:940px){
+ #hud[data-take="5"] nav #menu span,#hud[data-take="5"] nav #read svg,#hud[data-take="5"] nav #shock i{display:none}
+ #hud[data-take="5"] nav button{font-size:12px;padding:0 7px}
+ #hud[data-take="5"] nav{gap:4px}
+ #hud[data-take="5"] #meterBox{left:var(--gutter);transform:none;bottom:23%;width:24vw}
+}
+@media(orientation:portrait) and (max-width:430px){
+ #hud #meterBox[data-scene="2"]{top:19%}
+ #hud[data-take="2"] #aural{bottom:29%;font-size:14px}
+}
+
 </style></head>
 <body>
 <div id="loading"><b>东川路八百号</b><span id="loadingMsg">正在装入 B 机的存储卡…</span></div>
@@ -461,7 +540,7 @@ body.reading :is(#focusRing,#alarmCue,#hands,#meterBox){visibility:hidden}
 </div>
 <div id="counts" hidden><div id="beads"></div><span id="stepCount"></span></div>
 <div id="wallNumber" hidden></div>
-<button id="restore" hidden>视角归位</button><div id="focusRing" hidden><b></b><i></i></div>
+<button id="tilt" hidden aria-pressed="false">体感</button><button id="restore" hidden>视角归位</button><div id="focusRing" hidden><b></b><i></i></div>
 <div id="meterBox" hidden><div class="line"><span id="meterLine"></span><strong id="meterVal"></strong></div><div class="road"><i></i></div></div>
 <div id="hands" hidden><span id="callTime"></span><b id="callerName"></b><small>来电</small></div>
 <div id="alarmCue" hidden>跑</div>
@@ -483,10 +562,10 @@ body.reading :is(#focusRing,#alarmCue,#hands,#meterBox){visibility:hidden}
 <div id="passedDrill" class="retry" hidden><button id="drillMenu">换一关</button><button id="repeatDrill">再练一次</button><button class="major" id="toShift">返回主线</button></div></div>
 <div id="black"></div>
 <div id="cover" hidden role="dialog" aria-modal="true" aria-label="摄制组"><div class="page">
-<div class="eyebrow" id="eyebrow">MINHANG　/　NIGHT SHIFT</div>
+<div class="eyebrow" id="eyebrow">SJTU　/　FINAL CUT</div>
 <div class="line"><h2 id="heading">摄制组</h2><span id="best"></span></div>
 <p id="intro"></p>
-<p id="keys">R　翻守则　　P　机内回放　　M　声音　　Esc　暂停<br>拖动环顾 · 滚轮放大 · WASD 走动 · C 正向 · F 手电 · E 开门 · Q 回头<br>按住空格收音、关门或推车。龙舟、归架和追逐用 A / D。书车按 1、2、3。<br>走廊走到尽头再提交，每一类变化标一次。寝室按住 D 攥住床帘，空格屏息。</p>
+<p id="keys"></p>
 <div class="divider">单关练习 <span>保留主线进度</span></div>
 <div id="drills"></div><button id="sprintPractice">单练　／　红灯追逐</button>
 <div class="extras"><label><input id="hard" type="checkbox"> 一命夜巡</label><span id="modeText"></span></div>
@@ -494,7 +573,7 @@ body.reading :is(#focusRing,#alarmCue,#hands,#meterBox){visibility:hidden}
 </div></div>
 <div id="manual" hidden role="dialog" aria-modal="true" aria-label="夜拍守则">
  <article class="paper">
- <div class="paperTop"><span>《东川路八百号》</span><span>B 机 · 夜班摄影</span></div>
+ <div class="paperTop"><span>《东川路八百号》</span><span>B 机 · 期末摄制组</span></div>
  <div class="titleRow"><h2 id="sheetTitle">夜拍守则</h2><div class="chop">严禁<br>涂改</div></div>
  <ol id="clauses"></ol>
  <div class="marginalia" id="verse" hidden></div>
@@ -511,13 +590,13 @@ body.reading :is(#focusRing,#alarmCue,#hands,#meterBox){visibility:hidden}
 <div id="coldOpen" class="screen">
  <div class="viewMarks"></div><div class="filmID"><i></i> B-CAM　 /　 SJTU　 20:38</div>
  <section>
-  <small>上海交通大学闵行校区　·　学生夜拍手记</small>
+  <small>上海交通大学闵行校区　·　影视系</small>
   <h1>东川路八百号</h1>
-  <div class="prologue">你接过室友小许的 B 机，去补拍校园纪录片。<br>存储卡里已经有了最后一个镜头。<br>416 寝室，明天凌晨四点十六分。</div>
-  <div class="callSheet"><b>B 机　／　场记贴纸</b><p>卡的密码按场序排，数字在现场的<span>红签</span>上。<br>漏看了，翻机器里的回放。</p></div>
+  <div class="prologue">期末周，你和室友小许留校拍纪录片作业。<br>她剪片，你补拍思源湖和龙舟队夜训。<br>明早交片。可卡里已经有了最后一条。<br>416 寝室，明天凌晨四点十六分。</div>
+  <div class="callSheet"><b>B 机　／　场记贴纸</b><p>换了场景，记得翻翻<span>守则</span>。页脚会有新留言。<br>现场红签上的数字，按场序排好就是密码。</p></div>
   <div class="firstActions"><button id="boot" class="major">开机</button><button id="optAudio">声音　开</button><button id="optJolt">轻突脸　开</button></div>
   <p class="rating">虚构故事，含突脸与血迹。可关闭轻突脸。</p>
- </section><aside>东 川 路　８００ 号　／　夜 班 摄 影</aside>
+ </section><aside>东 川 路　８００ 号　／　期 末 作 业</aside>
 </div>
 <div id="studio" class="screen" hidden role="dialog" aria-label="机内回放">
  <div class="tapeTray">
@@ -732,7 +811,34 @@ geo('room',()=>{
 geo('wing',()=>{
  box(-3.8,-.081,-20,11.72,.16,40.2,'floor')
  box(-3.8,3.56,-20,11.72,.22,40.2,'wall')
- use('endwall',0,0,-40);use('endwall',0,0,0,pi)
+ // Small landings continue through both ends of the wing.
+ for(let z of [3.96,-43.96]){
+  box(0,-.081,z,4.2,.16,8,'floor');box(0,3.56,z,4.2,.22,8,'wall')
+  for(let sign of [-1,1]){
+   box(2.073*sign,1.72,z,.139,3.46,8,'wall')
+   box(1.991*sign,.56,z,.05,1.12,8,'jade')
+   box(1.98*sign,1.102,z,.081,.059,8,'trim')
+   box(1.98*sign,.108,z,.074,.21,8,'iron')
+   use('ceilingLight',0,3.45,z+sign*2.2)
+  }
+ }
+ use('endwall',0,0,-47.8);use('endwall',0,0,7.8,pi)
+ for(let z of [0,-40]){
+  box(0,3.015,z,4.09,.87,.19,'wall')
+  for(let d of [-1,1]){
+   box(1.616*d,1.298,z,.901,2.60,.17,'wall')
+   box(1.61*d,.55,z,.90,1.1,.19,'jade')
+   box(1.61*d,1.102,z,.90,.055,.209,'trim')
+   box(1.162*d,1.28,z,.088,2.56,.244,'metal')
+  }
+  box(0,2.531,z,2.369,.085,.25,'metal');box(0,.011,z,2.312,.022,.307,'trim')
+ }
+ for(let s of [-1,1])at(1.959*s,1.672,3.21,-s*pi/2,()=>{
+  box(0,0,0,1.69,1.074,.038,'iron')
+  face(0,0,.026,1.594,.983,'address')
+ })
+ use('bench',1.645,0,5.58,right)
+
  box(-5.91,1.725,0,7.64,3.45,.173,'wall')
  for(let s of [-1,1]){
  box(1.94*s,3.365,-20,.24,.207,40,'wall')
@@ -765,6 +871,32 @@ geo('exterior',()=>{
  for(let i=0;i<6;i++){let z=-i*8.0;box(8,.87,z,.098,4.27,.098,'dark');box(8,3.14,z,.235,.392,.235,'lamp');box(8,3.352,z,.294,.085,.294,'dark')}
 })
 inst('wing');inst('exterior')
+map('entranceBoard','#123636',(g,r,t)=>{
+ r(2,4,508,504,'#c6c59f');r(7,17,498,478,'#163838')
+ g.scale(1,3.85);t('上 院    /    入 口',256,50,43,'#f4f3dc',song,700)
+ t('E N T R A N C E     ·     0 0',256,100,19,'#d7dec8','Arial',600)
+},2)
+MAT.entryInk=['entranceBoard','ffffff',13]
+geo('entrySign',()=>{box(0,0,0,2.02,.51,.062,'iron');face(0,0,.037,1.982,.489,'entryInk')})
+inst('entrySign',0,2.942,.16)
+geo('passageLeaf',()=>{
+ box(0,1.26,0,1.139,2.501,.062,'trim')
+ for(let dir of [-1,1])at(0,0,0,dir>0?0:pi,()=>{
+  box(0,.608,.039,1.034,1.108,.032,'jade')
+  box(0,1.769,.039,.898,1.11,.03,'metal')
+  face(0,1.771,.056,.807,1.021,'#0b2329')
+  box(0,1.09,.093,1.01,.08,.081,'#bf9867')
+  box(0,.151,.069,1.073,.202,.022,'iron')
+  box(0,2.421,.048,1.078,.024,.02,'oak')
+ })
+})
+const portals=[0,-40].map(z=>[-1,1].map(s=>inst('passageLeaf',s*.572,0,z)))
+function placePortals(){
+ for(const [i,pair] of portals.entries()){
+  let gap=ease((4.26-Math.abs(pov.z+i*40))/2.56)
+  pair.forEach((leaf,j)=>leaf.pos[0]=(j?1:-1)*(.568+1.172*gap))
+ }
+}
 for(let i=0;i<8;i++){
  let z=-2.5-i*5;doors.push(inst('door',-2.1,0,z,left,{z,open:0,want:0}))
  inst('plate'+(101+Math.floor(i/2)),-1.716,2.42,z+.695,0,{plate:i})
@@ -893,7 +1025,7 @@ map('rock','#938370',(g,r)=>{for(let i=0;i<4300;i++){let x=rand()*512,y=rand()*5
 MAT.granite=['rock','fff1db',0]
 map('siyuan','#000',(g,r,t,l)=>{g.clearRect(0,0,S,S);g.save();g.scale(1,.43);for(let i=0;i<3;i++){t('思源湖'[i],256+(i===2?8:-5),214+i*370,345,'#a82219',ink,900)}g.restore()},1)
 MAT.engraved=['siyuan','ffffff',16]
-map('bao','#572819',(g,r,t)=>{g.scale(1,4);t('包 玉 刚 图 书 馆',256,64,53,'#ffdfa1',song,700)},2)
+map('bao','#572819',(g,r,t)=>{g.scale(1,4);t('图 书 馆',256,64,53,'#ffdfa1',song,700)},2)
 MAT.baoName=['bao','ffffff',13]
 make('lake',()=>{Q([0,0,-34],[145,0,0],[0,0,-68],'pool');B(0,-.095,12,135,.19,24,'yard')
  B(0,-.095,-45,132,.2,6,'stonework');B(0,.07,-42,132,.14,.32,'rough')
@@ -1197,7 +1329,7 @@ for(let s of [-1,1])for(let i=0;i<3;i++){
 
 // The reading room / coffered ceiling, pale timber and deep window bays.
 zone=2
-labelMap('libboard','#19322f','#f2e6cb','包玉刚图书馆','BAO YUGANG LIBRARY    /    8F',64)
+labelMap('libboard','#19322f','#f2e6cb','图书馆','CAMPUS LIBRARY    /    8F',64)
 labelMap('quiet','#813426','#fbeed9','请保持安静','S I L E N C E',67)
 labelMap('readingHall','#063835','#d6f0e1','第二阅览室','READING ROOM    02',73)
 MAT.libGlow=['libboard','f8eac8',13]
@@ -1211,7 +1343,7 @@ for(let [i,c] of ['文 学','历 史','艺 术','语 言','哲 学','社 科'].e
  t('0'+(i+1)+'      /      0'+(i+2),256,405,49,'#27231e',hei,600)},5)
 }
 map('sections','#e2dbc1',(g,r,t,l)=>{
- t('包玉刚图书馆',255,57,41,'#133432',song,800)
+ t('图书馆',255,57,41,'#133432',song,800)
  r(29,103,454,53,'#2e4f46')
  t('楼 层 索 引    /    DIRECTORY',254,131,22,'#f1e4c4',hei)
  ;['8F      文学艺术     /     本层  •','7F      阅览室        /        自修区','6F      社科图书     /     研讨室','1F      总服务台     /      大厅'].forEach((u,i)=>{
@@ -1589,7 +1721,7 @@ const spots=[
  {name:'上院',en:'SHANG YUAN',time:'03:58',message:'有人在室内打伞。',shots:[[.235,1.56,-.726,-.104,-.051,1.116],[-.27,1.466,-5.173,.225,-.062,1.121],[-2.986,1.529,-2.51,-.866,-.136,1.163]]}
 ]
 
-// Floor 02 and 06. Camera in the car, visitor waits in the hallway.
+// The camera stays in the moving car. Eight stops share a long passage.
 zone=5
 layerSets.push([]);colliders.push([])
 map('brushed','#8b8d89',(g,r,t,l)=>{
@@ -1652,27 +1784,27 @@ make('car',()=>{
  B(1.348,1.751,.187,.173,.01,.01,'amber');glow(1.348,1.756,.19,.33)
  for(let x of [-.17,0,.17])B(x,.009,.061,2.047,.027,.023,'metal')
  B(0,.009,.18,1.921,.031,.029,'gold')
- B(0,-.061,-6,6,.12,12,'floor')
- B(0,2.875,-6,6,.205,12,'wall')
- B(0,1.4,-11.73,5.81,2.936,.2,'jade')
+ B(0,-.061,-12,6,.12,24,'floor')
+ B(0,2.875,-12,6,.205,24,'wall')
+ B(0,1.4,-23.73,5.81,2.936,.2,'jade')
  for(let j of [-1,1]){
- B(j*1.926,1.4,-5.927,.19,2.92,11.96,'wall')
- B(j*1.814,.576,-5.927,.041,1.162,11.96,'jade')
- B(j*1.787,1.159,-5.927,.049,.056,11.96,'trim')
- for(let z of [-2.77,-6.25,-9.71])A(j*1.772,0,z,-j*pi/2,()=>{
+ B(j*1.926,1.4,-11.927,.19,2.92,23.96,'wall')
+ B(j*1.814,.576,-11.927,.041,1.162,23.96,'jade')
+ B(j*1.787,1.159,-11.927,.049,.056,23.96,'trim')
+ for(let z of [-2.77,-6.25,-9.71,-13.2,-16.72,-20.23])A(j*1.772,0,z,-j*pi/2,()=>{
  use('door',0,0,0)
  frame(0,1.17,.033,1.236,2.401,.08,.093,'iron')
  V(0,1.68,-.029,.818,.775,'dark')})
  }
- for(let z of [-1.623,-5.73,-9.97]){use('ceilingLight',0,2.762,z);glow(0,2.419,z,1.406,'ice')}
- use('bench',.285,0,-10.652)
- V(0,1.733,-11.566,2.026,.767,'liftWing')
- use('exitSign',0,2.16,-6.804)
+ for(let z of [-1.623,-5.73,-9.97,-14.15,-18.33,-22.51]){use('ceilingLight',0,2.762,z);glow(0,2.419,z,1.406,'ice')}
+ use('bench',.285,0,-22.652)
+ V(0,1.733,-23.566,2.026,.767,'liftWing')
+ use('exitSign',0,2.24,-8.804);use('exitSign',0,2.24,-18.11)
  B(0,2.502,.099,.63,.239,.069,'iron')
 })
 const carNum=make('level2',()=>V(0,0,0,.524,.189,'panel2'),0,2.501,.139)
 for(let n of [1,3,4,5,6,7,8])geo('level'+n,()=>V(0,0,0,.524,.189,'panel'+n))
-// Both leaves have a real aperture. The trailing passenger stays visible while the door is held.
+// Both leaves follow the same latched close command.
 for(let side of [-1,1])geo('slideDoor'+side,()=>{
  const x=-.126*side,w=.532
  B(0,.43,0,1.063,.86,.081,'steel')
@@ -1955,72 +2087,6 @@ function poseTraveler(actor,colour,x,z,yaw,phase,strength){
    joint(shoe,[s*.104,rise,step])
  }
 }
-// The book trolley follows the aisle. Covers and leaves pivot about the bound edge.
-zone=2
-map('cartSign','#172f2c',(g,r,t,l)=>{r(4,9,504,494,'#c8b981');r(8,20,496,472,'#173334')
- g.scale(1,3.67);t('还 书 处',254,54,63,'#f0dcad',song,800);t('BOOK   RETURN',254,107,23,'#f0dcad',hei,600)},1)
-MAT.returnPlaque=['cartSign','fff9e0',13]
-make('returns',()=>{
- B(0,.619,0,2.617,1.237,.54,'oak');B(0,1.267,0,2.731,.08,.623,'birch')
- B(0,1.037,.279,1.851,.206,.071,'iron');B(0,1.033,.32,1.777,.132,.008,'obsidian')
- B(0,1.971,-.109,1.866,.535,.084,'brass');V(0,1.971,-.063,1.813,.491,'returnPlaque')
- for(let s of [-1,1])R([s*.804,1.238,-.135],[s*.804,1.728,-.135],.026,'brass',8)
- use('bankLamp1',.975,1.301,.014)
-},0,0,-17.83)
-geo('trolley',()=>{
- B(0,.801,0,1.606,.09,.842,'trim');B(0,.85,0,1.566,.024,.817,'oak')
- for(let j of [-1,1]){
-  B(0,.881,j*.402,1.588,.065,.032,'brass')
-  B(j*.786,.88,0,.031,.062,.827,'brass')
-  for(let z of [-.36,.36])R([j*.743,.103,z],[j*.743,.926,z],.029,'alloy',10)
-  R([j*.742,.897,.358],[j*.742,.922,.482],.025,'brass',8)
- }
- R([-.745,.922,.482],[.745,.922,.482],.034,'iron',14)
- B(0,.252,0,1.593,.068,.844,'trim')
- shade(0,0,1.977,1.427)
-})
-geo('textBlock',()=>{
- B(0,.029,0,.391,.058,.505,'paper')
- for(let i=0;i<5;i++)B(0,.008+.010*i,.254,.386,.002,.003,'birch')
-})
-for(let j=0;j<3;j++){
- let m=['oxblood','pine','navy'][j]
- geo('volume'+j,()=>{
- B(0,.006,0,.415,.012,.532,m);B(-.198,.052,0,.021,.089,.531,m)
- use('textBlock',.001,.016,0)
- })
- geo('cover'+j,()=>{
- B(.204,.005,0,.414,.017,.534,m)
- for(let s of [-1,1]){
- B(.211,.015,s*.232,.349,.004,.006,'brass')
- B(.214+s*.17,.015,0,.005,.004,.466,'brass')
- }
- for(let k=0;k<j+1;k++)B(.208+(k-.5*j)*.04,.017,0,.014,.003,.103,'gold')
- B(.202,-.008,0,.377,.006,.496,'white')
- })
-}
-geo('paperTurn',()=>{B(.186,0,0,.371,.004,.483,'pap');for(let j=0;j<11;j++)B(.183,.003,-.17+j*.027,.261,.002,.004,'rough')})
-const trolley=putObj('trolley'),volumes=Array.from({length:3},(_,i)=>({x:(i-1)*.484,base:putObj('volume'+i),lid:putObj('cover'+i),sheet:putObj('paperTurn')}))
-const bookDepth=()=>pov.z-1.373
-function cartScene(t){
- trolley.pos=[0,0,bookDepth()]
- let pulse=cart.meters
- for(let [i,v] of volumes.entries()){
-  let progress=cart.lift[i],theta=progress*1.34
-  let y=.867+.003*Math.sin(pulse*14+i*2)*cart.velocity
-  v.base.pos=[v.x,y,bookDepth()]
-  v.lid.pos=[v.x-.202,y+.083,bookDepth()]
-  v.lid.roll=theta
-  v.sheet.pos=[v.x-.197,y+.075,bookDepth()]
-  v.sheet.roll=Math.max(0,theta*(.56+.183*Math.sin(t*9+i*3))-.02)
- }
- for(let a of leaflets){
-  let d=(a.startY+t*.423)%3.81
-  a.pos=[Math.sin(a.seed+d*1.6)*a.width,.15+d,a.depth+Math.cos(d+a.seed)*.63];a.angle=.68*Math.sin(t*.6+a.seed)
-  a.hidden=a.pos[2]>pov.z-2.57||cart.noise<23||a.seed>2+cart.noise/21
- }
-}
-
 
 // Documentary props. Coordinates in the stern camera frame, Y is up, bow points to -Z.
 zone=6
@@ -2221,9 +2287,9 @@ function waterway(t){
   w.hidden=r.speed<.14||u>.69
  }
  for(let i=0;i<2;i++){
-  let q=beneath[i],u=clamp(r.shadow/2.96,0,1)
+  let q=beneath[i],u=clamp(r.shadow/3.8,0,1)
   q.hidden=r.shadow<=0
-  mount(q,(i?-1:1)*(7.01-13.97*u),.01,-(i?3.64:6.67)+.493*Math.sin(u*pi*2))
+  mount(q,(i?-1:1)*(4.68-9.36*u),.01,-(i?3.64:6.67)+.493*Math.sin(u*pi*2))
   q.angle+=(i?pi:0)+.132*Math.sin(u*8.6)
  }
  const pass=r.choice===2?ease((age-r.replied-.38)/1.81):0
@@ -2340,9 +2406,9 @@ make('tripodMark',()=>{
 let labelLocations=[
  [0,1.75,.769,.113,.205,0],
  [6,0,.581,-1.428,.116,0],
- [2,.449,.814,.023,.077,0],
+ [2,-1.121,1.304,-1.893,.129,.04],
  [5,-1.092,1.933,.153,.113,0],
- [4,-1.894,1.845,-6.42,.163,.39],
+ [4,-1.554,1.609,.119,.214,.08],
  [3,2.91,1.019,-2.18,.231,0],
  [1,-.294,1.726,1.124,.195,pi]
 ]
@@ -2357,7 +2423,7 @@ function placeTags(){
   if(g.hidden)continue
   g.key='slate'+film.digits[i]
   if(loc===6){g.pos=boatLocal(0,.57+rowBoat.pos[1],-1.421);g.angle=-river.course}
-  if(loc===2)g.pos[2]=bookDepth()+.475
+  if(loc===4&&round>0)g.hidden=true
  }
 }
 
@@ -2694,7 +2760,10 @@ function poseCab(){
   let g=task.riders?.[j]
   if(!g||g.outcome==='denied'&&time-g.at>1.12){ghostOut(p);return}
   let k=g.kind,side=g.side,t=time-g.at
-  let x=side*(.357+.18*ease(-t/3)),z=-.428+1.495*Math.min(0,t),yaw=0,beat=time*8.58,strength=1
+  const leader=task.riders[0]
+  const rem=Math.max(approach(g,time),j&&time<leader.at?approach(leader,time)+1.44:0),ran=g.dash?Math.max(0,7.8-rem):0
+  let x=side*(.361+.17*ease(rem/5)),z=-.428-rem,yaw=0
+  let beat=(g.distance-rem)*4.38-ran*1.18+Math.max(0,t)*8.32,strength=time>g.ready?1:0
   let rush=0
   if(g.outcome==='in'){
    let u=clamp(t/1.44,0,1),[sx,sz]=carSeats[g.seat],s=Math.sign(sx)
@@ -2704,7 +2773,7 @@ function poseCab(){
    yaw+=s*(TAU-2.18-pi)*ease((u-.7)/.3)
   }
   if(g.outcome==='denied'){
-   yaw=(side||1)*pi*.53*ease(t/.42);x+=(side||1)*1.15*ease(t/1.18);z-=.69*ease(t/.76)
+   t=time-g.blockedAt; yaw=(side||1)*pi*.53*ease(t/.42);x+=(side||1)*1.15*ease(t/1.18);z-=.69*ease(t/.76)
   }
   if(a?.admit&&g===cab.failed&&a.shock){
    rush=ease((a.t-.037)/.637);x*=1-rush;z+=2.22*rush;beat+=a.t*18
@@ -2741,7 +2810,7 @@ geo('strobe',()=>{
 })
 const alarms=Array.from({length:8},(_,i)=>putObj('strobe',0,3.019,-3.9-5*i))
 function poseWing(){
- trackActors()
+ placePortals();trackActors()
  const has=k=>task.faults.includes(k)
  hallPegs.forEach((p,i)=>{
   let num=101+Math.floor(i/2)
@@ -2756,8 +2825,9 @@ function poseWing(){
  stacked.forEach(a=>a.hidden=!has('chair'))
  hanging.forEach((a,i)=>{a.hidden=!has('rain');a.pos=[1.14+.23*Math.sin(i),2.31+.23*Math.cos(i),-31.1-i*.76]})
  for(let obj of alarms)obj.hidden=!task.run
- if(task.run){
+ if(task.run||wingState.entry){
   ghostOut(classmate)
+  if(wingState.entry){ghostOut(pursuer);return}
   walkActor(pursuer,'ok',2,follower.pos[0],follower.pos[2],pi,chase.trail*5.5,chase.started?1:0,true)
   pursuer.head.key='head3';pursuer.head.roll=-.168
   return
@@ -2786,53 +2856,6 @@ function poseLake(){
  }
 }
 zone=2
-const catalog=[['I 01–49','I 50–99'],['J 01–39','J 40–99'],['K 01–69','K 70–99']]
-const returnMarks=[]
-for(let [i,row] of catalog.entries()){
- returnMarks[i]=[]
- for(let [k,txt] of row.entries()){
-  const key='range'+i+k
-  map(key,'#192b29',(g,r,t)=>{
-   r(4,9,504,494,'#e1c17e');r(10,21,492,470,'#183b3a')
-   g.scale(1,2.08);t(txt,256,107,93,'#fff0bf','Arial',600)
-   t('馆 藏　 /　'+['文学','艺术','历史'][i],256,192,33,'#cce4ce',hei,600)
-  },2)
-  MAT['aisle'+key]=[key,'ffffff',13]
-  let obj=make('tab'+key,()=>{
-   B(0,0,0,.958,.479,.13,'brass');V(0,0,.069,.927,.453,'aisle'+key)
-   for(let j of [-1,1])B(j*.34,-.44,0,.05,.46,.048,'brass')
-   B(0,-1.116,0,1.02,.98,.65,'pine')
-   B(0,-.745,.331,.879,.174,.034,'iron')
-   B(0,-.749,.354,.828,.117,.008,'obsidian')
-   B(0,-.846,.385,.913,.027,.097,'brass')
-   B(0,-1.303,.328,.844,.351,.018,'oak')
-   R([0,-1.664,0],[0,-1.57,0],.244,'iron',12)
-  },(k?1:-1)*1.37,1.664,-4.45-i*4.89,(k?-.319:.319))
-  returnMarks[i].push(obj)
- }
-}
-const attendant=makeWalker()
-function poseStacks(t){
- cartScene(t);ejectTape()
- const c=cart,stage=c.sent
- for(let [i,v] of volumes.entries()){
-  const u=c.flying?.index===i?ease(c.flying.t/.92):0
-  for(let m of [v.lid,v.sheet,v.base]){
-   m.hidden=c.shelved[i]
-   if(u){
-    m.pos[0]+=(c.flying.side*1.37-v.x)*u
-    m.pos[1]+=.479*Math.sin(pi*u)
-    m.pos[2]+=(returnMarks[stage][0].pos[2]+.273-bookDepth())*u
-    m.angle=-c.flying.side*.288*u
-   }else m.angle=0
-  }
- }
- if(c.sweep<=0){ghostOut(attendant);return}
- let x=c.from*2.45*(1-2*ease(c.sweep/3.3))
- walkActor(attendant,'ok',0,x,pov.z-4.14,-c.from*1.57,c.sweep*7.7,1,true)
- attendant.head.angle=-c.from*.42;attendant.head.key='head2'
-}
-// The return slot gives something back. Put the strip into the same shot as the empty trolley.
 map('cassetteLabel','#dfd5bb',(g,r,t)=>{
  r(0,0,512,42,'#983b24');g.scale(1,3)
  t('上院    /    空镜',256,74,56,'#242722',song,800)
@@ -2849,16 +2872,87 @@ const cassette=make('archiveTape',()=>{
   for(let j of [-1,1])R([s*.198,j*.092,.035],[s*.198,j*.092,.04],.007,'brass',7)
  }
  V(0,-.069,.031,.346,.081,'cassetteLabel')
-},0,0,0,0,{hidden:true})
-function ejectTape(){
- const v=cart.tape||0
- cassette.hidden=!v
- if(!v)return
- let slide=ease(v/.63),raise=ease((v-.78)/.96)
- cassette.pos=[-.024*slide,1.025-.113*slide+.39*raise,-17.62+.572*slide+.756*raise]
- cassette.pitchX=-pi/2+1.35*raise
- cassette.roll=.052*raise
- cassette.angle=-.074*raise
+},0,.905,.411,0,{pitchX:-pi/2})
+// Each desk is the same distance apart. Only one head and one lit lamp.
+const rowsOfDesks=[]
+geo('privateSeat',()=>{
+ B(0,.764,0,2.39,.079,.696,'birch')
+ B(0,.644,.276,2.302,.171,.034,'oak')
+ for(const s of [-1,1]){
+  B(s*1.044,.371,.03,.054,.723,.606,'iron')
+  B(s*1.044,.037,.03,.147,.048,.661,'brass')
+ }
+ B(-.064,.81,.019,.581,.013,.296,'white')
+ B(-.064,.817,.019,.007,.005,.295,'iron')
+ B(-.746,.824,-.089,.304,.044,.212,'jade')
+ B(-.735,.862,-.075,.28,.032,.192,'oak')
+ B(-.758,.9,-.07,.299,.045,.18,'white')
+ shade(0,0,3.01,1.53,.014)
+})
+for(let i=0;i<7;i++){
+ const z=-2.05-i*1.87,k='seat'+i
+ putObj('privateSeat',0,0,z)
+ putObj('deskChair',-.03,0,z-.616,pi)
+ map(k,'#113f3b',(g,r,t)=>{
+  r(8,12,496,488,'#d9bd84');r(15,31,482,450,'#163d39')
+  g.scale(1,2.04);t('0'+(i+1),256,132,196,'#f8e8be','Arial',700)
+ },1)
+ make('seatNo'+i,()=>{
+  B(0,.922,0,.436,.236,.034,'brass');V(0,.922,.02,.425,.224,k)
+ },-.723,0,z+.217)
+ rowsOfDesks.push({z,lamp:putObj('bankLamp0',.68,.804,z+.097)})
+}
+make('shelfCard',()=>{
+ B(-1.12,1.197,-1.984,.054,.79,.072,'brass')
+ B(-1.12,1.307,-1.933,.19,.252,.043,'iron')
+})
+const tiredReader=make('tiredReader',()=>{
+ const wool='#853423',hem='#b0533f'
+ for(const s of [-1,1]){
+  R([s*.149,.491,-.56],[s*.174,.511,-.094],.097,'iron')
+  R([s*.174,.513,-.094],[s*.19,.09,-.081],.081,'iron')
+  B(s*.19,.076,-.012,.172,.11,.295,'obsidian')
+ }
+ ball(0,.81,-.428,.287,.361,.198,wool)
+ ball(0,1.09,-.314,.365,.189,.26,wool)
+ ball(0,1.209,-.319,.224,.129,.187,hem)
+ for(let s of [-1,1]){
+  R([s*.239,1.09,-.278],[s*.345,.916,.156],.115,wool,11,.088)
+  ball(s*.344,.917,.16,.099,.093,.108,wool)
+  R([s*.346,.92,.172],[-s*.1,.93+s*.033,.217],.087,hem,10,.061)
+  ball(-s*.126,.927+s*.034,.221,.096,.052,.068,'#b2876a')
+ }
+ ball(.007,1.12,.112,.194,.193,.217,'#151419',17,11)
+ for(let i=-5;i<=5;i++){
+  let x=i*.032
+  R([x,1.183,.243-Math.abs(x)*.35],[x-.016,1.019+Math.cos(i)*.017,.308-Math.abs(x)*.39],.026,i%2?'#151317':'#1c171a',7,.005)
+ }
+ shade(0,.12,.82,.497,.824)
+})
+make('tapeDeck',()=>{
+ B(0,.762,.337,2.48,.104,.968,'birch')
+ for(let d of [-1,1])B(d*1.09,.396,.234,.096,.729,.724,'iron')
+ B(0,.853,.403,.684,.078,.5,'iron')
+ B(0,.892,.403,.65,.013,.454,'#4b5553')
+ B(0,.904,.41,.483,.014,.308,'obsidian')
+ for(let i=-3;i<=3;i++)B(.053*i,.915,.599,.046,.025,.066,i===-2?'#c84525':'coolstone')
+ for(let i=0;i<14;i++)B(.28,.901,.262+.021*i,.054,.006,.012,'obsidian')
+ for(let i=0;i<5;i++)B(-.28,.902,.254+.024*i,.042,.007,.009,i===4?'nightgold':'greenGlass')
+ for(let j=0;j<3;j++)B(.708,.834+.04*j,.312,.481,.036,.351,j===1?'white':'jade')
+ use('bankLamp1',-.737,.815,.12)
+})
+geo('tapeWheel',()=>{
+ for(let i=0;i<3;i++)A(0,0,0,i*TAU/3,()=>B(0,0,.016,.009,.003,.026,'white'))
+ B(0,0,0,.014,.003,.014,'brass')
+})
+const spool=[-.118,.118].map(x=>putObj('tapeWheel',x,.948,.383))
+function poseStacks(t){
+ rowsOfDesks.forEach(({z,lamp},i)=>{
+  const occupied=i+1===cart.row
+  lamp.key=occupied?'bankLamp1':'bankLamp0'
+  if(occupied)tiredReader.pos=[.004,.004*Math.sin(t*2),z]
+ })
+ for(let w of spool)w.angle=cart.turns
 }
 
 const vs=`#version 300 es
@@ -3020,7 +3114,9 @@ void main(){
    light+=vec3(.631,.453,.265)*dotlamp(vec3(-.969,1.576,.444),n,.883);
    light+=vec3(.16,.36,.392)*dotlamp(vec3(0.,2.141,-9.716),n,1.799);
    if(z > -.18 && K==18.)light+=vec3(.273,.255,.225)*pow(sat(dot(reflect(-V,n),normalize(vec3(-.263,.45,1.)))),9.);
-   if(z< -1.)light*=.72;
+   if(z< -1.)light*=.82;
+   if(z< -8.)light+=vec3(.20,.36,.42)*dotlamp(vec3(0.,2.44,z-grid(z+1.6,4.18)),n,1.6);
+   light*=1.-.57*smoothstep(7.,18.,-z);
    if(mood>.5)light+=vec3(.69,.081,.026)*fall((z+.838)*1.5);
  }
  if(scene==6){
@@ -3085,6 +3181,8 @@ void main(){
  light*=.67+.33*smoothstep(.0,.7,abs(x));
  if(unreal>.5&&abs(x)<1.4)light+=vec3(.381,.398,.349);
  if(unreal>.5&&y>3.4)light*=.61;
+ light+=vec3(1.,.693,.40)*dotlamp(vec3(.52,1.56,litLamp+.168),n,.6)*2.6;
+ light+=vec3(.96,.69,.41)*dotlamp(vec3(-.45,1.38,.39),n,.49)*1.37;
  }
  if(gate){
  float a=abs(x);
@@ -3102,10 +3200,6 @@ void main(){
  if(mood>0.)light+=vec3(1.587,mood<.5?.80:.096,.014)*dotlamp(vec3(sign(x)*3.4,1.213,z-grid(z+1.91,4.282)),n,2.194)*mood;
  }
  if(lib&&P.z>cam.z-2.1&&P.y<1.25){light+=vec3(.92,.72,.49)*(.4+.62*max(0.,n.y));}
- if(lib&&litLamp>-5.){
-    float cone=1.-smoothstep(.18,1.22,abs(x-litLamp*1.61)+(cam.z-z)*.035);
-    light+=vec3(2.74,2.22,1.38)*cone*(.28+.76*max(0.,n.y))*fall((z-cam.z+2.8)*.21);
- }
  if(wing){
  float bay=floor(-z*.2),side=1.-smoothstep(-2.4,-2.05,x);
  vec3 lpos=vec3(side>.5?(x<-5.5?-6.9:-4.1):0.,3.16,-(bay+.5)*5.);
@@ -3151,6 +3245,7 @@ void main(){
 }
 if(K==13.&&lake&&z< -32.)color*=.36+.68*step(.45,rnd(floor(vec2(x*.46,y*.369))));
 float fog=1.-exp(-(lake?.0044:gate?.008:room?.016:lib?.025:.021)*dist);
+ if(scene==5)fog=1.-exp(-.014*dist-.008*pow(max(0.,dist-5.),2.));
  if(lib||wing)fog=1.-exp(-.018*dist-.000855*dist*dist);
  if(gate)fog+=.56*smoothstep(22.,66.,-z);
  if(lake)fog+=.286*smoothstep(35.,67.,-z);
@@ -3250,7 +3345,7 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  let a=1/Math.tan(fov/2);gl.uniform2f(idU('pr'),a*cv.height/cv.width,a)
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
- gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',mood);f1('litLamp',k===2&&cart.sweep>0?cart.from*2.45*(1-2*ease(cart.sweep/3.3)):-10)
+ gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',mood);f1('litLamp',k===2?-2.05-(cart.row-1)*1.87:-10)
  let items=layerSets[k]
  gl.uniform2f(idU('cropOrigin'),0,0)
  function pass(b,crop=null){
@@ -3398,7 +3493,7 @@ function toggleMute(){
 }
 
 const $=i=>document.getElementById(i), pad2=i=>String(i).padStart(2,'0')
-const limits=[[-9.177,9.177,.366,6.137],[-1.779,1.779,-6.211,.985],[-8.151,8.151,-19.291,1.559],[-7.03,7.03,-28.51,7.926],[-9.265,1.591,-39.592,-.319]]
+const limits=[[-9.177,9.177,.366,6.137],[-1.779,1.779,-6.211,.985],[-8.151,8.151,-19.291,1.559],[-7.03,7.03,-28.51,7.926],[-9.265,1.591,-40.72,6.814]]
 function moveDoor(d,dt){
  d.open+=Math.sign(d.want-d.open)*Math.min(Math.abs(d.want-d.open),dt*1.5)
  d.angle=left+1.55*d.open
@@ -3414,7 +3509,8 @@ function blocked(x,z){
  if(loc===3){
  if(z> -12.34&&Math.abs(x)>4.197||z< -12.34&&z> -21.93&&Math.abs(x)>2.596||z<=-21.93&&Math.abs(x)>2.64)return true}
  if(loc===4){
- if(task.id===1&&Math.hypot(x-.54,z+8.31)<.978)return true
+ if(z>0&&Math.abs(x)>1.414)return true
+ if((z>-.36&&z<.36||z< -39.64)&&Math.abs(x)>1.008)return true
  if(task.id!==0)for(let a of dynamic)if(!a.hidden&&a.key!=='umbrella'&&Math.hypot(x-a.pos[0],z-a.pos[2])<.448)return true
  for(let q of doors)if(Math.abs(q.z-z)<1.28&&x< -1.749&&x> -3.738){
  let r=rot([x-q.pos[0],0,z-q.pos[2]],-q.angle)
@@ -3433,31 +3529,31 @@ function door(){
 
 // The same roll goes from the lake to the desk. One continuous ride, one wing.
 const route=[0,6,2,5,4,3,1]
-const halls=['思源湖','宿舍 416','包玉刚图书馆','庙门','上院走廊','夜班电梯','三河口']
-const visits=['思源湖','龙舟夜渡','包玉刚图书馆','夜班电梯','上院走廊','庙门','宿舍 416']
+const halls=['思源湖','宿舍 416','图书馆','庙门','上院走廊','夜班电梯','三河口']
+const visits=['思源湖','龙舟夜渡','图书馆','夜班电梯','上院走廊','庙门','宿舍 416']
 const clocks=['20:38','21:12','21:55','22:16','22:42','23:37','23:59']
 const nightRules=[
- '不要随便回头。',
- '水下那一轨，留白。',
+ '独自拍摄时，别随便回头。',
+ '收音灯变红时，留一段空白。',
  '过了零点，睡着的人不应门。',
  '只给活人留门。',
  '不要吵醒他',
  '灯笼看得见脚步。',
  '黑影过船底，停桨，停鼓。',
- '第八段走完，白线该在你身后。',
+ '见异折返，无异直行。',
  '有人问校名，别说自己的。',
  '她贴着床帘呼吸时，你就不用了。'
 ]
 const notes=[
- '三声。前两声隔着水，最后一声隔着石头。',
- '队服可以反穿。校名也能借。',
- '按索书号放回去。灯一照过来，我连书都没敢合。',
- '我隔着门上的小窗，看着她从人群里穿了过去。',
- '101 到 104，每间两扇门。那姑娘每天都来上课。',
+ '第三条环境音，我把话筒贴在了刻字的石头上。',
+ '舵交给你。队长说，校名可以借。',
+ '我上次抬头，他还在第七排。',
+ '听见背后多了一双脚步，我才敢关门。按钮上没有四〇四。',
+ '一间教室两扇门。那姑娘每天都从对面走来。',
  '黄灯我就松手了。它还数了半步。',
- '我反锁，熄灯，把手机塞进枕头底下。对床翻了身，我才睁眼。'
+ '小许说她在剪片。可我听见她在门外找钥匙。'
 ]
-const levels=notes.map((note,i)=>({title:['定向收音','夜渡','闭馆','下行','长镜头','返校','熄灯后'][i],unit:['轨','程','趟','站','段','次','夜'][i],note}))
+const levels=notes.map((note,i)=>({title:['环境收音','跟船','旧录像带','下行','长镜头','返校','熄灯后'][i],unit:['轨','程','次','站','段','次','夜'][i],note}))
 const chooseOne=a=>a[Math.floor(Math.random()*a.length)]
 function shuffle(xs){
  const a=[...xs]
@@ -3466,43 +3562,47 @@ function shuffle(xs){
 }
 const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)}
 const arrows=''
-const hallFacts={
- all:'门牌全换成了 404。',reverse:'104 排在了 101 前面。',swap:'103 的后门挂着 102。',last:'104 的后门挂着 404。',
- clock:'第二只钟的数字反着排。',dial:'第三只钟有两个 6。',first:'第一只钟的数字反着排。',knock:'102 前门里响了三声。',exit:'第二块出口牌指向了地面。',sign:'第一块出口牌指向了地面。',
- float:'她的鞋没碰过地面。',back:'她背朝你走来。',turn:'她的脸一直朝着身后。',chair:'窗边有两把椅子叠在一起。',rain:'最后一排窗前悬着倒挂的伞。'
-}
 const intruders={back:'她倒着进来了。',float:'那双鞋一直悬在地上。',blank:'她没有五官。',arms:'他多出一双手。',tilt:'她的脸是倒着的。',double:'两个人只穿了一件外套。',neck:'脖子从领口一直长到了顶灯。',lantern:'他顶着一盏亮着的灯笼。',hanger:'衣架上那件空外套也进来了。',turn:'只有她的头在往后看。',book:'领子上架着一本摊开的书。',paper:'她戴着一张纸脸。'}
+// Distances and times are sampled together. The same trajectory drives footsteps,
+// the actual walker and the threshold. Every mixed encounter has an open interval.
 function rideDeck(){
- const kinds=shuffle(['float','arms','tilt','double','neck','lantern','hanger','turn','book','back','blank','paper'])
- const human='ok',ghost=()=>kinds.pop()
- let levels=[8,7,6,5,4,404,3,2]
- // Keep the first two door cycles straightforward. Leave a recoverable interval in each pair.
- let order=shuffle([true,false,true,false])
- let pair=()=>order.pop()?[human,ghost()]:[ghost(),human]
- let mid=shuffle([pair(),[ghost()],pair()])
- let cast=[[human],[ghost()],...mid,[ghost(),ghost()],pair(),pair()]
- return levels.map((floor,i)=>{
-  const side=chooseOne([-1,1])
-  return {id:0,floor,riders:cast[i].map((kind,j)=>({
-   kind,real:chooseOne([0,1,2]),side:cast[i].length===1?0:j?-side:side,
-   at:(floor===404?5.9:5.2-Math.min(i,4)*.185)+j*(2.43-.085*i)
-  }))}
+ const bag=shuffle(Object.keys(intruders))
+ const pair=()=>['ok',bag.pop()]
+ const mid=shuffle([pair(),[bag.pop()],pair()])
+ const cast=[['ok'],[bag.pop()],...mid,[bag.pop(),bag.pop()],pair(),pair()]
+ const sprintRounds=[chooseOne([2,3,4]),5,chooseOne([6,7])]
+ return [8,7,6,5,4,404,3,2].map((floor,i)=>{
+  const sign=chooseOne([-1,1]),ready=floor===404?1.58:.37
+  let first=ready+(i===0?6.9:4.65+Math.random()*1.96)
+  return {id:0,floor,riders:cast[i].map((kind,j)=>{
+   let dash=kind!=='ok'&&sprintRounds.includes(i)&&j===cast[i].length-1
+   let at=first+(j?(dash?1.98+Math.random()*.42:2.42+Math.random()*.91):0)
+   let side=cast[i].length===1?0:j?-sign:sign
+   let distance=(j?19:14)+Math.random()*2.36
+   return {kind,side,real:chooseOne([0,1,2]),at,ready,distance,dash,pace:.87+Math.random()*.27,foot:ready}
+  })}
  })
 }
+// Eight physical decisions. Consecutive quiet stretches can occur even near the exit.
 function hallDeck(){
- const numbers=shuffle(['all','reverse','last'])
- const faces=shuffle(['back','float','turn'])
- const hands=shuffle(['clock','dial','first'])
- const signs=shuffle(['exit','sign'])
- // The final three passes always carry two, three and four different clues.
- let first=shuffle([['swap'],[faces[0]],[signs[0]]])
- let middle=shuffle([[hands[0]],['knock']])
- let other=shuffle(['chair','rain',signs[1],faces[1]])
- let faults=[...first,...middle,[numbers[0],other[0]],[numbers[1],hands[1],other[1]],[numbers[2],hands[2],other[2],other[3]]]
- const clean=chooseOne([[2,4],[3,4],[2,3],[3,5]])
- return Array.from({length:10},(_,i)=>{
-  let faultsHere=clean.includes(i)?[]:faults.shift()
-  return {id:faultsHere.length?20:0,faults:faultsHere}
+ let clear=new Set()
+ if(Math.random()<.56)clear.add(0)
+ if(Math.random()<.57){
+  let at=chooseOne([1,2,3,4,5,5,6])
+  clear.add(at);clear.add(at+1)
+ }
+ const target=chooseOne([2,3,3,4])
+ for(let i of shuffle([0,1,2,3,4,5,6,7])){
+  if(clear.size>=target)break
+  clear.add(i)
+ }
+ let last=[]
+ return Array.from({length:8},(_,i)=>{
+  let groups=[['swap','last','reverse','all'],['first','clock','dial'],['turn','float','back'],['sign','exit'],['knock'],['rain'],['chair']]
+  let count=clear.has(i)?0:i<2?1:i<5?chooseOne([1,1,2]):i<7?chooseOne([2,2,3]):chooseOne([2,3,4])
+  let faults=shuffle(groups).map(g=>chooseOne(g)).filter(f=>!last.includes(f)).slice(0,count)
+  last=faults
+  return {id:faults.length?20:0,faults}
  }).concat({id:0,run:true,faults:[]})
 }
 function deal(f){
@@ -3546,27 +3646,33 @@ function moveHold(v){
 function releaseKeys(){
  if(roomState)roomState.grip=roomState.hold=false;keys.clear();moveHold(false);stickVec=[0,0];$('stick').style.transform='';cv.classList.remove('dragging')
  dragPoint=null
+ if(river)river.steer=0
 }
 function home(){
  let [x,y,z,a,p,angle]=[
  [0,2.25,5.74,-.012,-.127,.994],[0,1.479,-4.663,pi,-.009,1.115],[0,1.643,1.15,0,-.342,1.163],
  [0,1.58,3.37,0,.16,.98],[.045,1.552,-2.93,-.017,.012,1.12],[0,1.32,2.343,0,-.02,1.239],[0,1.688,.414,0,-.237,1.172]][loc]
  if(loc===3&&gate.started)z=3.37-gate.meters
- if(loc===2){z-=cart.meters;p=-.231}
+ if(loc===2){y=1.61;z=1.15;p=-.135;angle=1.04}
+ if(loc===4&&!task.run){z=wingState.entry?5.55:-1.22;a=0;p=0}
  if(loc===0)a=-.087
  pov={x,y,z,a,p,angle};beam=[.5,.5];zoom=false;$('restore').hidden=true
 }
 function field(){
  if(cinema)return 2*Math.atan(Math.tan(pov.angle/2)*clamp(1.61*cv.height/cv.width,1,4))
- let aspect=innerWidth/innerHeight,w=[1.256,.824,1.557,1.32,1.245,1.467,1.581][loc]
+ let aspect=innerWidth/innerHeight,w=[1.256,.824,1.18,1.32,1.245,1.43,1.581][loc]
  // At the bridge, frame the speakers above the choices even on a portrait screen.
  if(loc===6&&pov.atBridge)w-=.73*pov.atBridge
+ if(loc===2)w-=.47*ease(cart.down)
  let angle=Math.max(pov.angle,Math.min(loc===2?2.185:1.94,2*Math.atan(w*.5/aspect)))
+ if(loc===2&&aspect<.83)angle=Math.min(angle,2.18-.96*ease(cart.down))
  return zoom?Math.min(.665,angle*.65):angle
 }
 function freshCart(){
- return {meters:0,velocity:0,noise:0,lift:[0,0,0],target:[false,false,false],turns:shuffle([0,1,2]),next:1.19,started:false,since:0,pressed:-10}
+ return {progress:0,down:0,row:7,threat:0,watch:0,interval:1.31,turns:0}
 }
+function touchMode(){return navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches||innerWidth<760}
+function noteID(){return task.run?'run':level}
 function chapter(f,fromRun=false){
  level=f;loc=route[f];deck=deal(f);round=fromRun&&f===4?deck.length-1:0;aboard=[];behindSeen=false
  enterRound()
@@ -3604,44 +3710,37 @@ function setupHUD(){
  $('beads').innerHTML=deck.filter(q=>!q.run).map((q,i)=>'<i class="'+(task.lobby||i<round?'done':i===round?'now':'')+'"></i>').join('')
  $('stepCount').textContent=task.lobby?'本趟结束':(round+1)+' / '+deck.filter(q=>!q.run).length+' '+levels[level].unit
  $('buttons').hidden=false;$('marker').hidden=$('undo').hidden=true
- $('drive').hidden=$('volumesUI').hidden=loc!==2;$('traverse').hidden=loc!==3
- $('steer').hidden=loc!==4;$('wallNumber').hidden=true
+ $('drive').hidden=$('volumesUI').hidden=true;$('traverse').hidden=loc!==3
+ $('steer').hidden=loc!==4||!!task.run;$('wallNumber').hidden=true
  $('buttons').replaceChildren()
+ if(loc!==6&&!task.run&&motion.on)stopTilt()
+ $('tilt').hidden=!touchMode()||!(loc===6||task.run)
  if(task.run){runUI();return}
  if(loc===1||loc===6){eventPanel();return}
+ const mobile=touchMode(),space=mobile?'':'　空格'
  if(loc===0){
   setInstruction('拖动或点按对准声源　·　红灯松手')
-  holdElement(panelButton('go','按住收音　Space','major'),moveHold)
+  holdElement(panelButton('go','按住收音'+space,'major'),moveHold)
  }else if(loc===4){
-  $('beads').hidden=true
-  setInstruction('W 前进　·　点异常，同类标一次')
-  holdElement(panelButton('walkOn','按住前进',''),moveHold)
-  panelButton('commit','','major',commitMark)
-  paintShots()
+  if(wingState.entry)$('method').textContent='入口'
+  setInstruction(mobile?'拖动环顾　·　摇杆行走':'W / S 行走　·　拖动环顾')
+  panelButton('turn',mobile?'转身':'转身　Q','',turnWing)
+  holdElement(panelButton('walkOn','按住前进','major'),moveHold)
  }else if(loc===5){
   if(task.lobby){$('method').textContent='1 F';setInstruction('到站');return}
-  setInstruction('只让正常人进来　·　松手开门')
-  holdElement(panelButton('go','按住关门　Space','major'),moveHold)
+  setInstruction('只接真人　·　按一次关门')
+  panelButton('go','关门'+space,'major',shutCab)
  }else if(loc===2){
-  $('volumesUI').replaceChildren()
-  for(let i=0;i<3;i++){
-   let b=document.createElement('button');b.className='bookID'
-   b.setAttribute('aria-label','选取或合上第 '+(i+1)+' 本书');b.onclick=()=>conveyBook(i)
-   $('volumesUI').appendChild(b)
-  }
-  holdElement(panelButton('go','按住推车　Space','major'),moveHold)
-  panelButton('toLeft','A　左架','',()=>returnCopy(-1))
-  panelButton('toRight','右架　D','',()=>returnCopy(1))
+  setInstruction('按住低头倒带　·　松开抬头')
+  holdElement(panelButton('go','按住倒带'+space,'major'),moveHold)
  }else{
-  holdElement(panelButton('go','按住前进　Space','major'),moveHold)
+  holdElement(panelButton('go','按住前进'+space,'major'),moveHold)
  }
 }
 function inspectAt(x,y){
  if(frozen()||task.run||pickLabel(x,y)||loc===1)return
  if(loc===6)tapDrum(x,y)
- if(loc===2)tapLibrary(x,y)
  if(loc===0)pointCamera(reticle(x,y,9))
- if(loc===4)tagShot(x,y)
 }
 function failureRestart(){return !practice&&data.hard?0:level}
 function resolveRound(good,note,admit=false){
@@ -3650,17 +3749,15 @@ function resolveRound(good,note,admit=false){
  let end=round+1===deck.length&&(loc!==5||task.lobby)
  let duration=!good?Infinity:end&&!practice?3.18:loc===5&&!task.lobby?1.02:loc===4?1.53:end?1.42:1.05
  if(!good&&loc===5)home()
- if(loc===4&&good&&!task.run){pov.a=0;pov.p=0;zoom=false}
  $('focusRing').hidden=$('meterBox').hidden=$('hands').hidden=$('alarmCue').hidden=true
  resetEffects();asideTime=0;jolt=0
  if(!good&&loc===1&&task.id){let p=aim(sleeper.pos);if(p)beam=[p[0]/innerWidth,p[1]/innerHeight]}
  finishState={good,note,t:0,admit,end,delay:duration,shock:!good&&data.soft}
- $('bottom').hidden=$('marker').hidden=$('doorTag').hidden=$('restore').hidden=$('steer').hidden=true
+ $('tilt').hidden=$('bottom').hidden=$('marker').hidden=$('doorTag').hidden=$('restore').hidden=$('steer').hidden=true
  $('volumesUI').hidden=true
  $('reply').className=good?'good':'wrong'
  $('reply').hidden=loc===5&&good&&!task.lobby
  $('stamp').textContent=good?(end?(practice?'单关通过':'第 '+pad2(level+1)+' 场　／　停机'):'已通过　'+(round+1)+' / '+deck.filter(q=>!q.run).length):loc===4?'又回到了白线前':'记录不符'
- if(loc===4&&good&&!task.run)$('stamp').textContent='已记下　'+deck.slice(0,round+1).filter(q=>q.id).length+' / 8　段异常'
  if(end&&good&&!practice)film.messages[level]=recorderLines[level]
  $('verdict').textContent=end&&good&&!practice?recorderLines[level]:note
  $('retry').textContent=failureRestart()!==level?'回到思源湖':loc===4?'从第一段重走':loc===5?'重新发车':'本关重来'
@@ -3711,10 +3808,11 @@ function showRules(plain){
   sheet.appendChild(li)
  })
  ink.hidden=plain
- ink.textContent=plain?'':task.run?'别看副屏。它知道你在看。':levels[level].note
+ ink.textContent=plain?'':task.run?'小许说后面没人。她在看前置镜头。':levels[level].note
  $('manual').scrollTop=0
  if(!plain){
-  seenPages.add(level);$('read').classList.remove('unread')
+  $('manual').scrollTop=$('manual').scrollHeight
+  seenPages.add(noteID());$('read').classList.remove('unread')
   ink.getAnimations().forEach(a=>a.cancel())
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
    ink.animate([{opacity:0,filter:'blur(4px)'},{opacity:0,offset:.43,filter:'blur(3px)'},{opacity:1,filter:'none'}],{duration:930,easing:'linear'})
@@ -3739,12 +3837,13 @@ function closeRules(){
 }
 function setMode(){
  $('hard').checked=data.hard
- $('modeText').textContent=data.hard?'主线任一关失误，都要从思源湖重来。':'主线只重试当前关卡。单关练习不影响主线。'
+ $('modeText').textContent=data.hard?'主线失误从湖边重来，走廊方向判错回入口。':'主线只重试当前关卡。单关练习不影响主线。'
 }
 function openMenu(){
  if(menuOpen||readingRules||reviewing||cinema||opening)return
  restView();menuOpen=true;$('cover').hidden=false;$('credits').hidden=true
  $('hud').inert=$('reply').inert=true
+ $('keys').textContent=touchMode()?'拖动环顾，点画面取景。龙舟和追逐可左右滑动，或点「体感」后左右倾斜手机。每到新地点，翻翻规则怪谈。':'WASD 移动，拖动环顾，Q 转身，C 归位，E 开门，空格操作。龙舟和追逐用左右键，R 翻规则，Esc 暂停。'
  $('best').textContent='通过 '+pad2(data.best)+' / 07　成片 '+data.clears+' 次'
  $('intro').textContent=won?'拍摄结束。':(practice?'练习中　':'拍摄暂停　')+pad2(level+1)+' 场　'+halls[loc]+' · '+levels[level].title
  $('restart').textContent=practice?'返回主线':'重开主线'
@@ -3784,7 +3883,7 @@ function syncPanel(){
   if(loc===5)showCab()
   if(loc===2)showStacks()
   if(loc===0)showField()
-  if(loc===4&&!task.run)paintShots()
+  if(loc===4&&!task.run)$('stepCount').textContent=wingState.entry?'入口　00':pad2(round+1)+' / 08 段'
  }
  if(loc===3){
   let [signal,tint]=({wait:['灯灭','#c4ffdd'],go:['灯灭','#c4ffdd'],warn:['黄灯','#ffd089'],stop:['红灯','#ff8b73']})[gate.signal]
@@ -3793,9 +3892,8 @@ function syncPanel(){
  if(loc===4){
   let d=task.run?null:findDoor()
   $('doorTag').hidden=!live||!d
-  if(d)$('doorTag').textContent=(d.want?'关门':'开门')+' · E'
-  $('wallNumber').hidden=!live||age>1.8
-  $('wallNumber').textContent=visits[level]+'　·　第 '+(round+1)+' 段'
+  if(d)$('doorTag').textContent=(d.want?'关门':'开门')+(touchMode()?'':' · E')
+  $('wallNumber').hidden=true
  }
 }
 function tick(dt){
@@ -3805,21 +3903,21 @@ function tick(dt){
  if(toastTime>0&&(toastTime-=dt)<=0)toast('')
  if(finishState){
   let a=finishState;a.t+=dt
+  if(a.threshold){
+   if(a.t>=a.delay){
+    if(!a.good){if(!practice)attempts++;chapter(4)}
+    else{round++;enterRound()}
+    return
+   }
+   if(!a.good&&a.shock){frightTick(a);$('reply').hidden=true;$('retryRow').hidden=true}
+   pov.z+=(a.back?1:-1)*dt*2.1
+   $('black').style.opacity=ease((a.t-a.delay+.31)/.31)
+   return
+  }
   if(a.good&&a.end&&practice&&a.t>=.86){if($('passedDrill').hidden)afterResult();return}
   if(a.t>=a.delay){afterResult();return}
   if(!a.good)frightTick(a)
   if(loc===5&&a.good&&a.admit&&a.t<1.95)steps(dt*2.1)
-  if(loc===4&&!task.run&&a.good&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   if(task.id){
-    pov.a=-.017+pi*ease((a.t-.28)/.89)
-    pov.z=-36.63+1.28*ease((a.t-.97)/.57)
-    if(a.t>.97)steps(dt*2.24)
-   }else{
-    pov.z=-36.63-2.32*ease(a.t/1.68)
-    pov.y=1.552+.018*Math.sin(5.4*(pov.z+2.93))
-    steps(dt*3.31)
-   }
-  }
   $('black').style.opacity=a.shock&&frightMode==='charge'?ease((a.t-.735)/.105)*ease((1.105-a.t)/.19):clamp(1-(a.delay-a.t)/.19,0,1)
   return
  }
@@ -3836,7 +3934,7 @@ function tick(dt){
  if(loc===0)recordField(dt)
  if(loc===4)passAlong(dt)
  if(asideTime>0){asideTime=Math.max(0,asideTime-dt);jolt=data.soft?ease((.79-asideTime)/.24)*ease(asideTime/.29):0}
- if(loc===2)pushCart(dt)
+ if(loc===2)rewind(dt)
  if(loc===3)crossGate(dt)
  if(loc===4&&age>nextCreak){cue('drag',.12,-.6,.8);nextCreak=age+8.8}
 }
@@ -3886,6 +3984,12 @@ function crossGate(dt){
  if(gate.meters>=24.62)resolveRound(true,'身后传来一声关门的轻响。')
 }
 function walk(dt){
+ if(loc===4&&wingState.turn){
+  const r=wingState.turn,t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:ease((age-r.at)/.34)
+  pov.a=r.base+t*r.delta;pov.p=r.pitch*(1-t)
+  if(t>=1)wingState.turn=null
+  return
+ }
  let on=k=>keys.has(k)?1:0
  let fw=(heldGo&&loc===4?1:0)+on('KeyW')+on('ArrowUp')-on('KeyS')-on('ArrowDown')-stickVec[1],side=on('KeyD')-on('KeyA')+stickVec[0]
  pov.a+=(on('ArrowRight')-on('ArrowLeft'))*dt*1.56
@@ -3896,11 +4000,14 @@ function walk(dt){
   for(let d of doors)if(d.open!==d.want)moveDoor(d,dt)
  }
  if(!fw&&!side)return
+ if(loc===4&&Math.abs(side)<.01&&x>-1.87&&(Math.abs(z)<2.34||z< -37.8)&&Math.abs(Math.cos(pov.a))>.88){
+  dx+=clamp(-x,-dt*3.15,dt*3.15)
+ }
  if(!blocked(x+dx,z))pov.x+=dx
  if(!blocked(pov.x,z+dz))pov.z+=dz
  let d=Math.hypot(pov.x-x,pov.z-z);if(d>.0001){steps(d);$('restore').hidden=false}
  if(loc===4){
-  pov.z=clamp(pov.z,-38.62,-.75)
+  pov.z=clamp(pov.z,-40.66,6.76)
   if(d>.001)pov.y=1.552+.017*Math.sin(5.05*pov.z)
  }
 }
@@ -3917,13 +4024,13 @@ function loop(now){
 let opening=true,cinema=false,reviewing=false,unlocking=false,wantSound=true,cut={},photoNo=0,typed='',crop=null
 const film=newRoll()
 const recorderLines=[
- '小许　「湖里录到了龙舟队的锣。追上去问问，谁拿过 B 机？」',
- '队长　「昨晚你也来过。带子塞在包图八楼的还书口了。」',
- '旧带标签　「上院 · 空镜。请从八楼坐电梯下去。」',
- '小许　「我在一楼等你。你那边怎么有上课铃？」',
- '小许　「别等我，穿过庙门回 416。我已经在床上了。」',
- '小许　「门反锁好。今晚没人要回来了。」',
- 'B 机　「同步完成。下一条，今天 04:16。」'
+ '龙舟队长　「拍完湖景就来码头吧。今晚这趟夜训，给你留了个机位。」',
+ '龙舟队长　「小许借的那盘旧带子，我放在图书馆八楼的倒带机里了。」',
+ '小许　「走廊那段洗掉了。坐电梯下来，去上院补条空镜吧。」',
+ '小许　「我先回 416 剪片。上院的灯还亮着，你一个人能拍吗？」',
+ '小许　「够了，别再拍了。从庙门绕回来，快。」',
+ '小许　「你回来先睡。我剪完再叫你。」',
+ 'B 机　「期末作业 · 最后一条　　导出时间　04:16」'
 ]
 function newRoll(){
  return {digits:Array.from({length:route.length},()=>Math.floor(Math.random()*10)),images:[],notes:Array(route.length).fill(null),targets:[],messages:[]}
@@ -4118,7 +4225,7 @@ function finishFilm(){
  cinema=false;won=true;level=route.length-1;loc=1;task={id:0};gate={meters:24.62,started:true,signal:'go'}
  deskShot.forEach(o=>o.hidden=true)
  $('endRoll').hidden=true;$('credits').hidden=false
- $('receipt').innerHTML='<div class="line"><span>夜班摄影</span><b>07 / 07</b></div><div class="line"><span>最后一条</span><b>416　04:16</b></div><div class="line"><span>安全送达</span><b>'+rideCount+' 人</b></div>'
+ $('receipt').innerHTML='<div class="line"><span>期末作业</span><b>07 / 07</b></div><div class="line"><span>最后一条</span><b>416　04:16</b></div><div class="line"><span>同行乘客</span><b>'+rideCount+' 人</b></div>'
  home();forcePaint=true;acoustics(1)
 }
 $('replayCut').onclick=startFilm
@@ -4141,33 +4248,29 @@ function resetEvents(){
 function eventPanel(){
  if(loc===1)bedControls()
  if(loc===6){
-  panelButton('port','A　左桨','',()=>stroke(-1))
-  panelButton('star','D　右桨','',()=>stroke(1))
+  panelButton('port','←','',()=>nudgeBoat(-1)).setAttribute('aria-label','向左调整')
+  panelButton('go',touchMode()?'起桨':'起桨　空格','major',toggleRow)
+  panelButton('star','→','',()=>nudgeBoat(1)).setAttribute('aria-label','向右调整')
+  setInstruction(touchMode()?'点按起停　·　左右滑动掌舵':'空格起停　·　左右键掌舵')
  }
 }
 const riverLength=29.7
 function driftState(){
- return {meter:0,distance:0,last:0,at:-1,speed:0,pauses:[chooseOne([5,6,7]),chooseOne([11,12,13])],
-  shadow:0,phase:0,replied:0,choice:-1,balance:0,course:0,x:0,load:0,reach:0,drumCount:0}
+ return {meter:0,distance:0,last:-1,at:-1,speed:0,pauses:[6.2+Math.random()*3,17.3+Math.random()*4.2],
+  shadow:0,phase:0,replied:0,choice:-1,rowing:false,steer:0,current:chooseOne([-1,1]),course:0,x:0,drumCount:0}
 }
-function stroke(side){
+function nudgeBoat(direction){
+ if(frozen()||loc!==6||river.phase)return
+ river.steer=direction*.43
+}
+function toggleRow(){
  const r=river
- if(frozen()||loc!==6||r.phase!==0||age-r.at<.268)return
- if(r.shadow>.33&&r.shadow<2.213){
-  r.loss='under';r.reaction='paddle';r.lostSide=side
-  resolveRound(false,'多了一支桨。');return
- }
- r.last=side;r.at=age;r.meter++
- // Left paddle pushes the bow to starboard. A pause never recenters the hull.
- r.balance-=side
- r.reach+=1.653*Math.cos(.117*r.balance)
- cue('stroke',.59,side*.64,side===1?.96:1.03)
- cue('hideDrum',.54,.02,1+Math.random()*.06)
- if(r.meter%4===1)cue('brassRing',.27,-.36)
- if(r.pauses.includes(r.meter)){
-  r.shadow=2.96
-  cue('under',.33,r.meter<8?-.64:.55,.9)
- }
+ if(frozen()||loc!==6||r.phase)return
+ r.rowing=!r.rowing
+ if(r.rowing)r.at=age-.82
+ else cue('drop',.28,0,.77)
+ $('go').textContent=(r.rowing?'收桨':'起桨')+(touchMode()?'':'　空格')
+ $('go').classList.toggle('on',r.rowing)
 }
 for(let i=0;i<3;i++)$('say'+i).onclick=()=>answerBoat(i)
 function boatCall(){
@@ -4195,25 +4298,44 @@ function answerBoat(i){
 function rowRiver(dt){
  const r=river
  if(!r.phase){
-  const turn=r.balance,dx=turn*(.429+.1*Math.abs(turn))-r.x
-  r.x+=dx*(1-Math.exp(-dt*5.25))
-  r.course+=(Math.atan(turn*.108)-r.course)*(1-Math.exp(-dt*6.69))
+  const arrow=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)
+  const wheel=arrow||Math.sign(r.steer)||tiltInput()
+  r.steer=Math.sign(r.steer)*Math.max(0,Math.abs(r.steer)-dt)
+  const target=wheel*.315+.048*r.current*Math.sin(r.distance*.27)
+  r.course+=(target-r.course)*(1-Math.exp(-dt*4.8))
+  r.speed+=((r.rowing?2.28:0)-r.speed)*(1-Math.exp(-dt*(r.rowing?3.3:6.7)))
+  r.distance=Math.min(riverLength,r.distance+dt*r.speed*Math.cos(r.course))
+  r.x+=dt*r.speed*Math.sin(r.course)*2.17
   const bow=r.x+6.02*Math.sin(r.course)
-  let v=Math.max(0,r.reach-r.distance)
-  r.speed=Math.min(5.8,v*6.43);r.distance=Math.min(riverLength,r.distance+dt*r.speed)
   if(Math.abs(bow)>6.92||Math.abs(r.x)>6.51){
    r.loss='bank';resolveRound(false,'船搁浅了。');return
   }
-  let prev=r.shadow;r.shadow=Math.max(0,r.shadow-dt)
-  if(prev>2.29&&r.shadow<=2.29)cue('under',.57,.31,.87)
-  if(prev&&r.shadow<=0)cue('drop',.39,.25)
+  if(r.distance>=r.pauses[0]){
+   r.pauses.shift();r.shadow=3.8
+   cue('under',.48,r.pauses.length?-.64:.55,.9)
+   hear('水面下　·　一条黑影',1.67)
+  }
+  if(r.shadow>0){
+   r.shadow=Math.max(0,r.shadow-dt)
+   if(r.rowing&&r.shadow<2.12&&r.shadow>.13){
+    r.loss='under';r.reaction='paddle';r.lostSide=r.last
+    resolveRound(false,'多了一支桨。');return
+   }
+   if(!r.shadow){cue('drop',.39,.25);hear('水面静了。',1.25)}
+  }
+  if(r.rowing&&age-r.at>.757){
+   r.last*=-1;r.at=age;r.meter++
+   cue('stroke',.53,r.last*.6,.98)
+   cue('hideDrum',.41,0,1+Math.random()*.06)
+   if(r.meter%5===1)cue('brassRing',.21,-.36)
+  }
   if(r.distance>=riverLength-.104){
    if(Math.abs(bow)>2.12){
     r.loss='pier';resolveRound(false,'船头撞上了桥墩。');return
    }
    r.phase=-1;r.moored=age;r.speed=0;r.shadow=0
    r.atBridge={x:r.x,angle:r.course,z:r.distance}
-   $('buttons').replaceChildren();$('drumBeat').hidden=true
+   $('buttons').replaceChildren();$('tilt').hidden=$('drumBeat').hidden=true;setInstruction('')
    cue('drop',.38,-.24)
   }
  }else if(r.phase===-1){
@@ -4319,7 +4441,7 @@ function drawEvents(){
  if(loc===6){
   $('boatFill').style.width=Math.min(100,100*river.distance/riverLength)+'%'
   $('oarCount').textContent=Math.max(0,riverLength-river.distance).toFixed(1)+' m'
-  if($('port')){$('port').classList.toggle('selected',river.last===-1);$('star').classList.toggle('selected',river.last===1)}
+  if($('port')){$('port').classList.toggle('selected',river.course<-.07);$('star').classList.toggle('selected',river.course>.07)}
  }
  if(loc===1){
   let q=roomState
@@ -4365,7 +4487,7 @@ let behindSeen=false,asideTime=0,chase={},frightMode=''
 function resetEncounter(){
  asideTime=0;frightMode=''
  $('rear').hidden=$('pressure').hidden=true
- $('read').classList.toggle('unread',!seenPages.has(level)||!!task.run)
+ $('read').classList.toggle('unread',!seenPages.has(noteID()))
  if(task.run){
   const s=chooseOne([-1,1]),sides=chooseOne([[s,-s,s,-s],[s,s,-s,s],[s,-s,-s,s],[s,-s,s,s]])
   chase={intro:0,started:false,meters:0,gap:2.54,active:0,side:0,x:0,cool:0,thump:0,trail:0,
@@ -4373,7 +4495,7 @@ function resetEncounter(){
  }
 }
 function checkBehind(){
- if(frozen()||behindSeen||task.run||![0,4].includes(loc)||Math.cos(pov.a)>-.738)return
+ if(frozen()||behindSeen||task.run||loc!==0||Math.cos(pov.a)>-.738)return
  behindSeen=true
  if(data.soft){
   asideTime=.79
@@ -4386,9 +4508,9 @@ function runUI(){
  $('method').textContent='机位 B'
  $('place').textContent='上院走廊'
  $('rear').hidden=true;$('buttons').hidden=true
- panelButton('leftRun','A　向左','slipLane',()=>runLane(-1))
- panelButton('runStart','跑　Space','major',launchRun)
- panelButton('rightRun','向右　D','slipLane',()=>runLane(1))
+ panelButton('leftRun',touchMode()?'向左':'A　向左','slipLane',()=>runLane(-1))
+ panelButton('runStart',touchMode()?'跑':'跑　空格','major',launchRun)
+ panelButton('rightRun',touchMode()?'向右':'向右　D','slipLane',()=>runLane(1))
  $('read').classList.add('unread')
 }
 function launchRun(){
@@ -4407,6 +4529,11 @@ function driveRun(dt){
  let c=chase
  alarmIntro(dt)
  if(!c.started)return
+ let leanInput=tiltInput()
+ if(Math.abs(leanInput)<.21)c.tiltSide=0
+ if(Math.abs(leanInput)>.46&&c.tiltSide!==Math.sign(leanInput)){
+  c.tiltSide=Math.sign(leanInput);runLane(c.tiltSide)
+ }
  c.active+=dt
  let speed=5.26*ease(c.active/.68)
  let next=c.meters+dt*speed,dx=c.side*.813-c.x
@@ -4543,7 +4670,7 @@ function rearScreen(){
  box.classList.toggle('raised',hand>.34)
  $('alarmCue').hidden=time<2.71||time>4.44||c.started
  $('buttons').hidden=time<3.28
- if(time>3.38&&!c.started)setInstruction('A / D　或左右滑动闪避')
+ if(time>3.38&&!c.started)setInstruction(touchMode()?'左右滑动闪避':'A / D　或左右键闪避')
 }
 function alarmIntro(dt){
  let c=chase
@@ -4669,12 +4796,14 @@ function nightRoom(dt){
  }
 }
 
-let cab={},passer={},evidence=[],mic={},atLine=false
+let cab={},passer={},mic={},wingState={}
 const pressing=()=>heldGo||keys.has('Space')
 function setTake(){
  cab={open:0,time:0,button:false,failed:null}
  passer={x:-.62,z:-31,beat:0,speed:0}
- evidence=[];atLine=false
+ wingState={entry:loc===4&&!task.run&&round===0,turn:null,near:0,far:0}
+ if(wingState.entry)wingState.near=0
+ if(loc===4&&!task.run)passer.z=-33.7
  mic={fill:0,signal:0,pan:0,ping:0,pulse:0,wrong:0,settle:0}
  $('rule').textContent=''
  $('focusRing').hidden=loc!==0
@@ -4687,7 +4816,7 @@ function setTake(){
  $('hands').hidden=$('alarmCue').hidden=true
  $('buttons').classList.remove('moving')
  $('hud').dataset.take=task.run?'run':loc
- if(loc===2)setStacks()
+
 }
 function gauge(a,b,ratio,tint=''){
  $('meterLine').textContent=a
@@ -4696,74 +4825,75 @@ function gauge(a,b,ratio,tint=''){
  $('meterBox').querySelector('i').style.width=clamp(ratio,0,1)*100+'%'
 }
 function setInstruction(s){if($('rule').textContent!==s)$('rule').textContent=s}
+// One command per stop. Once latched, doors can only reopen on the next floor.
+function shutCab(){
+ if(loc!==5||frozen()||task.lobby||cab.button||!cab.ready)return
+ cab.button=true
+ cue('drag',.37,0,1.25)
+}
+function approach(g,time){
+ const t=clamp((time-g.ready)/(g.at-g.ready),0,1)
+ if(g.dash){
+  const left=g.at-time
+  // A long hesitation, then a sprint starting about eight metres out.
+  if(left<1.52)return 7.8*(Math.max(0,left)/1.52)**.89
+  let u=clamp((time-g.ready)/(g.at-g.ready-1.52),0,1)
+  return g.distance-(g.distance-7.8)*(1-(1-u)**1.62)
+ }
+ return g.distance*(1-t)**(g.pace+.17)
+}
 function onCab(dt){
- let c=cab,down=pressing()
+ const c=cab
  c.time+=dt
  if(task.lobby){c.open=ease((age-.123)/.66);return}
- if(down!==c.button){
-  c.button=down;cue('drag',.29,0,down?1.34:1.06)
- }
  let slow=task.floor===404
- if(slow&&c.time>.31&&!c.lost){c.lost=true;cue('motor',.37,0,.61);hear('“三楼……”',1.56)}
- if(slow&&c.time>1.87&&!c.unlisted){c.unlisted=true;cue('latch',.3);hear('“四、零、四。”',1.9)}
- let park=task.riders.some(g=>g.outcome==='in'&&c.time-g.at<.42)
- const open=park||(!down&&c.time>(slow?1.45:.21))
+ if(slow&&c.time>.31&&!c.lost){c.lost=true;cue('motor',.37,0,.61);hear('“三楼……”',1.31)}
+ if(slow&&c.time>1.87&&!c.unlisted){c.unlisted=true;cue('latch',.3);hear('“四、零、四。”',1.78)}
+ const park=task.riders.some(g=>g.outcome==='in'&&c.time-g.at<.48)
+ const open=park||(!c.button&&c.time>(slow?1.45:.21))
  const before=c.open
- c.open=clamp(c.open+(open?1:-1)*dt*2.37,0,1)
- if(before>0&&c.open===0)cue('latch',.36)
+ c.open=clamp(c.open+(open?1:-1)*dt*(open?1.88:2.84),0,1)
+ if(c.open===1)c.ready=true
+ if(before>0&&c.open===0){cue('latch',.36);c.closedAt=c.time}
  for(let g of task.riders){
-  if(g.outcome||c.time<g.at)continue
-  const normal=g.kind==='ok',through=c.open>=(g.side?.69:.49)
-  if(through&&!normal){
+  if(g.outcome)continue
+  let remain=g.at-c.time
+  if(g.dash&&remain<=1.52&&!g.running&&c.open>0){
+   g.running=true;cue('drag',.31,g.side*.47,1.65)
+  }
+  if(c.time>=g.foot&&remain>0&&c.open>.1){
+   const fast=g.running||false
+   g.foot=c.time+(fast?.161:.375*g.pace)
+   if(!['float','hanger'].includes(g.kind)||fast)cue('step',(fast?.38:.22)/(1+approach(g,c.time)*.15),g.side*.46,fast?1.28:.94)
+  }
+  if(remain>0&&c.closedAt==null)continue
+  const normal=g.kind==='ok',through=c.open>.34
+  if(normal&&!through){
+   c.failed=g;resolveRound(false,'关在外面的，是个活人。');return
+  }
+  if(!normal&&through){
    c.failed=g;g.outcome='intruder'
    resolveRound(false,intruders[g.kind],true);return
   }
-  if(!through&&normal){
-   c.failed=g;resolveRound(false,'刚才关在门外的是个活人。');return
-  }
   if(normal){
    g.outcome='in';g.seat=aboard.length
-   cue('step',.46,g.side*.53,1.07)
+   cue('step',.46,g.side*.53,1.07);cue('switch',.28)
   }else{
-   g.outcome='denied';cue('knock',.24,g.side*.49,.9);hear('门外　·　咚。',.71)
+   g.outcome='denied';g.blockedAt=c.time
+   if(!c.knocked){c.knocked=true;cue('knock',.26,g.side*.49,.9);hear('门外　·　咚。',.64)}
   }
  }
- for(let g of task.riders){
-  if(g.outcome||c.time<.51||c.time<(g.foot??.52))continue
-  g.foot=c.time+.46
-  if(!['float','hanger'].includes(g.kind))cue('step',.09+.18*ease(1-(g.at-c.time)/4),g.side*.64,.88)
- }
- if(task.riders.every(g=>g.outcome&&c.time-g.at>(g.outcome==='in'?1.54:.72))){
+ if(task.riders.every(g=>g.outcome&&c.time>(g.outcome==='in'?g.at+1.48:g.blockedAt+.69)))
   resolveRound(true,'',task.riders.some(g=>g.outcome==='in'))
- }
 }
 function showCab(){
  if(task.lobby)return
- let n=aboard.length+task.riders.filter(g=>g.outcome==='in').length
- let label=task.floor===404&&cab.time<1.39?'— —':task.floor+' F'
- $('method').textContent=label
- gauge('轿厢内　'+n+' 人',cab.open<.01?'已闭合':cab.open>.99?'门已开':'门缝 '+Math.round(cab.open*100)+'%',cab.open,cab.button?'amber':'')
- $('go').classList.toggle('on',pressing())
- 
-}
-// Candidate surfaces include ordinary objects. No click reveals whether a shot counted.
-function wingSurfaces(){
- let out=[]
- for(let i=0;i<8;i++)out.push(['door'+i,hallPegs[i].pos,.337,.211,9.6])
- for(let i=0;i<3;i++)out.push(['clock'+i,clocksInWing[i].pos,.33,.334,8.8])
- out.push(['near',firstExit.pos,.617,.261,9.8],['far',secondExit.pos,.617,.261,9.8],
- ['girl',[passer.x,1.017+(task.faults.includes('float')?.31:0),passer.z],.416,1.026,11.7],
- ['sound',[-1.993,1.27,-12.5],.63,1.16,8.5],
- ['chairs',[.857,.726,-21.4],.55,.92,8.5])
- for(let i=0;i<hanging.length;i++)out.push(['canopy'+i,hanging[i].pos,.59,.54,9])
- return out
-}
-function factFor(key){
- return task.faults.find(f=>({
-  all:/^door/.test(key),reverse:/^door/.test(key),swap:key==='door5',last:key==='door7',
-  clock:key==='clock1',dial:key==='clock2',first:key==='clock0',exit:key==='far',sign:key==='near',
-  knock:key==='sound'||key==='door2',chair:key==='chairs',rain:key.startsWith('canopy'),float:key==='girl',back:key==='girl',turn:key==='girl'
- })[f])
+ const inside=task.riders.filter(g=>g.outcome==='in').length
+ $('method').textContent=task.floor===404&&cab.time<1.39?'— —':task.floor+' F'
+ gauge('轿厢内　'+(aboard.length+inside)+' 人',!cab.ready?'到站':cab.button?(cab.open>0?'关门中':'门已关'):inside?'已进轿厢':'门已开',cab.open,cab.button?'amber':'')
+ const btn=$('go')
+ btn.disabled=!cab.ready||cab.button
+ btn.classList.toggle('on',cab.button)
 }
 function reticle(x,y,d){
  const dir=facing(pov.a,pov.p),side=[Math.cos(pov.a),0,Math.sin(pov.a)],up=cross(side,dir)
@@ -4771,75 +4901,48 @@ function reticle(x,y,d){
  let ray=plus(dir,plus(mul(side,(x-innerWidth/2)*k),mul(up,(innerHeight/2-y)*k)))
  return plus([pov.x,pov.y,pov.z],mul(ray,d))
 }
-function markWorld(m){
- if(m.key==='girl')return [passer.x,1.11,passer.z]
- return m.world
+function turnWing(){
+ if(loc!==4||task.run||frozen()||wingState.turn)return
+ let dest=Math.cos(pov.a)>=0?pi:0
+ const d=dest-pov.a
+ wingState.turn={at:age,base:pov.a,delta:Math.atan2(Math.sin(d),Math.cos(d)),pitch:pov.p}
+ zoom=false;dragPoint=null
 }
-function tagShot(x,y){
- let prev=evidence.findIndex(m=>{let p=aim(markWorld(m));return p&&Math.hypot(p[0]-x,p[1]-y)<16})
- if(prev>=0){evidence.splice(prev,1);paintShots();return}
- let hits=[]
- for(let [key,pos,w,h,reach] of wingSurfaces()){
-  let [dx,dy,dz]=sub(pos,[pov.x,pov.y,pov.z])
-  let dist=Math.hypot(dx,dy,dz),p=aim(pos)
-  if(!p||dist>(zoom?reach*1.83:reach*1.4)||key.startsWith('canopy')&&!task.faults.includes('rain')||key==='chairs'&&!task.faults.includes('chair'))continue
-  let xw=Math.max(16,p[2]*w),yh=Math.max(16,p[2]*h)
-  let ax=Math.abs(p[0]-x)/xw,ay=Math.abs(p[1]-y)/yh
-  if(ax>1||ay>1)continue
-  hits.push({key,world:pos,weight:ax*ax+ay*ay+dist*.012})
- }
- let spot=hits.sort((a,b)=>a.weight-b.weight)[0]
- if(!spot)spot={key:'other',world:reticle(x,y,4)}
- if(evidence.length>=10){toast('标记已满。');return}
- if(spot.key!=='other'&&evidence.some(m=>m.key===spot.key))return
- evidence.push(spot)
- cue('switch',.346);ripple(x,y);paintShots()
-}
-function paintShots(){
- if(task.run||loc!==4||finishState)return
- const host=$('evidence')
- while(host.childElementCount>evidence.length)host.lastChild.remove()
- evidence.forEach((m,i)=>{
-  let tag=host.children[i]
-  if(!tag){tag=document.createElement('span');tag.className='pin';tag.textContent=i+1;host.append(tag)}
-  let p=aim(markWorld(m));tag.hidden=!p
-  if(p){tag.style.left=p[0]+'px';tag.style.top=p[1]+'px'}
- })
- $('undo').hidden=!evidence.length
- const commit=$('commit')
- commit.disabled=!atLine
- commit.textContent=!atLine?'到尽头　'+Math.ceil(Math.max(0,pov.z+36.6))+' m':evidence.length?'提交标记 · '+evidence.length:'确认正常'
- let n=deck.slice(0,round).filter(t=>t.id).length
- $('stepCount').textContent='异常段　'+n+' / 8'
-}
-function clearMark(){if(!frozen()&&loc===4&&!task.run){evidence.pop();paintShots()}}
-function commitMark(){
- if(frozen()||task.run||loc!==4||!atLine)return
- let found=evidence.map(m=>factFor(m.key))
- let miss=task.faults.filter(f=>!found.includes(f))
- let good=miss.length===0&&!found.includes(undefined)
- let detail=good?(task.id?'底片上又多了一道划痕。':'这一段没有留下划痕。'):miss.length?'漏拍了。'+miss.map(f=>hallFacts[f]).join(''):'多拍了一处正常的地方。'
- resolveRound(good,detail)
+function exitWing(back){
+ if(frozen()||task.run||wingState.entry)return
+ let correct=back===(task.faults.length>0)
+ // Travel through the chosen end. The corridor itself is the verdict.
+ resolveRound(correct,'')
+ let f=finishState
+ f.threshold=true;f.back=back;f.delay=correct?.59:data.soft?1.22:.87
+ $('reply').hidden=true
+ $('counts').hidden=true
+ if(!correct)cue('latch',.43,0,.65)
 }
 function passAlong(dt){
- let t=passer
- // Wait in the distance until the player starts forward. Once past, she walks to the entrance.
- if(pov.z< -4.2)t.moving=true
+ const w=wingState,t=passer
+ if(w.entry&&pov.z<-.45){
+  w.entry=false;cue('latch',.28);$('method').textContent='长镜头'
+ }
+ if(!w.entry&&pov.x>-1.93){
+  if(pov.z>=.05){exitWing(true);return}
+  if(pov.z<=-40.05){exitWing(false);return}
+ }
+ if(pov.z< -3.2)t.moving=true
  if(t.moving&&t.z< -1.41){
-  t.speed=ease((-t.z-1.38)*1.91);t.z+=dt*1.42*t.speed;t.beat+=dt*7.43*t.speed
+  t.speed=ease((-t.z-1.38)*1.91);t.z+=dt*1.65*t.speed;t.beat+=dt*7.43*t.speed
   if(t.beat>(t.step??1)){t.step=t.beat+pi;cue('step',.26/(1+Math.abs(pov.z-t.z)*.2),-.61,1.18)}
  }
- if(!atLine&&pov.z<=-36.6&&pov.x> -1.78){atLine=true;cue('latch',.41)}
 }
 function focusAhead(){
  if(loc===4&&!task.run){
-  pov.p=.002;pov.a=0;zoom=false;torch=false;$('restore').hidden=true;return
+  wingState.turn=null;pov.p=.002;pov.a=0;zoom=false;torch=false;$('restore').hidden=true;return
  }
  home()
 }
 function soundPoint(){
  if(task.track===2)return inscriptionPoint
- if(task.track===1)return [-2.76+1.743*Math.sin(age*.93),.025,-4.52+.956*Math.cos(age*.68)]
+ if(task.track===1)return [-2.76+1.21*Math.sin(age*.67),.025,-4.52+.956*Math.cos(age*.68)]
  return [2.48+.24*Math.sin(age*1.28),.025,-6.17]
 }
 function pointCamera(pos){
@@ -4860,16 +4963,16 @@ function recordField(dt){
  if(m.warn&&!m.was){cue('under',.46,-m.pan,.82);hear('水下　·　“再来一条。”',1.86)}
  m.was=m.warn
  if(age>=m.ping&&!m.warn){
-  cue(['stroke','brassRing','knock'][task.track],.116+.46*m.signal,m.pan,[1,.86,.77][task.track])
+  cue(['drop','linen','knock'][task.track],.116+.46*m.signal,m.pan,[1,.86,.77][task.track])
   m.ping=age+(task.track===2?1.8:1.33)
  }
  if(down&&m.red){
   m.wrong+=dt
   if(m.wrong>.64){resolveRound(false,'水下的声音盖过了你。');return}
  }else m.wrong=Math.max(0,m.wrong-dt*2.2)
- if(down&&m.on&&!m.red)m.fill=Math.min(1,m.fill+dt/[1.89,3.7,2.88][task.track])
+ if(down&&m.on&&!m.red)m.fill=Math.min(1,m.fill+dt/[1.89,2.8,2.4][task.track])
  else if(down&&!m.on)m.fill=Math.max(0,m.fill-.04*dt)
- if(m.fill>=1)resolveRound(true,['风声里有一记鼓响。','锣声从湖底一路移向岸边。','石头上，传来三下敲门声。'][task.track])
+ if(m.fill>=1)resolveRound(true,['水声。','风声。','石头上，传来三下敲门声。'][task.track])
 }
 function showField(){
  let m=mic,ring=$('focusRing')
@@ -4880,130 +4983,37 @@ function showField(){
  $('go').classList.toggle('on',pressing())
 
 }
-function setStacks(){
- let ranges=[[1,49,99],[1,39,99],[1,69,99]]
- let labels=ranges.map(([a,b,c],i)=>{
-  let n=a+Math.floor(Math.random()*(c-a+1))
-  return {index:i,code:'IJK'[i]+' '+pad2(n),side:n<=b?-1:1}
- })
- Object.assign(cart,{books:shuffle(labels),shelved:[false,false,false],selected:-1,sent:0,stops:[2.86,7.75,12.64],sweep:0,patrol:0,from:1,next:1.39})
-}
-function conveyBook(j){
- let c=cart
- if(frozen()||loc!==2||c.shelved[j]||c.flying)return
- if(c.target[j]){
-  c.target[j]=false;c.lift[j]=Math.min(c.lift[j],.36)
-  cue('frame',.27,(j-1)*.57,.86)
-  if(c.sweep>1.12&&c.sweep<2.56)c.noise+=19
-  else c.noise=Math.max(0,c.noise-4)
-  return
- }
- c.selected=c.selected===j?-1:j
- cue('linen',.22)
-}
-function returnCopy(side){
- let c=cart
- if(frozen()||loc!==2||!c.station||c.flying)return
- if(c.selected===-1){toast('先从车上拿一本书。',1.3);return}
- let b=c.books[c.selected]
- if(c.target[c.selected]){toast('书页还翻着。',1);return}
- if(b.index!==c.sent||b.side!==side){
-  c.noise+=33;cue('latch',.46,side*.71,.75)
-  toast('退书口把它吐了回来。',1.26);return
- }
- c.flying={index:c.selected,side,t:0}
- cue('linen',.23,.51*side)
-}
-function tapLibrary(x,y){
- let c=cart
- if(c.station){
-  for(let [j,o] of returnMarks[c.sent].entries()){
-   let p=aim(o.pos)
-   if(p&&Math.abs(x-p[0])<.61*p[2]&&y>p[1]-.3*p[2]&&y<p[1]+1.08*p[2]){returnCopy(j?1:-1);return}
+
+// Rewind only with the deck in view. A brief glance freezes his chair,
+// a sustained look sends it back. Rapid taps cannot erase the time spent looking away.
+function rewind(dt){
+ const c=cart,down=pressing()
+ c.down=clamp(c.down+(down?1:-1)*dt*2.54,0,1)
+ const u=ease(c.down)
+ pov.p=-.135-(innerWidth/innerHeight<.83?.711:.645)*u;pov.angle=1.04-.34*u
+ if(down&&c.down>.73){
+  c.watch=0;c.progress+=dt/14.6;c.turns+=dt*9.6
+  if(age>=(c.next||0)){cue('motor',.12,.014,1.49);c.next=age+.59}
+  c.threat+=dt
+  if(c.threat>=c.interval){
+   if(c.row===1){resolveRound(false,'录音里，两个人一起抬了头。');return}
+   c.row--;c.threat=0;c.interval=c.row===1?1.12:1.04+Math.random()*.71
+   cue('drag',.36-c.row*.03,.33,.86+Math.random()*.17)
+   hear(c.row<=2?'椅脚　·　就在桌边':'椅脚擦过地面。',.72)
+  }
+  if(c.progress>=1){c.progress=1;cue('latch',.43);resolveRound(true,'上院　／　空镜')}
+ }else if(!down&&c.down<.28){
+  c.watch+=dt
+  if(c.watch>.46)c.threat=Math.max(0,c.threat-dt*2.46)
+  if(c.watch>.81&&c.row<7){
+   c.row++;c.watch=.149;c.threat=0;c.interval=1.23+Math.random()*.44
+   cue('linen',.23,-.22,1.27)
   }
  }
- for(let [i,v] of volumes.entries()){
-  if(c.shelved[i])continue
-  let p=aim([v.x,1+.13*c.lift[i],bookDepth()])
-  if(p&&Math.abs(x-p[0])<p[2]*.223&&Math.abs(y-p[1])<p[2]*(.167+.32*c.lift[i])){conveyBook(i);return}
- }
-}
-function pushCart(dt){
- const c=cart,down=pressing()||keys.has('KeyW')||keys.has('ArrowUp')
- if(!c.started&&!down)return
- c.started=true
- if(c.tape){
-  c.tape+=dt
-  pov.p=-.231-.149*ease(c.tape/.88)+.109*ease((c.tape-.76)/.87)
-  if(c.tape>.69&&!c.ejected){cue('frame',.43);c.ejected=true}
-  if(c.tape>2.56)resolveRound(true,'还书箱里掉出了一张带子。')
-  return
- }
- if(c.flying){
-  c.flying.t+=dt
-  if(c.flying.t>.92){
-   c.shelved[c.selected]=true;c.sent++;c.selected=-1;c.flying=null;c.station=false;c.since=0;c.next=1.076
-   cue('latch',.21)
-  }
- }
- let target=down&&!c.station?1:0
- c.velocity+=clamp(target-c.velocity,-4.65*dt,2.5*dt)
- let dist=dt*c.velocity*1.68
- c.meters=Math.min(16.75,c.meters+dist)
- if(dist>.001)steps(dist)
- if(!c.station&&c.meters>=c.stops[c.sent]){
-  c.meters=c.stops[c.sent];c.velocity=0;c.station=true
-  cue('switch',.34)
- }
- if(!c.sweep&&c.meters>=[4.71,9.61,14.02][c.patrol]){
-  c.from=(c.patrol++%2?-1:1);c.sweep=.01
-  cue('step',.57,c.from*.71,.65);hear('书架后　·　钥匙响了。',1.36)
- }
- if(c.sweep){
-  c.sweep+=dt
-  if(Math.floor(c.sweep*2.74)!==c.lastStep){c.lastStep=Math.floor(c.sweep*2.74);cue('step',.32,c.from*(1-c.sweep*.61),.81)}
-  if(c.sweep>3.3)c.sweep=0
- }
- let watch=c.sweep>1.12&&c.sweep<2.56
- pov.z=1.15-c.meters;pov.y=1.643+c.velocity*.011*Math.sin(8.64*c.meters)
- pov.p=-.231+.102*ease((c.wait||0)/.74)
- c.wait=c.station?(c.wait||0)+dt:Math.max(0,(c.wait||0)-dt)
- if(!c.station&&!c.sweep)c.since+=dt
- if(c.since>=c.next){
-  let list=shuffle([0,1,2]).filter(i=>!c.shelved[i]&&!c.target[i])
-  if(list.length){
-   let j=list[0];c.target[j]=true;cue('drag',.19,(j-1)*.55,1.3)
-  }
-  c.since=0;c.next=1.42+Math.random()*.85
- }
- for(let i=0;i<3;i++)c.lift[i]=clamp(c.lift[i]+dt*(c.target[i]?1.37:-4.3),0,1)
- let pages=c.lift.reduce((n,v)=>n+v,0)
- c.noise=clamp(c.noise+dt*(c.velocity*(5.2+(watch?79:0))+pages*(5.9+12.8*c.velocity)-11*(1-c.velocity)),0,100)
- if(c.noise>=100)resolveRound(false,'书架后面的人醒了。')
- else if(c.meters>=16.75&&c.sent===3){c.tape=.01;cue('motor',.38);c.velocity=0}
 }
 function showStacks(){
- let c=cart
- $('noise').style.width=c.noise+'%';$('noise').style.background=c.noise>=70?'#ff856e':'#efc786'
- $('quiet').textContent=Math.floor(c.noise)+'%'
- $('leftPath').textContent=(16.75-c.meters).toFixed(1)+' m'
- $('journey').style.width=c.meters/16.75*100+'%'
- for(let [j,v] of volumes.entries()){
-  let b=$('volumesUI').children[j],p=aim([v.x,.934,bookDepth()+.094])
-  b.hidden=!p||c.shelved[j]||c.flying?.index===j
-  if(p){b.style.left=p[0]+'px';b.style.top=p[1]+'px'}
-  b.classList.toggle('raised',c.target[j]);b.classList.toggle('chosen',c.selected===j)
-  b.textContent=c.target[j]?'合上':c.books[j].code;b.disabled=frozen()
- }
- let danger=c.sweep>1.12&&c.sweep<2.56
- $('meterBox').hidden=!c.station&&!c.sweep
- if(c.sweep)gauge(danger?'巡灯 · 暴露':'巡灯 · 脚步',c.from===1?'←':'→',c.sweep/3.3,danger?'danger':'amber')
- else if(c.station)gauge('归架　'+c.sent+' / 3',c.selected<0?'点选书脊':c.books[c.selected].code,c.sent/3)
- for(let id of ['toLeft','toRight'])$(id).hidden=!c.station
- $('go').hidden=c.station||!!c.tape
- setInstruction(c.station?'按索书号归架　·　点书，再选左架或右架':'点翻开的书合上　·　数字 1 / 2 / 3')
+ gauge('倒带　◀◀','00:'+pad2(Math.ceil(46*(1-cart.progress))),cart.progress)
  $('go').classList.toggle('on',pressing())
- if(c.tape){setInstruction('');$('meterBox').hidden=true}
 }
 
 // Pointer, touchscreen and keyboard all feed the same action functions.
@@ -5050,6 +5060,7 @@ cv.onpointerup=e=>{
  if(!dragPoint||dragPoint.id!==e.pointerId)return
  let click=!dragPoint.moved,dragPointX=dragPoint.x;dragPoint=null;cv.classList.remove('dragging')
  if(task.run){if(Math.abs(e.clientX-dragPointX)>21)runLane(Math.sign(e.clientX-dragPointX));return}
+ if(loc===6&&Math.abs(e.clientX-dragPointX)>18){nudgeBoat(Math.sign(e.clientX-dragPointX));return}
  if(click){beamAt(e.clientX,e.clientY);inspectAt(e.clientX,e.clientY)}
 }
 cv.onlostpointercapture=cv.onpointercancel=()=>{dragPoint=null;cv.classList.remove('dragging')}
@@ -5084,7 +5095,7 @@ $('retry').onclick=retryChapter
 $('drillMenu').onclick=openMenu
 $('repeatDrill').onclick=()=>chapter(level,sprintOnly)
 $('toShift').onclick=leavePractice
-$('undo').onclick=clearMark
+
 $('read').onclick=$('failRules').onclick=openRules
 $('fold').onclick=closeRules
 $('lookBack').onclick=openMenu;$('againRun').onclick=restart
@@ -5092,7 +5103,7 @@ $('sprintPractice').onclick=()=>beginPractice(4,true)
 for(let [i,k] of route.entries()){
  const b=document.createElement('button')
  b.dataset.page=pad2(i+1)
- b.innerHTML=visits[i]+'<small>'+['三轨收音','划船过桥','归架 · 巡灯','八站下行','八段异常 · 追逐','红灯停步','零点来电'][i]+'</small>'
+ b.innerHTML=visits[i]+'<small>'+['三轨收音','划船过桥','第七排 · 倒带','八站下行','八段回廊 · 追逐','红灯停步','零点来电'][i]+'</small>'
  b.onclick=()=>beginPractice(i);$('drills').appendChild(b)
 }
 addEventListener('keydown',e=>{
@@ -5124,19 +5135,64 @@ addEventListener('keydown',e=>{
   return
  }
  keys.add(c)
- if(loc===6&&(c==='KeyA'||c==='KeyD'))stroke(c==='KeyA'?-1:1)
+ if(loc===6&&c==='Space')toggleRow()
+ if(loc===5&&c==='Space')shutCab()
  if(c==='KeyF')flashlight()
  if(c==='KeyC'&&![1,2,3,5,6].includes(loc))focusAhead()
  if(c==='KeyE'&&!task.run)door()
- if(c==='KeyQ'&&[0,4].includes(loc)){pov.a+=pi;checkBehind();$('restore').hidden=false}
- if(c==='Space'&&loc===4)commitMark()
- if(loc===2&&['KeyA','KeyD'].includes(c))returnCopy(c==='KeyA'?-1:1)
- if(loc===2&&/^(Digit|Numpad)[123]$/.test(c))conveyBook(+c.slice(-1)-1)
+ if(c==='KeyQ'&&loc===4)turnWing()
+ if(c==='KeyQ'&&loc===0){pov.a+=pi;checkBehind();$('restore').hidden=false}
 })
 addEventListener('keyup',e=>{keys.delete(e.code);if(cinema&&(e.code==='Space'||e.code==='KeyZ'))cut.hold=false})
 addEventListener('blur',()=>{releaseKeys();lastTime=0})
 document.addEventListener('visibilitychange',()=>{lastTime=0;if(document.hidden){releaseKeys();if(cinema&&!cut.paused)pauseFilm();else if(!frozen()&&(task.run||[1,2,3,5,6].includes(loc)))openMenu()}})
 addEventListener('resize',()=>{forcePaint=true})
+// Use a small neutral zone around the way the player held the phone on activation.
+const motion={on:false,base:null,value:0,angle:null,pending:false,timer:0}
+function tiltInput(){
+ if(!motion.on||frozen())return 0
+ const v=motion.value
+ return Math.sign(v)*clamp((Math.abs(v)-3.2)/12,0,1)
+}
+function horizontalAngle(beta,gamma,rotation){
+ const rad=pi/180
+ const x=Math.sin(gamma*rad)*Math.cos(beta*rad),y=Math.sin(beta*rad)
+ return Math.asin(clamp(x*Math.cos(rotation*rad)+y*Math.sin(rotation*rad),-1,1))/rad
+}
+function readTilt(e){
+ if(!motion.on||!Number.isFinite(e.gamma)||!Number.isFinite(e.beta))return
+ const rotation=screen.orientation?.angle??window.orientation??0
+ const v=horizontalAngle(e.beta,e.gamma,rotation)
+ if(motion.base===null||rotation!==motion.angle){
+  clearTimeout(motion.timer)
+  motion.base=v;motion.angle=rotation;motion.value=0
+  $('tilt').textContent='体感开';$('tilt').setAttribute('aria-pressed','true')
+  toast('以此为正中，左右轻倾手机。',1.66)
+ }
+ motion.value+=(v-motion.base-motion.value)*.28
+}
+function stopTilt(message){
+ clearTimeout(motion.timer);motion.base=null;motion.on=false;motion.value=0
+ removeEventListener('deviceorientation',readTilt)
+ $('tilt').textContent='体感';$('tilt').setAttribute('aria-pressed','false')
+ if(message)toast(message)
+}
+$('tilt').onclick=async()=>{
+ if(frozen()||motion.pending)return
+ if(motion.on){stopTilt('体感已关');return}
+ motion.pending=true
+ try{
+  const sensor=window.DeviceOrientationEvent
+  if(!sensor||typeof sensor.requestPermission==='function'&&await sensor.requestPermission()!=='granted')throw Error()
+  if(loc!==6&&!task.run||loc===6&&river.phase||finishState)return
+  motion.on=true;motion.base=null
+  $('tilt').textContent='校准中'
+  addEventListener('deviceorientation',readTilt)
+  motion.timer=setTimeout(()=>{if(motion.base===null)stopTilt('未收到体感信号，左右滑动也能玩。')},2650)
+ }catch{stopTilt('体感不可用，左右滑动也能玩。')}
+ finally{motion.pending=false}
+}
+
 setShock()
 chapter(0);$('hud').hidden=true
 drawFrame()
