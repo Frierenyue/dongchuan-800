@@ -519,16 +519,8 @@ body.reading #tilt{visibility:hidden}
 #hud[data-take="0"] #dropClip:not(:disabled){border-color:#d79e85;color:#ffd6c4}
 #hud[data-take="0"] #dropClip:not(:disabled):hover{color:#30231c}
 #hud[data-take="0"] #restore{background:#081213c4}
-body.reading :is(#lakeTime,#nightLine,#railSound){visibility:hidden}
-#railSound{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.railHit{position:absolute;transform:translate(-50%,-72%);font:600 23px var(--serif);text-shadow:0 1px 6px #090e14,0 0 9px #19140d;color:#fff2d1}
-.railHit.distant{font-size:19px}
-.railHit:before,.railHit:after{content:"";position:absolute;left:50%;top:56%;width:3.4em;height:3.4em;border:1px solid #ffefc5c7;border-radius:100%;transform:translate(-50%,-50%) scale(var(--wave));box-shadow:0 0 10px #ffc1776b}
-.railHit:after{width:2.5em;height:2.5em;opacity:.58}
+body.reading :is(#lakeTime,#nightLine){visibility:hidden}
 #nightLine{position:absolute;left:50%;width:max-content;max-width:90vw;top:23%;transform:translateX(-50%);padding:4px 13px;color:#fffbed;text-shadow:0 1px 4px #06080b,0 0 9px #080e11,0 0 21px #050304;font:500 clamp(17px,2vw,23px)/1.61 var(--serif);letter-spacing:.05em}
-#answerRail{min-width:166px;position:relative;overflow:hidden;font-size:16px;letter-spacing:.05em}
-#answerRail:disabled{opacity:.91;color:#cfcfc8;background:#041112a3;border-color:#b3bcb53b}
-#answerRail i{background:#a2462f;height:4px;position:absolute;inset:auto 0 0;transform-origin:0 50%;pointer-events:none}
 @media(max-width:740px) and (orientation:portrait){
  #lakeTime{top:calc(var(--edge) + 78px);font-size:12px}
  #hud[data-take="0"] .tools button{font-size:16px;min-width:0;flex:1}
@@ -536,7 +528,6 @@ body.reading :is(#lakeTime,#nightLine,#railSound){visibility:hidden}
  #hud[data-take="0"] #rule:not(:empty){display:none!important}
  #hud[data-take="0"] .tools{margin-top:8px}
  #hud[data-take="0"] h1{font-size:24px}
- #hud[data-take="1"] #answerRail{min-width:0;flex:1}
  #hud[data-take="1"] #clockRoom{top:calc(var(--edge) + 57px);font-size:17px}
 }
 @media(max-height:520px) and (orientation:landscape){
@@ -545,12 +536,57 @@ body.reading :is(#lakeTime,#nightLine,#railSound){visibility:hidden}
  #hud[data-take="0"] #rule:not(:empty){display:none!important}
  #hud[data-take="1"] #clockRoom{left:var(--gutter);top:18%;font-size:15px;transform:none}
  #nightLine{top:27%;font-size:17px}
- #hud[data-take="1"] #answerRail{height:43px}
 }
 @media(max-height:660px) and (orientation:portrait){
  #hud[data-take="1"] #rule:not(:empty){display:none!important}
  #hud[data-take="1"] .tools{margin-top:6px}
  #hud[data-take="1"] h1{font-size:23px}
+}
+
+
+#heel,#rewindFeed,#deskPin{position:absolute;pointer-events:none;z-index:2}
+body.reading :is(#heel,#rewindFeed,#deskPin){visibility:hidden}
+#heel{top:55%;left:50%;width:min(67vw,278px);transform:translate(-50%,-50%);color:#ffd387;text-shadow:0 2px 7px #000;background:linear-gradient(90deg,transparent,#071116ed 15%,#071116ed 85%,transparent);padding:11px 27px 14px;text-align:center}
+#heel.hot{color:#ff856e}
+#heel strong{font:600 18px var(--serif);letter-spacing:1px;white-space:nowrap}
+#heel>div{position:relative;margin-top:15px;height:13px;background:linear-gradient(#b8d4d9,#b8d4d9) center/100% 1px no-repeat}
+#heel span{position:absolute;left:45%;width:10%;inset-block:-2px;background:#96dac945;border-inline:1px solid #92dcbe}
+#heel i{display:block;position:absolute;left:calc(50% + var(--offset));transform:translateX(-50%) rotate(var(--heel));width:23px;height:11px;border-bottom:6px solid;border-radius:2px 2px 12px 12px;box-shadow:0 -2px 0 currentColor}
+#buttons .rescue{color:#34200e!important;background:#ffe5ae!important;box-shadow:0 0 22px #ffc77484}
+#hud[data-take="6"] #aural{top:25%;bottom:auto}
+#hud[data-take="6"] #lids{background:#01191f}
+@media(max-height:490px){#heel{top:51%;padding:6px 22px 9px}#heel>div{margin-top:9px}#heel strong{font-size:15px}#hud[data-take="6"] #aural{top:32%;font-size:14px}}
+
+
+#hud[data-take="1"] #nightLine{top:19%;display:flex;align-items:center;gap:12px;font:500 17px/1.5 var(--serif);text-shadow:none;background:#061315d9;border:1px solid #e0bb8654;border-radius:4px;padding:9px 17px;white-space:nowrap}
+#nightLine b{color:#efc78c;border-right:1px solid #ebeddf50;padding-right:12px;font:600 14px/1.1 var(--serif)}
+#hud[data-take="1"] #buttons button{min-width:114px;flex:1;white-space:nowrap}
+#hud[data-take="1"] #buttons button:disabled{opacity:.54}
+#hud[data-take="1"] #lids{background:#000611;transition:none}
+#hud[data-take="2"] #meterBox{top:calc(var(--edge) + 64px);left:var(--gutter);width:min(22vw,210px);bottom:auto;transform:none;padding:8px 11px}
+#rewindFeed{left:50%;top:13%;width:min(45vh,49vw);height:min(24vh,26.14vw);transform:translate(-50%);box-shadow:0 0 0 5px #1c272a,0 0 0 6px #827762,0 12px 26px #000c,inset 0 0 20px #0005;color:#fdf6d7;font:12px/1.3 var(--num);display:flex;align-items:flex-start;justify-content:space-between}
+#rewindFeed span,#rewindFeed b{background:#020c10be;padding:3px 6px;font-weight:500;letter-spacing:1px}
+#rewindFeed b{color:#fba298}
+#rewindFeed i{background:repeating-linear-gradient(0deg,#0003 0px,transparent 1px 3px);position:absolute;inset:0;box-shadow:inset 0 0 0 1px #dfd1ae69}
+#rewindFeed.jump i{background:repeating-linear-gradient(0deg,#0008 1px,#fff3 2px,transparent 5px)}
+#rewindFeed.near span,#deskPin.near{background:#68190eec;color:#ffebe4}
+#deskPin{transform:translate(-50%,-100%);padding:4px 9px;background:#0c1a1de6;border:1px solid #d1b481ce;color:#f7d099;font:13px var(--num);white-space:nowrap}
+#deskPin:after{content:'';position:absolute;right:100%;top:calc(50% - 5px);border:5px solid transparent;border-right-color:#e6bd79}
+@media(max-width:740px) and (orientation:portrait){
+ #hud[data-take="1"] #nightLine{top:22%;font-size:15px;padding:7px 12px}
+ #hud[data-take="2"] #meterBox{top:calc(var(--edge) + 52px);bottom:auto;left:50%;transform:translateX(-50%);width:60vw;padding:5px 9px}
+ #hud[data-take="2"]:has(#exitPractice:not([hidden])) #meterBox{left:var(--gutter);transform:none;width:min(53vw,200px)}
+ #rewindFeed{top:max(19%,117px);width:min(61vw,36vh);height:min(32.5vw,19.2vh);font-size:11px}
+}
+@media(max-width:420px){
+ #hud[data-take="1"] #buttons button{min-width:0;padding:0 7px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #hud[data-take="1"] #nightLine{top:18%;padding:4px 11px;font-size:14px}
+ #hud[data-take="2"] #meterBox{top:34%;padding:5px 6px;width:24vw;font-size:11px}
+ #rewindFeed{top:17%;height:24vh;width:47vh;font-size:10px}
+ #rewindFeed span,#rewindFeed b{padding:1px 4px;font-size:10px;letter-spacing:0}
+ #deskPin{font-size:11px}
 }
 
 </style></head>
@@ -568,6 +604,9 @@ body.reading :is(#lakeTime,#nightLine,#railSound){visibility:hidden}
  </nav>
 </header>
 <div id="aural" role="status" hidden></div><div id="tapTrace" hidden></div><div id="clockRoom" hidden></div>
+<div id="heel" hidden><strong id="heelTell"></strong><div><span></span><i></i></div></div>
+<div id="rewindFeed" hidden><b>● B　/　LIVE</b><span id="liveRow"></span><i></i></div>
+<div id="deskPin" hidden></div>
 <div id="drumBeat" hidden><div id="boatTrack"><div id="boatFill"></div></div><span id="oarCount"></span></div>
 <div id="rear" hidden><div class="viewBody"><strong>SONG · B</strong><b></b><b></b><b></b><em></em></div><span>后录　/　B</span><i></i></div><div id="pressure" hidden></div>
 <div id="bridgeCall" hidden>
@@ -578,7 +617,7 @@ body.reading :is(#lakeTime,#nightLine,#railSound){visibility:hidden}
 </div>
 <div id="counts" hidden><div id="beads"></div><span id="stepCount"></span></div>
 <div id="wallNumber" hidden></div>
-<button id="tilt" hidden aria-pressed="false">体感</button><button id="restore" hidden>视角归位</button><div id="lakeTime" hidden><span></span><div><i></i></div></div><div id="railSound" hidden></div><div id="nightLine" role="status" hidden></div>
+<button id="tilt" hidden aria-pressed="false">体感</button><button id="restore" hidden>视角归位</button><div id="lakeTime" hidden><span></span><div><i></i></div></div><div id="nightLine" role="status" hidden><b>小蕙</b><span></span></div>
 <div id="meterBox" hidden><div class="line"><span id="meterLine"></span><strong id="meterVal"></strong></div><div class="road"><i></i></div></div>
 <div id="hands" hidden><span id="callTime"></span><b id="callerName"></b><small>来电</small></div>
 <div id="alarmCue" hidden>跑</div>
@@ -2274,13 +2313,6 @@ for(let s of [-1,1]){
  })
  for(let z of [-3.22,-4.54])oars.push({s,z,person:putObj('crewMate'),blade:putObj(name)})
 }
-geo('waterShade',()=>{
- for(let f of [1,.79,.54])flat(0,.021,0,6.45*f,2.72*f,'shadow')
- ball(0,.012,0,1.902,.018,.502,'submerged',26,5)
- ball(1.835,.012,.058,.474,.022,.395,'submerged',18,5)
- for(let s of [-1,1])for(let k=0;k<3;k++)R([-1.43,.027,.16*s],[-2.54-.308*k,.028,(.44+.169*k)*s],.069,'submerged',7,.01)
-})
-const beneath=[putObj('waterShade'),putObj('waterShade')]
 geo('riplet',()=>{
  for(let i=0;i<20;i++){
   const pt=a=>[Math.cos(a*pi/10)*.38,0,.177*Math.sin(a*pi/10)]
@@ -2313,12 +2345,6 @@ function waterway(t){
   let w=crests[i];mount(w,s*(2.06+.659*u),.035,-4.891+u*3.875)
   w.hidden=r.speed<.14||u>.69
  }
- for(let i=0;i<2;i++){
-  let q=beneath[i],u=clamp(r.shadow/3.8,0,1)
-  q.hidden=r.shadow<=0
-  mount(q,(i?-1:1)*(4.68-9.36*u),.01,-(i?3.64:6.67)+.493*Math.sin(u*pi*2))
-  q.angle+=(i?pi:0)+.132*Math.sin(u*8.6)
- }
  const pass=r.choice===2?ease((age-r.replied-.38)/1.81):0
  const end=ease((r.distance-21)/8.67),arrived=r.phase?ease((age-r.moored)/.84)*(1-pass):0
  let eye=boatLocal(0,1.688+bob+flow*.024,.414)
@@ -2329,6 +2355,11 @@ function waterway(t){
  pov.atBridge=arrived
  const portrait=clamp((.69-innerWidth/innerHeight)*4.6,0,1)
  pov.p-=.062*portrait*arrived
+ wakeShot(t)
+ if(r.hullRoll){
+  heelPart(rowBoat);heelPart(beater)
+  for(const a of oars){heelPart(a.person);heelPart(a.head);heelPart(a.blade)}
+ }
  riverFilm(bob)
 }
 
@@ -2437,7 +2468,7 @@ function placeTags(){
   g.hidden=cinema||i!==level||practice||!!task.run
   if(g.hidden)continue
   g.key='slate'+film.digits[i]
-  if(loc===6){g.pos=boatLocal(0,.57+rowBoat.pos[1],-1.421);g.angle=-river.course}
+  if(loc===6){g.pos=boatLocal(0,.57+Math.sin(age*2.1)*.024,-1.421);g.angle=-river.course;g.roll=.061;if(river.hullRoll)heelPart(g)}
   if(loc===4&&round>0)g.hidden=true
  }
 }
@@ -2501,6 +2532,131 @@ zone=5
 
 
 
+// Sculpted faces in local head coordinates. The boat models face -Z.
+MAT.bruise=['grain','542632',0,.16]
+MAT.eyemilk=['plain','f5f1ce',11]
+MAT.hollow=['plain','100c12',13]
+MAT.lacquer=['plain','9a1520',13]
+MAT.weeping=['plain','ef2822',13]
+MAT.silt=['plaster','bdbdb1',0,.31]
+MAT.soaked=['fibres','23202a',0,.49]
+function nightFace(mode,n=0){
+ const cap=mode==='oar',bridge=mode==='watch',high=mode==='ceiling',sign=n%2?1:-1
+ const hair='blackhair',tone=cap?'#c4b59f':'silt',socket='hollow'
+ const h=cap?.167:.188
+ ball(0,.023,-.018,.157,h+.016,.151,hair,19,13)
+ ball(0,-.008,.043,.139,h,.139,tone,24,16)
+ ball(0,-.098,.072,.097,h*.51,.102,tone,20,12)
+ for(let s of [-1,1]){
+  const x=s*.057,y=s*sign*(cap?.004:.013)+.012
+  ball(s*.137,-.021,.014,.017,.032,.022,tone)
+  ball(x,y,.163,.052,.036,.018,'bruise',15,9)
+  ball(x,y,.173,.047,.031,.016,socket,14,10)
+  ball(x-s*.005,y-.002,.188,.012,.012,.005,'eyemilk',13,8)
+  ball(x-s*.006,y-.003,.193,.003,.006,.002,'hollow',8,6)
+  for(let i=0;i<2;i++){
+   let start=[x+s*(i?.015:-.007),y-.012,.183]
+   const end=(i?.086:.151)+.011*Math.sin(2*n+s)
+   for(let j=1;j<=9;j++){
+    let u=j/9,pt=[x+s*(i?.015:-.007)+.006*Math.sin(10*u+n+s)+s*.012*u,y-.012-end*u,.179-.014*u-.039*u*u*(i?.36:1)]
+    R(start,pt,(i?.004:.008)*(1-.35*u),i?'lacquer':'weeping',7)
+    start=pt
+   }
+   ball(...start,.006,.011,.006,'lacquer',7,6)
+  }
+  R([s*.011,.058,.164],[s*.087,.064+s*sign*.017,.144],.009,hair,6,.003)
+ }
+ ball(0,-.036,.18,.012,.022,.009,'#aba197',9,6)
+ if(high||bridge&&n===0){
+  ball(.006,-.111,.163,.053,.079,.018,'bruise',17,11)
+  ball(.006,-.112,.169,.044,.071,.017,socket,17,11)
+  for(let i=-2;i<=2;i++)B(i*.013+.007,-.055,.185,.011,.013,.006,'#d1c3a3')
+ }else{
+  const smile=i=>[i*.086,-.101+.047*i*i+sign*.014*i,.179-.026*i*i]
+  for(let i=-7;i<7;i++){
+   let a=smile(i/7),b=smile((i+1)/7)
+   R(a,b,.009+(1-Math.abs(i)/8)*.01,'bruise',6)
+   R(plus(a,[0,0,.008]),plus(b,[0,0,.008]),.009,socket,6)
+   if(Math.abs(i)<=4)B(a[0],a[1]+.002,a[2]+.017,.009,.012-.004*Math.cos(i),.003,'#c4b89c')
+  }
+ }
+ if(cap){
+  ball(0,.125,.007,.171,.093,.174,'oxblood',18,10)
+  B(0,.104,.188,.242,.02,.143,'lip');B(0,.152,.166,.091,.028,.021,'gold')
+  if(n===0||n===3)R([0,.024,-.117],[sign*.058,-.221,-.148],.058,hair,10,.022)
+ }else{
+  for(let s of [-1,1])for(let i=0;i<8;i++){
+   const x=s*(.092+.009*i)
+   let a=[x*.55,.172,.037],b=[x,.07,.156-.012*i],c=[x*1.021,-.163,.137-.025*i]
+   R(a,b,.035,hair,7,.024);R(b,c,.025,hair,7,.022)
+   R(c,[x+s*.029*Math.sin(i),-.241-(.25+.19*Math.cos(i*4+s))*(high?.85:.57),.136-.019*i],.022,hair,7,.003)
+  }
+  for(let i=-4;i<=4;i++)R([.013*i,.168,.106],[.021*i-.016,.064+.023*Math.sin(i*9+n),.177],.023,hair,8,.002)
+ }
+}
+for(let i=0;i<4;i++)geo('drowned'+i,()=>A(0,-.004,-.043,pi,()=>nightFace('oar',i)))
+for(let i=0;i<2;i++)geo('waterKeeper'+i,()=>nightFace('watch',i))
+
+
+
+// The displaced sixth stop. The pair walk on opposite sides of the same passage.
+zone=5
+geo('invertedFace',()=>nightFace('ceiling',1))
+geo('bentFace',()=>nightFace('crawl',0))
+for(const up of [0,1])geo('nightGown'+up,()=>{
+ const fabric=up?'#b1b4ab':'#68302e'
+ ball(0,0,0,.254,.163,.389,fabric,15,9)
+ ball(0,.061,.204,.293,.135,.149,fabric)
+ R([0,.012,.11],[0,-.029,.39],.094,'silt',10,.069)
+ for(let k=-4;k<=4;k++){
+  R([.049*k,.013,-.139],[k*.072,-.139,-.771+.084*Math.sin(k*6)],.06,fabric,8,.038)
+ }
+ for(let s of [-1,1]){
+  R([s*.149,.006,-.289],[s*.311,-.119,-.669],.077,'soaked',8,.062)
+  R([s*.311,-.119,-.669],[s*.243,-.324,-1.017],.064,'soaked',8,.043)
+  ball(s*.248,-.322,-1.114,.066,.062,.159,'blackhair')
+ }
+})
+geo('wraithArm',()=>R([0,0,0],[0,0,1],.139,'silt',11,.087))
+geo('wraithClaw',()=>{
+ ball(0,.037,.018,.082,.041,.101,'silt')
+ for(let i=-2;i<=2;i++){
+  let a=[.034*i,.043,.035],b=[.042*i,.071,.151-.011*i*i],d=[.06*i,.003,.219-.022*i*i]
+  R(a,b,.014,'silt',8,.011);R(b,d,.011,'silt',8,.005)
+ }
+})
+const lostPair=[0,1].map(up=>{
+ let start=layerSets[5].length
+ const body=putObj('nightGown'+up),head=putObj(up?'invertedFace':'bentFace')
+ const arms=[-1,1].map(s=>({s,upper:putObj('wraithArm'),lower:putObj('wraithArm'),hand:putObj('wraithClaw')}))
+ const all=layerSets[5].slice(start)
+ return {up,body,head,arms,all}
+})
+function poseUnlisted(rig,g,x,z,beat,rush){
+ const {up,body,head,arms,all}=rig
+ for(let obj of all)obj.hidden=false
+ const side=up?-1:1,arch=.5+.5*Math.cos(beat)
+ const surface=up?2.682-.468*ease((z+1.85)/1.44):.031
+ const y=surface+side*(.407+.042*arch)
+ body.pos=[x,y,z-.21];body.roll=up?pi:0;body.angle=.131*Math.sin(beat*.62)
+ const reach=ease((z+8)/6)
+ head.pos=[x+.087*Math.sin(beat*.63),y+side*(.027+.166*reach),z+.185]
+ head.pos[0]*=1-rush
+ head.pos[1]+=(1.32-head.pos[1])*rush
+ head.scale=1.31+.223*reach
+ head.roll=(up?pi:0)+.29*Math.sin(beat*.38)+side*.436*reach
+ head.pitchX=side*(-.216-.106*reach)*(1-rush)
+ head.angle=-.12*x
+ for(let {s,upper,lower,hand} of arms){
+  const lift=Math.max(0,Math.sin(beat)*s),sweep=.31*s*Math.cos(beat)
+  let shoulder=[x+s*.199,y,z-.012],elbow=[x+s*(.61+.084*lift),y+side*(.075+lift*.126),z+.013+sweep*.7]
+  let claw=[x+s*.394,surface+side*.129*lift,z+.264+sweep]
+  pointArm(upper,shoulder,elbow);pointArm(lower,elbow,claw)
+  hand.pos=claw;hand.roll=up?pi:0;hand.angle=-s*.24
+ }
+}
+
+
 // Short in-world reaction shots. Keep the failure panel out of the shot until it has played.
 zone=6
 const watchers=[-1,1].map((s,i)=>({
@@ -2532,6 +2688,7 @@ for(const rower of oars){
    R([0,-.036,.154],[side*.058,-.221,.16],.055,'blackhair',10,.019)
   }
  })
+ rower.index=crewHeads.length;rower.normal=name
  rower.head=putObj(name)
  crewHeads.push(rower.head)
 }
@@ -2610,13 +2767,17 @@ function crewReaction(a,t,bob,pull){
  const x=s*(.428+(a.near?.09:-.181)*shoulders),z=a.z+pull*.095
  a.person.pos=boatLocal(x,bob+(a.near?0:.052)*twist,z)
  a.person.angle=-river.course+s*(a.near?1:-1)*.92*shoulders
+ a.person.roll=0
  a.person.pitchX=(.065+.144*pull)*(1-shoulders)
  const halfTurn=s*(a.near?1:-1),toward=s*(a.near?.226:.06)
  let h=a.head
+ const changed=twist>.46
+ h.key=changed?'drowned'+a.index:a.normal
+ h.scale=1+.099*twist
  h.pos=boatLocal(x,bob+1.266+(a.near?-.004:.051)*twist,z+.05*shoulders+Math.sin(a.person.pitchX)*1.27)
  h.angle=-river.course+(pi*halfTurn-toward)*twist
- h.pitchX=(1-twist)*a.person.pitchX+.082*twist
- h.roll=-s*.126*twist
+ h.pitchX=(1-twist)*a.person.pitchX+twist*(.092+.041*Math.cos(t*2+a.index))
+ h.roll=-s*(.15+.12*Math.sin((t-1.31)*3+a.index))*twist
 }
 function bridgeReaction(t){
  for(const w of watchers){
@@ -2627,9 +2788,10 @@ function bridgeReaction(t){
   let incline=t<0?0:ease((t-1.728)/.648)
   const x=s*(2.536-step*1.919),v=1-.733*(down-rise)
   b.pos=[x,3.737,-36.89+rise*.358];b.angle=-s*.122;b.scale=v
-  h.key=step>.49?'head3':'head'+i;h.scale=1+rise*.155
-  h.pos=[x-s*.111*incline,3.737+1.611*v-.094*incline,-36.87+.482*rise+.166*incline]
-  h.angle=-s*(.165-.1*rise);h.roll=s*.716*incline;h.pitchX=.192+.201*rise
+  h.key=step>.49?'waterKeeper'+i:'head'+i
+  h.scale=1+1.38*rise+.65*incline
+  h.pos=[x+s*.033*incline,3.737+1.611*v-.071*incline,-36.87+.482*rise+.31*incline]
+  h.angle=-s*(.165-.1*rise);h.roll=s*incline*(i?.49:.32);h.pitchX=.192+.264*rise
   h.hidden=b.hidden=t>=0&&down>.95&&rise<.05
  }
 }
@@ -2652,12 +2814,12 @@ function riverFilm(bob){
   pov.a+=(r.course-pov.a)*k
   let eye=boatLocal(0,1.59+bob,-.58)
   pov.x+=(eye[0]-pov.x)*k;pov.y+=(eye[1]-pov.y)*k;pov.z+=(eye[2]-pov.z)*k
-  focus(.502,.668,k)
+  focus(.476,.608,k)
  }else if(bridge){
   const k=ease((t-.411)/1.243)
   pov.a+=(-Math.atan2(r.x,7.009)-pov.a)*k
-  pov.p+=(.422-pov.p)*ease(t/1.225)
-  focus(.233,.302,k)
+  pov.p+=(.481-pov.p)*ease(t/1.225)
+  focus(.288,.405,k)
  }else if(wild){
   pov.p+=(-.456-pov.p)*u;pov.a+=(r.course+s*.608-pov.a)*u
   focus(.792,.785,u)
@@ -2771,6 +2933,7 @@ function poseCab(){
   let dx=x+(-x+s*.324)*ease(u/.417)
   walkActor(p,'ok',aboard[i].real,dx,z-(z+5.7)*u*u,ang+(-s*pi-ang)*ease(u/.43),u*37,ease(u*9)*ease((1-u)*10))
  })
+ for(const rig of lostPair)for(const obj of rig.all)obj.hidden=true
  queueRigs.forEach((p,j)=>{
   let g=task.riders?.[j]
   if(!g||g.outcome==='denied'&&time-g.at>1.12){ghostOut(p);return}
@@ -2792,6 +2955,13 @@ function poseCab(){
   }
   if(a?.admit&&g===cab.failed&&a.shock){
    rush=ease((a.t-.037)/.637);x*=1-rush;z+=2.22*rush;beat+=a.t*18
+  }
+  if(k==='ceiling'||k==='crawl'){
+   ghostOut(p)
+   const near=approach(leader,time)
+   if(j&&near>0)z=-.428-Math.min(rem,near*1.28+1.32)
+   poseUnlisted(lostPair[k==='ceiling'?1:0],g,x,z,beat*.92,rush)
+   return
   }
   walkActor(p,k,g.real,x,z,yaw,beat,k==='float'?0:strength,false,rush)
   if(rush){
@@ -2918,12 +3088,21 @@ const tiredReader=make('tiredReader',()=>{
   R([s*.346,.92,.172],[-s*.1,.93+s*.033,.217],.087,hem,10,.061)
   ball(-s*.126,.927+s*.034,.221,.096,.052,.068,'#b2876a')
  }
- ball(.007,1.12,.112,.194,.193,.217,'#151419',17,11)
- for(let i=-5;i<=5;i++){
-  let x=i*.032
-  R([x,1.183,.243-Math.abs(x)*.35],[x-.016,1.019+Math.cos(i)*.017,.308-Math.abs(x)*.39],.026,i%2?'#151317':'#1c171a',7,.005)
- }
  shade(0,.12,.82,.497,.824)
+})
+const readerFace=make('readerFace',()=>{
+ ball(0,0,-.017,.191,.201,.168,'#111318',18,14)
+ ball(0,-.028,.059,.142,.17,.133,'silt',20,12)
+ for(let s of [-1,1]){
+  ball(s*.057,-.024,.177,.038,.022,.009,'hollow',12,9)
+  ball(s*.057,-.024,.186,.008,.008,.003,'eyemilk',9,6)
+ }
+ ball(0,-.117,.161,.022,.03,.011,'#180f18',10,7)
+ for(let i=-7;i<=7;i++){
+  let x=i*.023
+  R([.42*x,.183,.007],[x,.046,.188-.068*Math.abs(i)/7],.042,'#141518',7,.026)
+  R([x,.046,.188-.068*Math.abs(i)/7],[x-.026,.009-.013*Math.abs(i)+.017*Math.sin(i*3.6)-(Math.abs(i)>4?.198:0),.21-Math.abs(x)*.45],.027,'#13161b',7,.004)
+ }
 })
 make('tapeDeck',()=>{
  B(0,.762,.337,2.48,.104,.968,'birch')
@@ -2931,13 +3110,29 @@ make('tapeDeck',()=>{
  B(0,.853,.403,.684,.078,.5,'iron')
  B(0,.892,.403,.65,.013,.454,'#4b5553')
  B(0,.904,.41,.483,.014,.308,'obsidian')
- for(let i=-3;i<=3;i++)B(.053*i,.915,.599,.046,.025,.066,i===-2?'#c84525':'coolstone')
+ for(let i=-3;i<=3;i++)if(i!==-2)B(.053*i,.915,.599,.046,.025,.066,'coolstone')
+ for(let side of [-1,1]){
+  B(.21*side,.914,.584,.019,.016,.093,'#262e31')
+  B(.237*side,.912,.583,.006,.01,.097,'#999b87')
+ }
+ B(0,.817,.406,1.11,.007,.751,'#354344')
+ for(let j=0;j<11;j++)B(-.416,.824,.178+j*.044,.041,.005,.002,'brass')
+ for(let j=0;j<7;j++)B(.288,.911,.276+.029*j,.042,.013,.02,'obsidian')
  for(let i=0;i<14;i++)B(.28,.901,.262+.021*i,.054,.006,.012,'obsidian')
  for(let i=0;i<5;i++)B(-.28,.902,.254+.024*i,.042,.007,.009,i===4?'nightgold':'greenGlass')
  for(let j=0;j<3;j++)B(.708,.834+.04*j,.312,.481,.036,.351,j===1?'white':'jade')
  use('bankLamp1',-.737,.815,.12)
 })
+const rewindKey=make('rewindKey',()=>{
+ B(0,0,0,.048,.029,.069,'#db3927')
+ for(let k of [-1,1])tri([k*.009-.009,.015,0],[k*.009+.005,.015,.011],[k*.009+.005,.015,-.011],'eyemilk')
+},-.106,.921,.599)
+const needles=Array.from({length:7},(_,i)=>make('flicker'+i,()=>{
+ B(.288,.92,.276+.029*i,.037,.004,.012,i<4?'exit':i<6?'amber':'ledRed')
+}))
 geo('tapeWheel',()=>{
+ R([0,-.006,0],[0,-.003,0],.049,'#443733',22)
+ R([0,-.004,0],[0,-.001,0],.034,'#0b1218',16)
  for(let i=0;i<3;i++)A(0,0,0,i*TAU/3,()=>B(0,0,.016,.009,.003,.026,'white'))
  B(0,0,0,.014,.003,.014,'brass')
 })
@@ -2946,9 +3141,20 @@ function poseStacks(t){
  rowsOfDesks.forEach(({z,lamp},i)=>{
   const occupied=i+1===cart.row
   lamp.key=occupied?'bankLamp1':'bankLamp0'
-  if(occupied)tiredReader.pos=[.004,.004*Math.sin(t*2),z]
+  if(occupied){
+   const near=clamp((5-cart.row)/4,0,1)
+   const alarm=cart.row===1?ease(cart.threat/cart.interval):0
+   const waking=.64*near+.36*alarm
+   tiredReader.pos=[.004,.004*Math.sin(t*2),z]
+   readerFace.pos=[.004+.017*Math.sin(t*2.1),1.153+.264*waking+.006*Math.sin(t*2.8),z+.139-.226*waking]
+   readerFace.pitchX=1.57-1.71*waking;readerFace.roll=-.24*near
+   readerFace.angle=.022*Math.cos(t*3.6)+.058*near
+  }
  })
- for(let w of spool)w.angle=cart.turns
+ spool[0].angle=cart.turns*(.62+.83*cart.progress)
+ spool[1].angle=cart.turns*(1.45-.83*cart.progress)
+ rewindKey.pos[1]=.921-.014*ease(cart.down)
+ for(let i=0;i<7;i++)needles[i].hidden=cart.down<.6||i>=2+(7-cart.row)*.78+Math.sin(t*15)*1.36
 }
 
 // One jetty, two clocks. Reflection-only objects use the lake's mirrored camera.
@@ -3148,9 +3354,9 @@ const nearFolds=[-1,1].map(s=>make('homeFold'+s,()=>{
 const railStart=layerSets[1].length
 MAT.bedCotton=['fibres','c3b8a2',0,1.12]
 MAT.coolSleeve=['fibres','617985',0,.24]
-MAT.tapGold=['plain','fedca1',13]
+
 const farFold=make('facingFold',()=>{
- cloth(0,2.128,1.88,1.02,0,'bedCotton',16)
+
  for(let i=-6;i<=6;i++){
   const x=i*.153
   R([x,2.914,0],[x,2.99,0],.009,'gold',6)
@@ -3195,60 +3401,118 @@ make('bunkFixtures',()=>{
  ball(-.673,2.535,-4.88,.066,.064,.066,'nightgold')
  A(-.586,2.514,-4.88,pi/2,()=>glow(0,0,0,.54))
 })
-// Each wrist carries one red thread. Bend the fingers around the top of the rail.
-for(const which of [-1,1,-2])geo('threadHand'+which,()=>{
- const side=Math.sign(which)
- const skin='#d5ad91',joint='#b58973'
- if(which===-2){
-  R([.285,-.081,-.101],[.738,-.332,-.118],.061,'coolSleeve',13,.084)
-  R([.689,-.308,-.118],[1.14,-.596,-.114],.081,'coolSleeve',13,.104)
+// +Z faces the camera, which stands in the aisle beside the opposite bunk.
+MAT.ribbon416=['grain','eb2114',13]
+MAT.skin416=['grain','e8c2a2',0,.19]
+MAT.sleep416=['fibres','536c84',0,.42]
+const slit=[-1,1].map(d=>make('halfCotton'+d,()=>{
+ cloth(0,1.119,1.837,1.087,0,'bedCotton',10)
+ R([-d*.54,1.859,.048],[-d*.54,2.879,.048],.004,'brass',5)
+},-.783,0,-4.19,pi/2))
+const seamBack=make('seamBack',()=>{
+ B(0,2.36,0,.59,1.12,.023,'hollow')
+},-.851,0,-4.19,pi/2)
+for(let bare of [0,1])geo('receive'+bare,()=>{
+ const skin=bare?'#927f79':'skin416'
+ R([0,.374,-.395],[.004,.174,-.119],.089,'sleep416',16,.058)
+ R([.004,.192,-.139],[0,.155,-.096],.062,'#97a0a5',16,.06)
+ R([0,.168,-.117],[0,.012,.009],.045,skin,16,.042)
+ // Knot, double winding, tails and a single brass bead.
+ if(!bare){
+  for(let h of [0,.019])R([0,.077+h,-.042-.017*h/.019],[0,.094+h,-.056-.017*h/.019],.047,'ribbon416',18,.048)
+  ball(-.037,.079,-.013,.017,.015,.015,'ribbon416')
+  R([-.04,.074,-.014],[-.061,.022,-.006],.005,'ribbon416')
+  R([-.039,.076,-.012],[-.064,.045,.002],.006,'ribbon416')
+  ball(-.062,.023,-.006,.009,.01,.01,'gold')
  }
- R([.30,-.088,.107*side],[.133,-.016,.037*side],.061,'coolSleeve',13,.049)
- R([.145,-.021,.040*side],[.074,.005,.012*side],.034,skin,12,.031)
- R([.147,-.018,.039*side],[.131,-.01,.035*side],.052,'#b4b8ac',12)
- R([.108,-.006,.026*side],[.102,-.003,.024*side],.037,'#b53329',12)
- ball(.106,.024,.012*side,.005,.005,.006,'gold',9,6)
- ball(.054,.006,.008*side,.054,.024,.041,skin,13,8)
+ ball(0,.008,.029,.066,.061,.037,skin,19,11)
  for(let i=0;i<4;i++){
-  const z=(i-1.5)*.018*side
-  const a=[.044,.005,z+.005*side],b=[.002+.005*Math.abs(i-1),-.002,z],d=[-.021+.006*Math.abs(i-1),-.028,z+.002*side]
-  R(a,b,.011,skin,8,.009)
-  ball(...b,.0103,.0097,.009,skin,8,5)
-  R(b,d,.009,skin,8,.008)
-  ball(...d,.008,.008,.008,joint,8,5)
+  const x=(i-1.5)*.029,long=[.081,.094,.082,.062][i]*(bare?1.36:1)
+  let a=[x,-.021,.035],b=[x*1.34,-.019-long*.61,.076],c=[x*1.54,-.018-long,.127-i*.004]
+  R(a,b,.016,skin,9,.014);ball(...b,.014,.016,.014,skin,8,6)
+  R(b,c,.014,skin,9,.011);ball(...c,.011,.013,.011,skin,9,6)
+  R(c,plus(c,[0,.015,.014]),.011,skin,8,.008)
  }
- R([.066,.003,-.013*side],[.041,-.014,-.039*side],.012,skin,8)
- R([.042,-.014,-.039*side],[.022,-.025,-.038*side],.012,skin,8,.01)
+ R([-.045,.016,.028],[-.076,-.004,.078],.021,skin,10,.016)
+ R([-.076,-.004,.078],[-.089,.014,.114],.016,skin,9,.013)
+ ball(-.089,.014,.114,.013,.013,.013,skin,9,5)
 })
-const restingWrist=putObj('threadHand1'),rightWrist=putObj('threadHand-1'),thirdWrist=putObj('threadHand-2')
+const offeredPalms=[putObj('receive0'),putObj('receive0')]
+geo('loan0',()=>{
+ for(let i=0;i<22;i++){
+  const pt=j=>[.036*Math.cos(j*pi/11),.036*Math.sin(j*pi/11),0]
+  R(pt(i),pt(i+1),.005,'brass',6)
+ }
+ B(.069,.001,0,.079,.021,.009,'gold')
+ for(let i of [0,1,2])B(.086+.011*i,-.012,0,.007,.014+.005*i,.008,'gold')
+ B(-.036,-.018,.003,.031,.048,.012,'enamel')
+})
+map('student416','#e3dfcd',(g,r,t)=>{
+ r(0,0,512,136,'#964638');r(0,361,512,240,'#2d595a')
+ r(39,166,108,147,'#bcc3bc')
+ t('校园卡',248,78,66,'#fff3dc',song,800);t('影视系　/　04',322,238,36,'#3b514a',hei,600)
+ t('SJTU   00416',259,440,43,'#e6e7cf','Menlo',700)
+},3)
+MAT.id416=['student416','ffffff',13]
+geo('loan1',()=>{B(0,0,0,.194,.124,.007,'white');V(0,0,.004,.192,.122,'id416')})
+const loanProps=[putObj('loan0'),putObj('loan1'),putObj('archiveTape')]
+const giver=make('give416',()=>{
+ R([-.178,-.329,.081],[-.084,-.078,.016],.084,'coolSleeve',13,.052)
+ R([-.091,-.084,.02],[-.066,-.049,.008],.053,'#b2b6a7',13,.046)
+ ball(-.046,-.049,-.009,.072,.063,.036,'skin416')
+ for(let i=0;i<4;i++)R([-.081+.024*i,-.047,-.019],[-.077+.024*i,-.005,-.023],.013,'skin416',8,.011)
+ R([-.083,-.055,.013],[-.027,-.015,.034],.018,'skin416',11,.015)
+ ball(-.027,-.015,.034,.014,.016,.016,'skin416',10,6)
+})
 const bunkProps=layerSets[1].slice(railStart)
 function poseRail(t){
- const q=roomState,inBed=q.inBed&&!cinema
- for(let a of bunkProps)a.hidden=!inBed
- const size=inBed?clamp(.94*innerWidth/innerHeight,.37,1.89):0
+ const q=roomState,active=q.inBed&&!cinema
+ for(let a of bunkProps)a.hidden=!active
  for(let [i,a] of nearFolds.entries()){
-  const dir=i?1:-1
-  a.pos[2]=-4.19+dir*(.537+.232*size)
-  a.roll=inBed?.008*Math.sin(t*1.82+i):0
+  a.pos[2]=-4.19+(i?1:-1)*(active?1.11-.58*q.fold:.537)
  }
- if(!inBed)return
- const a=q.time-q.farAt,b=q.time-q.nearAt
- farFold.pos[0]=-.798+.012*Math.sin(t*1.9)+.016*q.bend
- chickBell.roll=.035*Math.sin(t*1.36)+.28*Math.exp(-a*1.76)*Math.sin(a*11.6)
- nightRails[0].pos[1]=.009*q.far*Math.sin(a*63)
- nightRails[1].pos[1]=.007*q.near*Math.sin(b*73)
- const bounce=v=>ease((v+.178)/.13)*(1-ease((v+.05)/.061))+.22*ease(v/.042)*(1-ease((v-.045)/.13))
- const own=bounce(q.time-q.myTap),copy=bounce(q.time-q.otherTap)
- restingWrist.pos=[.817+.012*own,2.124+own*.047,-4.086]
- restingWrist.roll=-.21*own
- rightWrist.pos=[.818,2.124,-4.29]
- // Both of my hands stay in frame as the other sleeve slips between them.
- thirdWrist.hidden=q.extra<.001
- const reach=1-q.extra
- thirdWrist.pos=[.817+.081*reach+.007*copy,2.124+.039*copy+.125*reach+.087*Math.sin(q.extra*pi),-4.19-.65*reach]
- thirdWrist.angle=.89+.19*reach
- thirdWrist.roll=1.04-.19*copy
+ if(!active)return
+ chickBell.pos=[-.661,2.795,-4.471]
+ chickBell.roll=.043*Math.sin(t*1.36)+.224*q.reach*Math.sin(t*3.23)
+ nightRails[1].hidden=true
+ nightRails[0].pos[1]=-.03
+ const both=q.kind==='twin',w=(both?.232:.104)*q.gap
+ for(const [i,c] of slit.entries()){
+  const s=i?1:-1
+  c.pos[2]=-4.19-s*(.554+w)
+  c.roll=s*.019*q.gap
+ }
+ // The hand stays fully in view until the player chooses. The second wrist follows just before the choice becomes available.
+ const after=q.phase==='after'
+ for(let [i,a] of offeredPalms.entries()){
+  a.hidden=after?!q.extra:q.reach<=.002||i&&!both
+  if(a.hidden)continue
+  const side=i?1:-1,r=after?q.extra:i&&q.phase==='reach'?ease((q.clock-.774)/.732):q.reach
+  if(!r){a.hidden=true;continue}
+  a.key='receive'+(q.kind==='bare'&&!after?1:0)
+  a.angle=pi/2-side*.069
+  a.roll=side*.104+.039*Math.sin(t*2.34+i)
+  a.pitchX=.067*Math.sin(t*1.84+i)
+  const spread=both?.121:0
+  a.pos=[-.911+.406*r,2.134+.135*(1-r)+.005*Math.cos(2.08*t+i),-4.19-side*spread]
+  if(after){
+   a.pos=[-.096-.09*r,1.969+.184*r,-4.19-side*(.276-.19*r)]
+   a.roll=pi+side*.28;a.pitchX=-.27
+  }
+ }
+ const take=q.transfer,carry=take>.99?1-q.reach:0
+ let prop=loanProps[q.count]
+ for(let item of loanProps)item.hidden=item!==prop||after||carry>.76
+ if(prop&&!prop.hidden){
+  prop.pos=[-.214-.166*take-.351*carry,2.044+.085*take+.086*carry+.016*Math.sin(pi*take),-4.113-.077*take]
+  prop.angle=pi/2;prop.roll=.116-.126*take;prop.pitchX=-.31-.31*take
+  prop.scale=[.69,.63,.275][q.count]
+ }
+ giver.hidden=after
+ giver.pos=[-.223-.163*take+.14*carry,2.04+.084*take-.21*carry,-4.110-.080*take+.183*carry]
+ giver.angle=pi/2;giver.roll=.058
 }
+
 
 const vs=`#version 300 es
 precision highp float;
@@ -3312,6 +3576,64 @@ vec3 reflected(vec2 p,vec2 shift){
  a+=.11*(texture(mirror,p+shift*2.5).rgb+texture(mirror,p-shift*2.5).rgb);
  return a;
 }
+uniform vec4 crossing;
+uniform float boatX,unlisted;
+float limb(vec2 p,vec2 a,vec2 b,float w){
+ vec2 v=b-a,r=p-a;
+ return 1.-smoothstep(w*.63,w+.037,length(r-v*sat(dot(r,v)/dot(v,v))));
+}
+float stain(vec2 p,vec2 origin,vec2 rad){
+ return 1.-smoothstep(.79,1.09,length((p-origin)/rad));
+}
+// The drowned figure swims below the caustic highlights, in river coordinates.
+// The stem of the boat occludes it in the depth buffer as it crosses from rail to rail.
+vec3 undertow(vec3 river,vec2 ripples,float wt){
+ float t=crossing.x;
+ vec2 v=P.xz-vec2(boatX,-crossing.w);
+ float c=cos(crossing.z),s=sin(crossing.z);
+ vec2 p=mat2(c,-s,s,c)*v;
+ p.x*=crossing.y;
+ p-=vec2((.5-t)*9.46,-3.41+.59*sin(t*6.28-.85));
+ if(abs(p.x)>4.3||abs(p.y)>2.63)return river;
+ p+=ripples*3.17;
+ p.y+=.16*sin(p.x*3.+time*5.)+.053*cos(p.x*11.-time*4.);
+ float snake=.051*sin(time*4.7+p.y*9.);
+ p.x+=snake+.18*p.y;
+ float neck=limb(p,vec2(.14,-.32),vec2(1.39,-.72),.32);
+ float body=stain(p,vec2(1.55,-.55),vec2(1.26,.66));
+ float ink=max(neck,body);
+ for(int i=0;i<2;i++){
+  float k=i==0?-1.:1.,reach=sin(time*4.3+2.4*k);
+  vec2 a=vec2(1.,-.38+k*.31),elbow=vec2(.29,-.14+k*(1.42+.32*reach)),wrist=vec2(-1.12+.28*reach,k*1.05-.094);
+  ink=max(ink,limb(p,a,elbow,.21));
+  ink=max(ink,limb(p,elbow,wrist,.136));
+  ink=max(ink,stain(p,wrist,vec2(.23,.198)));
+  for(int j=-2;j<3;j++){
+   float d=float(j);
+   vec2 knuckle=wrist+vec2(-.48,k*(d*.16+.12*reach));
+   vec2 tip=knuckle+vec2(-.44+.051*d*d,k*(.14*d-.24+.09*sin(4.*time+d)));
+   ink=max(ink,max(limb(p,wrist,knuckle,.058),limb(p,knuckle,tip,.038)));
+  }
+ }
+ vec2 f=p;
+ f.x+=.11*sin(2.7*time)+.35*p.y;
+ ink=max(ink,stain(f,vec2(.05,-.09),vec2(.71,.95)));
+ for(int j=-4;j<=4;j++){
+  float i=float(j);vec2 q=f+vec2(.24*i,.22);
+  q.x+=.34*sin(q.y*5.+i+time*4.);
+  ink=max(ink,(1.-smoothstep(.012,.074,abs(q.x)))*smoothstep(.0,.61,-q.y)*(1.-smoothstep(1.,1.95,-q.y)));
+ }
+ float face=stain(f,vec2(0.,.12),vec2(.438,.756));
+ vec3 ghost=vec3(.008,.026,.035)+face*(.78+wt*.72)*vec3(.295,.433,.379);
+ vec2 eyes=vec2(abs(f.x)-.195,f.y+.065+.166*f.x);
+ float orbits=stain(eyes,vec2(0.),vec2(.132,.162));
+ float gape=stain(f,vec2(.04,.469),vec2(.147,.274));
+ ghost*=1.-.96*max(orbits,gape);
+ ghost+=vec3(.71,.916,.827)*stain(eyes,vec2(.001,.0),vec2(.041,.052));
+ float fade=smoothstep(.0,.097,t)*(1.-smoothstep(.86,1.,t));
+ return mix(river,ghost+.043*wt,.96*fade*ink);
+}
+
 void main(){
  bool lake=scene==0||scene==7,room=scene==1,lib=scene==2,gate=scene==3,wing=scene==4;
  bool outd=lake||gate;
@@ -3400,6 +3722,7 @@ void main(){
  vec3 rr=reflected(st+(footage?.235:.79)*dp,footage?vec2(.00047,.00076):vec2(.0009,.0021));
  if(footage)rr*=vec3(1.225,1.131,1.116);
  color=vec3(.004,.026,.035)+rr*vec3(.69,.87,.91)*(.89-.64*look)+vec3(.031,.067,.082)*(1.+wt*1.88);
+ if(scene==7&&crossing.x>0.)color=undertow(color,dp,wt);
  color+=vec3(.4,.59,.67)*pow(sat(wt*2.1+.49),9.)*(.066+.93*fall((V.x+.44)*14.))*(footage?.34:1.);
  color+=.066*flash+vec3(.132,.191,.218)*dropWave*1.25;
  }else{
@@ -3470,6 +3793,7 @@ void main(){
     light+=vec3(.88,.42,.18)*dotlamp(vec3(-.548,2.426,-4.879),n,.42)*1.91;
     light+=vec3(1.,.67,.32)*dotlamp(vec3(-.46,2.131,-4.41),n,.31)*2.6*railPulse.y;
     light+=vec3(.86,.65,.43)*dotlamp(vec3(1.01,2.207,-4.242),n,.169)*2.42*railPulse.z;
+    light+=vec3(1.42,1.08,.76)*dotlamp(vec3(-.177,2.41,-4.192),n,.43)*1.53;
     if(x>-.884&&x<-.722&&abs(z+4.19)<1.082&&y>1.88&&y<2.926){
      float lean=railPulse.w;
      vec2 d=vec2(z+4.116+.155*lean+.005*sin(time*.91),y-2.391+.058*lean-.011*sin(time*1.96));
@@ -3500,10 +3824,13 @@ void main(){
  if(y<.45&&abs(x)>2.)light*=.67;
  if(y>3.96)light*=.644;
  light*=.67+.33*smoothstep(.0,.7,abs(x));
- if(unreal>.5&&abs(x)<1.4)light+=vec3(.381,.398,.349);
+ if(unreal>.5&&abs(x)<1.4)light+=vec3(.142,.188,.23);
  if(unreal>.5&&y>3.4)light*=.61;
  light+=vec3(1.,.693,.40)*dotlamp(vec3(.52,1.56,litLamp+.168),n,.6)*2.6;
- light+=vec3(.96,.69,.41)*dotlamp(vec3(-.45,1.38,.39),n,.49)*1.37;
+ light+=vec3(.96,.69,.41)*dotlamp(vec3(-.45,1.38,.39),n,.49)*1.08;
+ light*=mix(vec3(.54,.624,.67),vec3(.54,.49,.46),smoothstep(-.57,.22,z));
+ light+=vec3(.92,.69,.49)*dotlamp(vec3(.21,1.97,litLamp+.63),n,.78)*2.02;
+ if(y<.846&&z>-.139)light*=vec3(.74,.88,.91);
  }
  if(gate){
  float a=abs(x);
@@ -3564,6 +3891,15 @@ void main(){
  }
  if(y<.04)color+=vec3(.046,.068,.083)*smoothstep(1.81,7.83,z+17.)*(1.-smoothstep(1.,4.,abs(x)));
 }
+if(scene==5&&unlisted>.5){
+ float alarm=.48+.52*sin(3.3*time+z*.61);
+ float deep=smoothstep(-.24,-.26+1.48,-z);
+ float strip=fall((y-2.64)*1.52)+fall(y*2.1);
+ vec3 dye=vec3(.83,.059,.019)*(.48+.52*alarm)*(.12+base*.71)*strip;
+ color=mix(color,color*vec3(.68,.45,.499)+dye,mix(.58,1.,deep));
+ if(K==1.)color=vec3(1.02,.17,.068)*(.72+.28*alarm);
+ if(K==11.||K==13.)color=mix(color,base,.67);
+}
 if(K==13.&&lake&&z< -32.)color*=.36+.68*step(.45,rnd(floor(vec2(x*.46,y*.369))));
 float fog=1.-exp(-(lake?.0044:gate?.008:room?.016:lib?.025:.021)*dist);
  if(scene==5)fog=1.-exp(-.014*dist-.008*pow(max(0.,dist-5.),2.));
@@ -3594,7 +3930,7 @@ float fog=1.-exp(-(lake?.0044:gate?.008:room?.016:lib?.025:.021)*dist);
  
  }
  if(flip>0.){
- if(scene==1&&lampLevel==0.)color*=vec3(.39,.48,.62);
+ if(scene==1&&lampLevel==0.&&K!=13.)color*=vec3(.39,.48,.62);
  if(scene==1&&mood>2.){float u=length((st-beam)*vec2(res.x/res.y,1.));color*=.68+.32*(1.-smoothstep(.135,.314,u));}
  if(scene==3&&mood>0.)color+=vec3(.23,.014,.006)*smoothstep(.13,.67,length(screen))*mood;
  color*=1.-1.06*dot(screen,screen);
@@ -3662,11 +3998,14 @@ function recordMonitor(){
 function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  let d=facing(yaw,pitch),h=[Math.cos(yaw),0,Math.sin(yaw)],v=cross(h,d)
  f3('cam',cam);f3('rgt',h);f3('dir',d);f3('up',v)
- if(k===4&&pov.roll){let r=pov.roll;f3('rgt',plus(mul(h,Math.cos(r)),mul(v,Math.sin(r))));f3('up',plus(mul(v,Math.cos(r)),mul(h,-Math.sin(r))))}
+ if((k===4||k===6)&&pov.roll){let r=pov.roll;f3('rgt',plus(mul(h,Math.cos(r)),mul(v,Math.sin(r))));f3('up',plus(mul(v,Math.cos(r)),mul(h,-Math.sin(r))))}
  let a=1/Math.tan(fov/2);gl.uniform2f(idU('pr'),a*cv.height/cv.width,a)
+ f1('unlisted',k===5&&task.floor===404?1:0);
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
  gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',mood);f1('litLamp',k===2?-2.05-(cart.row-1)*1.87:-10)
+ gl.uniform4f(idU('crossing'),k===6&&river.shadow>0?1-river.shadow/3.8:0,k===6?river.from:1,k===6?river.course:0,k===6?river.distance:0)
+ f1('boatX',k===6?river.x:0)
  const lampShot=k===0&&task.subject==='lamp'
  f3('lakeAction',[k===0&&!opening?1:0,lampShot&&takeClock.time<task.at?1:0,lampShot&&takeClock.time<task.at+task.lag?1:0])
  const bed=k===1&&!cinema&&roomState.phase!=='entry'&&roomState.phase!=='climb'
@@ -3689,6 +4028,26 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  }}
  gl.disable(gl.BLEND);gl.depthMask(true)}
  pass(1);pass(0);if(cinema)recordMonitor()
+ // A second lens, on the same reader in the same room, tracks the moving seat.
+ if(k===2){
+  const feed=$('rewindFeed')
+  feed.hidden=cart.down<=.43||!!finishState||reviewing||cinema
+  if(!feed.hidden){
+   const box=feed.getBoundingClientRect(),sx=cv.width/innerWidth,sy=cv.height/innerHeight
+   const rect=[Math.round(box.x*sx),Math.round(cv.height-box.bottom*sy),Math.round(box.width*sx),Math.round(box.height*sy)]
+   if(rect[2]&&rect[3]){
+    gl.enable(gl.SCISSOR_TEST);gl.scissor(...rect)
+    const target=rowsOfDesks[cart.row-1].z,eye=[-.058,1.71,-.391],focus=norm(sub([0,1.174,target],eye))
+    const right=norm(cross(focus,[0,1,0]))
+    f3('cam',eye);f3('rgt',right);f3('dir',focus);f3('up',cross(right,focus))
+    const lens=Math.hypot(target-eye[2],.536)/(.757-.249*(7-cart.row)/6)
+    gl.uniform2f(idU('pr'),lens*rect[3]/rect[2],lens)
+    f1('brightness',1.37)
+    pass(0,rect)
+    gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height)
+   }
+  }
+ }
  if(task.run&&!finishState&&k===4){
   let rect=frameRear()
   if(rect){
@@ -3873,18 +4232,18 @@ const nightRules=[
  '黑影过船底，停桨，停鼓。',
  '见异折返，无异直行。',
  '有人问校名，别说自己的。',
- '你这边的床栏，只有你能敲。'
+ '一根红绳，只认一只手。'
 ]
 const notes=[
  '我还没举起摄影机。',
- '舵交给你。队长说，校名可以借。',
- '我上次抬头，他还在第七排。',
- '听见背后多了一双脚步，我才敢关门。按钮上没有四〇四。',
+ '黑影走了，船往哪边倒，就往反方向压。校名可以借。',
+ '低头时他就换座。盯住他，他会坐回去。',
+ '等人跨过那道缝。按钮上没有四〇四。',
  '一间教室两扇门。那姑娘每天都从对面走来。',
  '黄灯我就松手了。它还数了半步。',
- '小蕙在对床敲两下，我回一下。多一下都不算。'
+ '没戴红绳，或者伸出两只手，就把帘子拉上。'
 ]
-const levels=notes.map((note,i)=>({title:['湖边素材','跟船','旧录像带','下行','长镜头','返校','隔帘暗号'][i],unit:['条','程','次','站','段','次','夜'][i],note}))
+const levels=notes.map((note,i)=>({title:['湖边素材','跟船','旧录像带','下行','长镜头','返校','隔帘递物'][i],unit:['条','程','次','站','段','次','夜'][i],note}))
 const chooseOne=a=>a[Math.floor(Math.random()*a.length)]
 function shuffle(xs){
  const a=[...xs]
@@ -3900,7 +4259,7 @@ function rideDeck(){
  const bag=shuffle(Object.keys(intruders))
  const pair=()=>['ok',bag.pop()]
  const mid=shuffle([pair(),[bag.pop()],pair()])
- const cast=[['ok'],[bag.pop()],...mid,[bag.pop(),bag.pop()],pair(),pair()]
+ const cast=[['ok'],[bag.pop()],...mid,['ceiling','crawl'],pair(),pair()]
  const sprintRounds=[chooseOne([2,3,4]),5,chooseOne([6,7])]
  return [8,7,6,5,4,404,3,2].map((floor,i)=>{
   const sign=chooseOne([-1,1]),ready=floor===404?1.58:.37
@@ -3990,7 +4349,7 @@ function home(){
  [0,2.25,5.74,-.012,-.127,.994],[0,1.479,-4.663,pi,-.009,1.115],[0,1.643,1.15,0,-.342,1.163],
  [0,1.58,3.37,0,.16,.98],[.045,1.552,-2.93,-.017,.012,1.12],[0,1.32,2.343,0,-.02,1.239],[0,1.688,.414,0,-.237,1.172]][loc]
  if(loc===3&&gate.started)z=3.37-gate.meters
- if(loc===2){y=1.61;z=1.15;p=-.135;angle=1.04}
+ if(loc===2){y=1.61;({z,p,angle}=stackLens(0))}
  if(loc===4&&!task.run){z=wingState.entry?5.55:-1.22;a=0;p=0}
  if(loc===0){
   if(opening)a=-.087
@@ -4008,7 +4367,8 @@ function field(){
  let aspect=innerWidth/innerHeight,w=[1.256,.824,1.18,1.32,1.245,1.43,1.581][loc]
  // At the bridge, frame the speakers above the choices even on a portrait screen.
  if(loc===6&&pov.atBridge)w-=.73*pov.atBridge
- if(loc===1&&roomState.inBed)return pov.angle+.086*clamp(.9-aspect,0,1)
+ if(loc===1&&roomState.inBed)return Math.max(pov.angle,2*Math.atan(.291/aspect))
+ if(loc===5&&task.floor===404)w-=.48*ease((cab.time-1.32)/.93)
  if(loc===2)w-=.47*ease(cart.down)
  let angle=Math.max(pov.angle,Math.min(loc===2?2.185:1.94,2*Math.atan(w*.5/aspect)))
  if(loc===2&&aspect<.83)angle=Math.min(angle,2.18-.96*ease(cart.down))
@@ -4076,7 +4436,7 @@ function setupHUD(){
   setInstruction('只接真人　·　按一次关门')
   panelButton('go','关门'+space,'major',shutCab)
  }else if(loc===2){
-  setInstruction('按住低头倒带　·　松开抬头')
+  setInstruction('按住倒带机　·　松开抬头')
   holdElement(panelButton('go','按住倒带'+space,'major'),moveHold)
  }else{
   holdElement(panelButton('go','按住前进'+space,'major'),moveHold)
@@ -4096,7 +4456,7 @@ function resolveRound(good,note,admit=false){
  if(!good&&loc===5)home()
  $('meterBox').hidden=$('hands').hidden=$('alarmCue').hidden=true
  resetEffects();asideTime=0;jolt=0
- $('lakeTime').hidden=$('railSound').hidden=$('nightLine').hidden=$('clockRoom').hidden=true
+ $('lakeTime').hidden=$('nightLine').hidden=$('clockRoom').hidden=true
  finishState={good,note,t:0,admit,end,delay:duration,shock:!good&&data.soft}
  $('tilt').hidden=$('bottom').hidden=$('marker').hidden=$('doorTag').hidden=$('restore').hidden=$('steer').hidden=true
  $('volumesUI').hidden=true
@@ -4375,7 +4735,7 @@ const recorderLines=[
  '小蕙　「走廊那段洗掉了。坐电梯下来，去上院补条空镜吧。」',
  '小蕙　「我先回 416 剪片。上院的灯还亮着，你一个人能拍吗？」',
  '小蕙　「够了，别再拍了。从庙门绕回来，快。」',
- '小蕙　「老规矩，我在对床敲两下。你要是还醒着，就回一下。」',
+ '小蕙　「我上床了。我的东西就隔着帘子递给我吧。」',
  '小蕙　「刚到楼下。你还醒着吗？」'
 ]
 function newRoll(){
@@ -4577,6 +4937,84 @@ function finishFilm(){
 $('replayCut').onclick=startFilm
 
 
+// A crosswake carries the hull after a submerged crossing. Rocking is independent
+// of forward speed so a motionless boat still needs its crew to counterbalance.
+function afterWake(){
+ const r=river
+ r.kick=chooseOne([-1,1]);r.balance=.34*r.kick;r.recovering=true;r.wakeTime=0
+ r.speed=0;r.steer=0;r.startYaw=r.course
+ r.crossCount++;r.rowing=false;r.at=-2
+ cue('stroke',.46,r.kick*.84,.52)
+ $('go').disabled=true;$('go').textContent='稳船'
+ $('aural').hidden=true;$('tilt').disabled=true
+}
+function rightBoat(dt,wheel){
+ const r=river,s=r.kick
+ r.wakeTime+=dt
+ const input=wheel*s
+ // A half-second swell, then increasing roll. A short tilt or a single
+ // decisive swipe in the opposite direction can steady the hull.
+ const force=(.139+.094*Math.min(1,r.wakeTime/2.6))+(r.wakeTime<.48?.245:0)
+ let drift=r.balance*s+(force+input*(input<0?2.38:.59))*dt
+ if(drift<.069){
+  r.trim=.52;r.releaseRoll=r.balance*ease(r.wakeTime/.37)
+  r.balance=0;r.recovering=false;r.steer=0;r.course=r.startYaw*.29
+  $('go').disabled=false;$('go').textContent='起桨'+(touchMode()?'':'　空格')
+  $('tilt').disabled=false
+  cue('drop',.39,.17);hear('船稳了',1.04)
+  return
+ }
+ r.balance=s*Math.min(1,drift)
+ r.course=r.startYaw*(1-ease(r.wakeTime))+.243*r.balance
+ r.x+=dt*.25*r.balance
+ if(drift>=1){
+  r.reaction='capsize';r.loss='capsize'
+  resolveRound(false,s>0?'右舷进水了。船往右倒，向左压。':'左舷进水了。船往左倒，向右压。')
+ }
+}
+function showWake(){
+ const r=river,box=$('heel')
+ box.hidden=!r.recovering||!!finishState
+ if(!box.hidden){
+  const x=r.balance,dir=x>0?'左':'右'
+  $('heelTell').textContent=(x>0?'←  ':'')+(motion.on?'手机向'+dir+'倾斜':touchMode()?'向'+dir+'滑动':'按'+dir+'方向键')+(x>0?'':'  →')
+  box.classList.toggle('hot',Math.abs(x)>.73)
+  box.style.setProperty('--offset',(x*47).toFixed(1)+'%')
+  box.style.setProperty('--heel',(x*29).toFixed(1)+'deg')
+ }
+ if($('port'))for(let [id,side] of [['port',-1],['star',1]]){
+  const el=$(id)
+  el.classList.toggle('rescue',!box.hidden&&r.kick===-side)
+  el.classList.toggle('selected',!r.recovering&&side*r.course>.07)
+ }
+}
+function wakeShot(t){
+ const r=river,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let pass=r.shadow>0?1-r.shadow/3.8:0
+ const look=ease(pass/.213)*(1-ease((pass-.80)/.20))
+ pov.p-=.292*look
+ pov.a+=r.from*.52*Math.cos(pi*pass)*look
+ const wreck=r.loss==='capsize',spill=wreck?ease((finishState.t-.025)/1.22):0
+ const wave=r.recovering?ease(r.wakeTime/.37):1
+ const swell=r.trim>0?r.releaseRoll*ease(r.trim/.52):r.balance*wave
+ const a=swell*(.573+.028*Math.sin(t*7))+r.kick*spill*1.21
+ r.hullRoll=-a*(reduce?.65:1)
+ pov.roll=-a*(reduce?.19:.36)
+ // The hull and horizon rotate in different frames. The camera goes under on failure.
+ pov.y-=.216*Math.abs(a)+1.54*spill
+ pov.p-=.14*Math.abs(a)+.345*spill
+ if(wreck)$('lids').style.opacity=.94*ease((finishState.t-.78)/.49)
+}
+
+
+// Hinge the boat, passengers and paddles about the keel. Leave the bridge and water level.
+function heelPart(item){
+ const r=river,h=r.hullRoll,c=Math.cos(h),s=Math.sin(h)
+ const [x,y,z]=rot([item.pos[0]-r.x,item.pos[1]-.08,item.pos[2]+r.distance],r.course)
+ item.pos=boatLocal(c*x-s*y,.08+s*x+c*y,z)
+ item.roll+=h
+}
+
 // Synchronized diegetic events, with equivalent captions for silent play.
 let river,roomState,hearUntil=0,knockAt=.62,knockStart=-5
 function hear(text,seconds=1.8){
@@ -4585,7 +5023,7 @@ function hear(text,seconds=1.8){
 function resetEvents(){
  river=driftState()
  roomState=quietRoom()
- $('railSound').hidden=$('nightLine').hidden=true;$('railSound').replaceChildren()
+ $('nightLine').hidden=true
  $('buttons').classList.remove('roomBtns')
  $('lids').style.opacity=0
  resetEffects()
@@ -4598,21 +5036,22 @@ function eventPanel(){
   panelButton('port','←','',()=>nudgeBoat(-1)).setAttribute('aria-label','向左调整')
   panelButton('go',touchMode()?'起桨':'起桨　空格','major',toggleRow)
   panelButton('star','→','',()=>nudgeBoat(1)).setAttribute('aria-label','向右调整')
-  setInstruction(touchMode()?'点按起停　·　左右滑动掌舵':'空格起停　·　左右键掌舵')
+  $('tilt').textContent=motion.on?'体感开':'开启体感'
+  setInstruction(touchMode()?'点按起停　·　倾斜或滑动回正':'空格起停　·　方向键掌舵、回正')
  }
 }
 const riverLength=29.7
 function driftState(){
  return {meter:0,distance:0,last:-1,at:-1,speed:0,pauses:[6.2+Math.random()*3,17.3+Math.random()*4.2],
-  shadow:0,phase:0,replied:0,choice:-1,rowing:false,steer:0,current:chooseOne([-1,1]),course:0,x:0,drumCount:0}
+  shadow:0,phase:0,replied:0,choice:-1,rowing:false,steer:0,current:chooseOne([-1,1]),course:0,x:0,drumCount:0,balance:0,kick:0,crossCount:0,from:chooseOne([-1,1]),recovering:false}
 }
 function nudgeBoat(direction){
  if(frozen()||loc!==6||river.phase)return
- river.steer=direction*.43
+ river.steer=direction*(river.recovering?.53:.43)
 }
 function toggleRow(){
  const r=river
- if(frozen()||loc!==6||r.phase)return
+ if(frozen()||loc!==6||r.phase||r.recovering||motion.pending)return
  r.rowing=!r.rowing
  if(r.rowing)r.at=age-.82
  else cue('drop',.28,0,.77)
@@ -4648,7 +5087,9 @@ function rowRiver(dt){
   const arrow=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)
   const wheel=arrow||Math.sign(r.steer)||tiltInput()
   r.steer=Math.sign(r.steer)*Math.max(0,Math.abs(r.steer)-dt)
-  const target=wheel*.315+.048*r.current*Math.sin(r.distance*.27)
+  if(r.recovering){rightBoat(dt,wheel);return}
+  if(r.trim>0)r.trim=Math.max(0,r.trim-dt)
+  const target=(r.trim>0&&!arrow&&!r.steer?0:wheel)*.315+.048*r.current*Math.sin(r.distance*.27)
   r.course+=(target-r.course)*(1-Math.exp(-dt*4.8))
   r.speed+=((r.rowing?2.28:0)-r.speed)*(1-Math.exp(-dt*(r.rowing?3.3:6.7)))
   r.distance=Math.min(riverLength,r.distance+dt*r.speed*Math.cos(r.course))
@@ -4658,17 +5099,17 @@ function rowRiver(dt){
    r.loss='bank';resolveRound(false,'船搁浅了。');return
   }
   if(r.distance>=r.pauses[0]){
-   r.pauses.shift();r.shadow=3.8
+   r.pauses.shift();r.shadow=3.8;r.from*=-1
    cue('under',.48,r.pauses.length?-.64:.55,.9)
-   hear('水面下　·　一条黑影',1.67)
+   hear('船底有黑影',3.8)
   }
   if(r.shadow>0){
    r.shadow=Math.max(0,r.shadow-dt)
-   if(r.rowing&&r.shadow<2.12&&r.shadow>.13){
+   if(r.rowing&&r.shadow<2.12&&r.shadow>0){
     r.loss='under';r.reaction='paddle';r.lostSide=r.last
     resolveRound(false,'多了一支桨。');return
    }
-   if(!r.shadow){cue('drop',.39,.25);hear('水面静了。',1.25)}
+   if(!r.shadow){afterWake();return}
   }
   if(r.rowing&&age-r.at>.757){
    r.last*=-1;r.at=age;r.meter++
@@ -4705,14 +5146,14 @@ function rowRiver(dt){
  }
 }
 function tapDrum(x,y){
- if(frozen()||river.phase)return
+ if(frozen()||river.phase||river.recovering)return
  const p=aim(boatLocal(0,.869,-1.824))
  if(!p||Math.hypot(x-p[0],(y-p[1])*1.92)>p[2]*.395)return
  const r=river
  if(age-(r.tapped??-2)<.126)return
  if(age-(r.tapped??-2)>1.24)r.drumCount=0
  r.tapped=age;cue('hideDrum',.38)
- if(r.shadow>.33&&r.shadow<2.213){
+ if(r.shadow>0&&r.shadow<2.213){
   r.loss='under';r.reaction='drum';resolveRound(false,'鼓槌自己动了。');return
  }
  if(++r.drumCount===3){r.drumCount=0;r.answerAt=age+.68}
@@ -4743,7 +5184,7 @@ function drawEvents(){
  if(loc===6){
   $('boatFill').style.width=Math.min(100,100*river.distance/riverLength)+'%'
   $('oarCount').textContent=Math.max(0,riverLength-river.distance).toFixed(1)+' m'
-  if($('port')){$('port').classList.toggle('selected',river.course<-.07);$('star').classList.toggle('selected',river.course>.07)}
+  showWake()
  }
  if(loc===1&&!finishState)showRail()
  if(loc===4&&task.faults.includes('knock')&&Math.abs(pov.z+12.5)<7.61&&!finishState){
@@ -4759,6 +5200,8 @@ function drawEvents(){
  }
 }
 function resetEffects(){
+ $('heel').hidden=$('rewindFeed').hidden=$('deskPin').hidden=true
+ $('tilt').disabled=false
  $('bridgeCall').classList.remove('asking')
  $('bridgeCall').hidden=$('aural').hidden=$('tapTrace').hidden=true
  $('lids').style.opacity=0
@@ -4884,6 +5327,7 @@ function frameRear(){
  return [Math.round(b.left*sx),Math.round(cv.height-b.bottom*sy),Math.round(b.width*sx),Math.round(b.height*sy)]
 }
 const riverBeats={
+ capsize:[[.11,'stroke',.54,0,.62],[.58,'under',.67,0,.65],[1.14,'drop',.47,0,.71]],
  crew:[[.21,'linen',.26,-.55,1.13],[.52,'linen',.26,.63,.97],[.812,'linen',.35,-.79,.89],[1.11,'linen',.37,.62,1.09],[1.813,'frame',.18,0,.73]],
  bridge:[[.154,'step',.27,-.5,1.02],[.36,'step',.25,.7,1.21],[.9,'motor',.28,0,1.2],[1.31,'drag',.245,.16,.94],[2.073,'latch',.24,-.34,.68]],
  paddle:[[0,'stroke',.46,.65,1],[.58,'stroke',.52,.81,.63],[.896,'knock',.32,.38,.94],[1.091,'drop',.58,.58,1]],
@@ -4893,7 +5337,8 @@ function startFright(a){
  const charging=loc===5&&a.admit
  frightMode=charging?'charge':loc===6?(river.loss==='name'?'name':'boat'):loc===1?'bed':loc===0?'lake':loc===2?'paper':loc===3?'red':loc===5?'steel':task.run?'caught':'corridor'
  if(loc===6&&river.reaction){
-  a.beat={crew:2.481,bridge:2.738,paddle:1.856,drum:1.662}[river.reaction]
+  if(['crew','bridge','capsize'].includes(river.reaction))a.shock=false
+  a.beat={crew:3.23,bridge:3.41,capsize:1.59,paddle:1.856,drum:1.662}[river.reaction]
   a.hold=a.beat+(a.shock?.933:.19);a.audioN=0
   $('reply').hidden=true
   return
@@ -4982,166 +5427,120 @@ function alarmIntro(dt){
  rearScreen()
 }
 
-// One voluntary gesture. The response window begins only after a complete phrase.
+// Each request stays open until the player makes a decision. No sound or timing tests.
+const returns416=['钥匙','校园卡','录像带']
+const inbox416=['先把钥匙递给我。','校园卡也在你那儿吧？','还有最后那盘带子。']
 function quietRoom(){
- const two=()=>['far','far']
- const wrong=chooseOne([['far'],['far','far','far']])
- const middle=shuffle([wrong,two(),['near','near']])
- return {
-  phase:'entry',light:true,time:0,inBed:false,clock:0,turn:-1,sent:0,
-  sequence:[two(),...middle,['far','near']],signals:[],far:0,near:0,bend:0,
-  farAt:-8,nearAt:-8,myTap:-8,otherTap:-8,extra:0,text:'',until:0,answered:0
+ const fakes=shuffle(['bare','twin'])
+ if(Math.random()<.5)fakes.push(chooseOne(['bare','twin']))
+ const list=['friend','friend','friend']
+ for(const fake of fakes){
+  // Never make the final hand a refusal.
+  list.splice(Math.floor(Math.random()*list.length),0,fake)
  }
+ return {phase:'entry',light:true,inBed:false,clock:0,time:0,at:0,count:0,list,
+  reach:0,gap:0,far:0,near:0,bend:0,transfer:0,extra:0,fold:0}
 }
 function railPanel(){
- const b=panelButton('answerRail','','major',tapRail)
- b.innerHTML='<span></span><i></i>'
+ panelButton('offer','','major',()=>returnAction(true))
+ panelButton('closeFold','','',()=>returnAction(false))
  setInstruction('小蕙的台灯还亮着。')
 }
-function railText(words,duration){
+function nextRoomStage(stage){
+ roomState.phase=stage
+ roomState.clock=0
+}
+function presentHand(){
  const q=roomState
- q.text=words;q.until=q.time+duration
+ q.kind=q.list[q.at]
+ q.transfer=0;q.gap=0;q.fold=0;q.taken=false;q.reach=0
+ nextRoomStage('reach')
+ cue('linen',.29,q.kind==='bare'?-.37:.33,.81)
 }
-function switchBunk(phase){
- const q=roomState
- q.phase=phase;q.clock=0
-}
-function nextKnocks(){
- const q=roomState
- q.turn++;q.sent=0
- if(q.turn===q.sequence.length){
-  switchBunk('after')
-  q.text='';cue('linen',.23,.68,.79)
-  return
- }
- switchBunk('listen')
- const pattern=q.sequence[q.turn]
- q.pattern=pattern
- q.delay=q.turn===0?1.48:1.15+Math.random()*.69
- q.between=.56+Math.random()*.085
- q.window=q.turn===0?5:3.94
- q.expected=pattern.length===2&&pattern.every(place=>place==='far')
- if(q.turn===0)railText('“睡了吗？”',1.36)
- if(pattern[0]==='near')railText('“再回我一下。”',1.84)
- if(q.turn===4)railText('“小声一点。”',1.95)
-}
-function railHit(place){
- const q=roomState,far=place==='far',own=place==='own',other=place==='other'
- if(far){q.farAt=q.time;q.far=1}
- else{q.nearAt=q.time;q.near=1}
- const pos=far?[-.719,2.077,-4.421]:[.816,2.102,own?-4.086:-4.19]
- const el=document.createElement('span')
- el.className='railHit'+(far?' distant':'')
- el.textContent='叩'
- $('railSound').appendChild(el)
- q.signals.push({at:q.time,el,pos})
- cue(far?'ironFar':'ironNear',far?.49:own?.35:.57,far?.38:own?-.26:.03,other?.95:1)
-}
-function tapRail(){
+function returnAction(give){
  const q=roomState
  if(frozen()||loc!==1)return
- if(q.phase==='entry'){
-  q.light=false;switchBunk('climb')
-  cue('switch',.41);cue('linen',.36,.24,.95);setInstruction('')
-  return
+ if(q.phase==='entry'&&give){
+  q.light=false;nextRoomStage('climb');cue('switch',.46)
+  setInstruction('');return
  }
- if(q.phase!=='reply')return
- q.myTap=q.time+.156
- switchBunk('tap')
+ if(q.phase!=='decide')return
+ q.give=give;q.valid=give===(q.kind==='friend')
+ nextRoomStage(give?'give':'close')
+ cue(give?'step':'linen',.37,-.27,give?1.46:1.25)
 }
 function nightRoom(dt){
  const q=roomState
  if(q.phase==='entry')return
  q.time+=dt;q.clock+=dt
  const t=q.clock
- q.far=Math.exp(-8*(q.time-q.farAt));q.near=Math.exp(-9*(q.time-q.nearAt))
  if(q.phase==='climb'){
-  const dark=ease(t/.47)*(1-ease((t-.77)/.96))
-  $('lids').style.opacity=dark
-  if(t>=.49&&!q.inBed){
+  $('lids').style.opacity=ease(t/.41)*(1-ease((t-.57)/.71))
+  if(t>=.431&&!q.inBed){
    q.inBed=true
-   pov={x:1.404,y:2.297,z:-4.19,a:-pi/2,p:-.107,angle:1.014}
+   pov={x:.335,y:2.023,z:-4.19,a:-pi/2,p:.149,angle:1.01}
   }
-  if(t>1.76){
-   $('lids').style.opacity=0;setInstruction('不回应就装睡')
-   nextKnocks()
-  }
+  if(t>1.21){$('lids').style.opacity=0;presentHand()}
   return
  }
- const sway=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1
- pov.y=2.297+.005*sway*Math.sin(q.time*1.78)
- pov.p=-.107+.004*sway*Math.cos(q.time*1.61)-.022*q.near*sway
- pov.a=-pi/2+.0026*sway*Math.sin(q.time*.67)
- const lean=q.phase==='listen'&&q.pattern[q.sent]==='far'?ease((t-q.delay+.86)/.76):q.phase==='reply'&&q.pattern[0]==='far'?.7:0
- q.bend+=(lean-q.bend)*(1-Math.exp(-dt*3))
- if(q.phase==='listen'){
-  if(t>=q.delay&&q.sent<q.pattern.length){
-   railHit(q.pattern[q.sent++])
-   q.delay=t+(q.sent===2?.84:q.between)
-   q.last=t
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+ pov.y=2.023+(calm?0:.004*Math.sin(q.time*1.82))
+ pov.p=.149+(calm?0:.003*Math.sin(q.time*.95))
+ q.bend=.51+.28*Math.sin(q.time*1.83)
+ q.far=.29*q.reach
+ if(q.phase==='reach'){
+  q.gap=ease((t-.15)/.64)
+  q.reach=ease((t-.392)/.94)
+  if(t>1.55)nextRoomStage('decide')
+ }else if(q.phase==='give'||q.phase==='close'){
+  if(q.give){
+   q.transfer=ease(t/.61)
+   if(t>.56&&!q.taken){q.taken=true;cue('latch',.18,0,1.28)}
+   q.reach=1-ease((t-.72)/.69)
+   q.gap=1-ease((t-1.1)/.57)
+  }else{
+   q.fold=ease(t/.47)*(1-ease((t-.82)/.52))
+   q.reach=1-ease(t/.47);q.gap=1-ease((t-.18)/.46)
   }
-  if(q.sent===q.pattern.length&&t-q.last>.52)switchBunk('reply')
- }else if(q.phase==='reply'){
-  if(t>=q.window){
-   if(q.expected){resolveRound(false,'对床敲了两下。她一直在等你。');return}
-   switchBunk('quiet')
-  }
- }else if(q.phase==='tap'){
-  if(q.myTap>0&&q.time>=q.myTap&&!q.hit){
-   q.hit=true;railHit('own')
-  }
-  if(t>.57){
-   q.hit=false
-   if(!q.expected){
-    const msg=q.pattern.includes('near')?'回应你的那只手，和你在同一侧。':'小蕙只敲两下。'
-    resolveRound(false,msg);return
+  if(t>(q.give?1.76:1.37)){
+   if(!q.valid){
+    resolveRound(false,!q.give?'刚才只有一只手，腕上系着红绳。':q.kind==='twin'?'小蕙一个人，怎么从两边接？':'接走东西的手，腕上没有红绳。');return
    }
-   q.answered++;switchBunk('heard')
-   railText(q.answered===1?'“嗯，还醒着就好。”':'“你那边……还有谁？”',2.02)
+   if(q.give)q.count++
+   q.at++
+   if(q.count===3){nextRoomStage('after');cue('linen',.22,.72,.69)}
+   else presentHand()
   }
- }else if(q.phase==='heard'){
-  if(t>1.94)nextKnocks()
- }else if(q.phase==='quiet'){
-  if(t>.65)nextKnocks()
  }else if(q.phase==='after'){
-  // The player kept still. A third hand wearing the same thread answers for them.
-  q.extra=ease((t-.27)/1.34)
-  if(t>.58&&!q.rustle){q.rustle=true;cue('breath',.28,.74,.83)}
-  if(t>1.69&&q.otherTap<0)q.otherTap=q.time+.32
-  if(q.otherTap>0&&q.time>=q.otherTap&&!q.echo){
-   q.echo=true;railHit('other')
-  }
-  if(t>3.2&&!q.buzz){q.buzz=true;cue('buzz',.53,-.32)}
-  if(t>3.92)resolveRound(true,recorderLines[level])
+  // After the curtain closes, the fingertips reappear on the camera side.
+  q.extra=ease((t-.59)/1.38);q.bend=1-ease(t/1.14)
+  if(t>=1.57&&!q.buzz){q.buzz=true;cue('buzz',.47,.34)}
+  if(t>3.04)resolveRound(true,recorderLines[level])
  }
 }
 function showRail(){
- const q=roomState,btn=$('answerRail')
+ const q=roomState,btn=$('offer'),no=$('closeFold')
  if(!btn)return
- const entry=q.phase==='entry',live=q.phase==='reply'
- let second=Math.floor(q.time)
- $('clockRoom').textContent=second<2?'23:59:'+pad2(58+second):'00:00:'+pad2(second-2)
+ const entry=q.phase==='entry',ready=q.phase==='decide',mobile=touchMode()
+ const secs=Math.min(3599,Math.floor(q.time))
+ $('clockRoom').textContent=secs<2?'23:59:'+pad2(58+secs):'00:'+pad2(Math.floor((secs-2)/60))+':'+pad2((secs-2)%60)
  $('clockRoom').hidden=q.phase==='climb'||q.phase==='after'
  $('bottom').hidden=['climb','after'].includes(q.phase)
- btn.disabled=!entry&&!live
- const name=(entry?'上床':live?'轻敲一下':q.phase==='tap'?'叩':q.phase==='quiet'?'装睡':'静听')
- const label=btn.querySelector('span'),txt=name+(!touchMode()&&(live||entry)?'　空格':'')
- if(label.textContent!==txt)label.textContent=txt
- btn.querySelector('i').style.transform='scaleX('+(live?clamp(1-q.clock/q.window,0,1):0)+')'
- const line=$('nightLine')
- line.hidden=!q.text||q.time>=q.until
- if(!line.hidden&&line.textContent!==q.text)line.textContent=q.text
- $('railSound').hidden=!q.inBed
- q.signals=q.signals.filter(({el,pos,at})=>{
-  const u=(q.time-at)/.46
-  if(u>=1){el.remove();return false}
-  const p=aim(pos)
-  if(!p){el.hidden=true;return true}
-  el.hidden=false;el.style.left=p[0]+'px';el.style.top=p[1]+'px'
-  el.style.opacity=1-ease((u-.48)/.52);el.style.setProperty('--wave',(.38+u*.91).toFixed(3))
-  return true
- })
+ btn.disabled=!entry&&!ready;no.disabled=!ready;no.hidden=entry
+ const caption=(entry?'走到床边':('递'+(returns416[q.count]||'过去')))+(mobile?'':entry?'　空格':'　1')
+ if(btn.textContent!==caption)btn.textContent=caption
+ const skip='拉上床帘'+(mobile?'':'　2')
+ if(no.textContent!==skip)no.textContent=skip
+ if(!entry&&q.inBed){
+  $('method').textContent='归还　'+q.count+' / 3'
+  setInstruction('一只手，一根红绳。')
+ }
+ const msg=$('nightLine')
+ msg.hidden=!q.inBed||q.phase==='after'||q.phase==='climb'
+ const line=inbox416[q.count]||''
+ if(!msg.hidden&&msg.lastElementChild.textContent!==line)msg.lastElementChild.textContent=line
 }
+
 
 let cab={},passer={},takeClock={},wingState={}
 const pressing=()=>heldGo||keys.has('Space')
@@ -5194,6 +5593,7 @@ function onCab(dt){
  c.time+=dt
  if(task.lobby){c.open=ease((age-.123)/.66);return}
  let slow=task.floor===404
+ if(slow)pov.angle=1.239-.291*ease((c.time-1.32)/.93)
  if(slow&&c.time>.31&&!c.lost){c.lost=true;cue('motor',.37,0,.61);hear('“三楼……”',1.31)}
  if(slow&&c.time>1.87&&!c.unlisted){c.unlisted=true;cue('latch',.3);hear('“四、零、四。”',1.78)}
  const park=task.riders.some(g=>g.outcome==='in'&&c.time-g.at<.48)
@@ -5220,7 +5620,7 @@ function onCab(dt){
   }
   if(!normal&&through){
    c.failed=g;g.outcome='intruder'
-   resolveRound(false,intruders[g.kind],true);return
+   resolveRound(false,task.floor===404?'门缝上沿，垂下来一绺头发。':intruders[g.kind],true);return
   }
   if(normal){
    g.outcome='in';g.seat=aboard.length
@@ -5281,13 +5681,18 @@ function focusAhead(){
  }
  home()
 }
+// Keep the deck in reach with the reader visible, then lean forward over the reels.
+function stackLens(u){
+ const tall=innerWidth/innerHeight<.83
+ return {z:1.15+(tall?.263:.141)*(1-u),p:tall?-.182-.508*u:-.282-.365*u,angle:1.308-.524*u}
+}
 // Rewind only with the deck in view. A brief glance freezes his chair,
 // a sustained look sends it back. Rapid taps cannot erase the time spent looking away.
 function rewind(dt){
  const c=cart,down=pressing()
  c.down=clamp(c.down+(down?1:-1)*dt*2.54,0,1)
  const u=ease(c.down)
- pov.p=-.135-(innerWidth/innerHeight<.83?.711:.645)*u;pov.angle=1.04-.34*u
+ Object.assign(pov,stackLens(u))
  if(down&&c.down>.73){
   c.watch=0;c.progress+=dt/14.6;c.turns+=dt*9.6
   if(age>=(c.next||0)){cue('motor',.12,.014,1.49);c.next=age+.59}
@@ -5296,20 +5701,33 @@ function rewind(dt){
    if(c.row===1){resolveRound(false,'录音里，两个人一起抬了头。');return}
    c.row--;c.threat=0;c.interval=c.row===1?1.12:1.04+Math.random()*.71
    cue('drag',.36-c.row*.03,.33,.86+Math.random()*.17)
-   hear(c.row<=2?'椅脚　·　就在桌边':'椅脚擦过地面。',.72)
+   c.jump=age
   }
   if(c.progress>=1){c.progress=1;cue('latch',.43);resolveRound(true,'上院　／　空镜')}
  }else if(!down&&c.down<.28){
   c.watch+=dt
   if(c.watch>.46)c.threat=Math.max(0,c.threat-dt*2.46)
   if(c.watch>.81&&c.row<7){
-   c.row++;c.watch=.149;c.threat=0;c.interval=1.23+Math.random()*.44
+   c.row++;c.jump=age;c.watch=.149;c.threat=0;c.interval=1.23+Math.random()*.44
    cue('linen',.23,-.22,1.27)
   }
  }
 }
 function showStacks(){
- gauge('倒带　◀◀','00:'+pad2(Math.ceil(46*(1-cart.progress))),cart.progress)
+ const low=cart.down>.43
+ gauge(low?'◀◀　倒带':cart.progress?'Ⅱ　暂停':'倒带机','00:'+pad2(Math.ceil(46*(1-cart.progress))),cart.progress,cart.row<3?'danger':cart.row<5?'amber':'')
+ $('go').textContent=(pressing()?'松开抬头':'按住倒带')+(touchMode()?'':'　空格')
+ $('liveRow').textContent='第 '+pad2(cart.row)+' 排'
+ $('rewindFeed').classList.toggle('near',cart.row<3)
+ $('rewindFeed').classList.toggle('jump',age-cart.jump<.19)
+ const pin=$('deskPin'),p=aim([.035,1.651,rowsOfDesks[cart.row-1].z])
+ pin.hidden=!p||cart.down>.06||!!finishState
+ if(!pin.hidden){
+  pin.textContent='第 '+pad2(cart.row)+' 排'
+  pin.style.left=Math.min(innerWidth-46,p[0]+Math.max(95,Math.min(innerHeight*.252,innerWidth*.31)))+'px'
+  pin.style.top=Math.min(innerHeight*.44,p[1]-3)+'px'
+  pin.classList.toggle('near',cart.row<3)
+ }
  $('go').classList.toggle('on',pressing())
 }
 
@@ -5338,6 +5756,12 @@ cv.onpointerdown=e=>{
  if(e.button!==0||frozen())return
  dragPoint={x:e.clientX,y:e.clientY,a:pov.a,p:pov.p,id:e.pointerId,moved:false,touch:e.pointerType==='touch'}
  cv.setPointerCapture(e.pointerId);beamAt(e.clientX,e.clientY)
+ if(loc===2){
+  const p=aim([0,.914,.406])
+  if(p&&Math.abs(e.clientX-p[0])<.352*p[2]&&Math.abs(e.clientY-p[1])<.218*p[2]){
+   dragPoint.rewind=true;moveHold(true)
+  }
+ }
 }
 cv.onpointermove=e=>{
  if(frozen())return
@@ -5355,12 +5779,13 @@ cv.onpointermove=e=>{
 }
 cv.onpointerup=e=>{
  if(!dragPoint||dragPoint.id!==e.pointerId)return
+ if(dragPoint.rewind){dragPoint=null;moveHold(false);return}
  let click=!dragPoint.moved,dragPointX=dragPoint.x;dragPoint=null;cv.classList.remove('dragging')
  if(task.run){if(Math.abs(e.clientX-dragPointX)>21)runLane(Math.sign(e.clientX-dragPointX));return}
  if(loc===6&&Math.abs(e.clientX-dragPointX)>18){nudgeBoat(Math.sign(e.clientX-dragPointX));return}
  if(click){beamAt(e.clientX,e.clientY);inspectAt(e.clientX,e.clientY)}
 }
-cv.onlostpointercapture=cv.onpointercancel=()=>{dragPoint=null;cv.classList.remove('dragging')}
+cv.onlostpointercapture=cv.onpointercancel=()=>{if(dragPoint?.rewind)moveHold(false);dragPoint=null;cv.classList.remove('dragging')}
 cv.oncontextmenu=e=>{e.preventDefault();if(!frozen()&&!task.run&&![1,2,3,5,6].includes(loc))focusAhead()}
 cv.addEventListener('wheel',e=>{
  e.preventDefault()
@@ -5400,7 +5825,7 @@ $('sprintPractice').onclick=()=>beginPractice(4,true)
 for(let [i,k] of route.entries()){
  const b=document.createElement('button')
  b.dataset.page=pad2(i+1)
- b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','第七排 · 倒带','八站下行','八段回廊 · 追逐','红灯停步','隔帘暗号'][i]+'</small>'
+ b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','第七排 · 倒带','八站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
  b.onclick=()=>beginPractice(i);$('drills').appendChild(b)
 }
 addEventListener('keydown',e=>{
@@ -5433,7 +5858,10 @@ addEventListener('keydown',e=>{
  }
  keys.add(c)
  if(loc===0&&['Digit1','Digit2','Numpad1','Numpad2'].includes(c))judgeLake(c.endsWith('2'))
- if(loc===1&&c==='Space')tapRail()
+ if(loc===1){
+  if(['Digit1','Numpad1','Space'].includes(c))returnAction(true)
+  if(['Digit2','Numpad2'].includes(c))returnAction(false)
+ }
  if(loc===6&&c==='Space')toggleRow()
  if(loc===5&&c==='Space')shutCab()
  if(c==='KeyF')flashlight()
@@ -5473,11 +5901,11 @@ function readTilt(e){
 function stopTilt(message){
  clearTimeout(motion.timer);motion.base=null;motion.on=false;motion.value=0
  removeEventListener('deviceorientation',readTilt)
- $('tilt').textContent='体感';$('tilt').setAttribute('aria-pressed','false')
+ $('tilt').textContent=loc===6?'开启体感':'体感';$('tilt').setAttribute('aria-pressed','false')
  if(message)toast(message)
 }
 $('tilt').onclick=async()=>{
- if(frozen()||motion.pending)return
+ if(frozen()||motion.pending||loc===6&&river.recovering)return
  if(motion.on){stopTilt('体感已关');return}
  motion.pending=true
  try{
