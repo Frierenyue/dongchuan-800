@@ -578,7 +578,6 @@ body.reading :is(#heel,#vaultLive,#vaultLight){visibility:hidden}
 #vaultLight.off{color:#9cbeca;background:#030a0edb}
 #hud[data-take="2"] #aural{font:500 16px/1.62 var(--serif);max-width:min(85vw,540px);width:max-content;bottom:26%;text-wrap:balance}
 #hud[data-take="2"] #buttons{flex-wrap:nowrap}
-#hud[data-take="2"] #lookWell[aria-pressed=true]{background:#f7dfb8;color:#17252b}
 #hud[data-take="2"] #restore{top:auto;bottom:calc(var(--edge) + 105px);left:var(--gutter);right:auto}
 @media(max-width:780px) and (orientation:portrait){
  #vaultLive.loose{width:min(46vw,192px)}
@@ -595,6 +594,63 @@ body.reading :is(#heel,#vaultLive,#vaultLight){visibility:hidden}
  #vaultLive b{left:3px;top:3px}
  #vaultLight{top:24%;font-size:13px}
 }
+
+/* One short line on first arrival. The long direction choice belongs at
+   the entrance, clear of the door, the controls and the numbered tags. */
+#brief{
+ position:absolute;left:50%;top:23%;transform:translateX(-50%);width:max-content;
+ max-width:min(86vw,36em);padding:.55em 1.05em;pointer-events:none;
+ background:linear-gradient(100deg,#081417ec,#0b171be0);border-left:2px solid #cfb482;
+ box-shadow:0 4px 20px #0003;color:#fff4db;font-size:clamp(14px,1.09vw,17px);
+ line-height:1.64;letter-spacing:.025em;text-wrap:pretty;white-space:pre-line
+}
+#hud[data-take="4"] #brief{top:53%;font-size:clamp(15px,1.3vw,20px);line-height:1.84;padding:.71em 1.22em}
+#hud[data-take="4"] #brief::first-line{color:#fff4d9;font-weight:600}
+#hud[data-take="4"] #brief.mistake{border-color:#ed886e;top:27%}
+#hud[data-take="4"] #brief.mistake::first-line{color:#ffc2ad}
+#hud[data-take="3"] #brief{top:35%}
+#hud[data-take="6"] #brief{top:21%}
+#fieldNote{color:#344041;border-top:1px solid #5b513566;padding:10px 0 9px;font:500 15px/1.62 "PingFang SC","Microsoft YaHei",sans-serif;white-space:pre-line;text-wrap:pretty}
+body.reading #brief,#hud:has(#pop:not([hidden])) #brief{visibility:hidden}
+#vaultLive.danger{box-shadow:0 0 0 3px #1d0a09,0 0 0 5px #ef6740d9,0 0 26px #c0312388}
+#vaultLive.danger i{box-shadow:inset 0 0 24px #cf3d29aa}
+#reply.wrong #verdict{max-width:30em;font-weight:500;text-wrap:balance}
+@media(max-width:780px) and (orientation:portrait){
+ #hud[data-take="4"] #brief{top:39%;padding:.62em .83em;font-size:15px;max-width:91vw;line-height:1.65}
+ #brief{top:24%;padding:.48em .8em;text-wrap:balance;max-width:87vw}
+ #hud[data-take="2"] #buttons #go{flex:1;height:51px;font-size:16px}
+ #hud[data-take="2"] #vaultLive:not(.loose){bottom:auto;top:calc(80px + env(safe-area-inset-top));width:min(36vw,161px)}
+ #hud[data-take="2"] #vaultLight{top:max(34%,196px)}
+ #hud[data-take="2"]:has(#exitPractice:not([hidden])) #vaultLive:not(.loose){top:calc(111px + env(safe-area-inset-top))}
+ #hud[data-take="6"]:has(#exitPractice:not([hidden])) #brief{top:max(23%,158px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #hud[data-take="4"] #brief{top:42%;font-size:14px;line-height:1.52;padding:.5em .72em;max-width:66vw}
+ #brief{top:max(68px,23%);padding:.43em .76em;font-size:14px}
+ #hud[data-take="3"] #brief{top:37%}
+ #hud[data-take="6"] #brief{top:24%;max-width:64vw}
+ #hud[data-take="4"] #brief.mistake{top:32%}
+ #hud[data-take="2"] #vaultLive:not(.loose){right:var(--gutter);bottom:calc(68px + env(safe-area-inset-bottom))}
+
+}
+
+#hud[data-take="2"] #brief{top:61%;text-align:center;border-left:0;border-top:1px solid #d7b583a8}
+@media(max-width:780px) and (orientation:portrait){
+ #hud[data-take="2"] #brief{top:55%;font-size:15px}
+ #hud[data-take="4"] #brief{letter-spacing:0;padding:.61em .69em}
+ #hud[data-take="4"] #brief.mistake{top:24%}
+}
+@media(max-height:510px) and (orientation:landscape){#hud[data-take="2"] #brief{top:49%}}
+
+@media(max-width:360px) and (orientation:portrait){
+ #hud[data-take="4"] #brief{font-size:14px;max-width:95vw;padding:.62em .54em}
+ #hud[data-take="4"] #brief.mistake{max-width:90vw}
+}
+@media(max-height:510px) and (max-width:760px) and (orientation:landscape){
+ #hud[data-take] #brief{max-width:53vw;letter-spacing:0;text-wrap:balance}
+ #hud[data-take="4"] #brief{top:37%;max-width:56vw;line-height:1.48}
+ #hud[data-take="4"] #brief.mistake{top:30%}
+}
 </style></head>
 <body>
 <div id="loading"><b>东川路八百号</b><span id="loadingMsg">正在装入 B 机的存储卡…</span></div>
@@ -609,9 +665,10 @@ body.reading :is(#heel,#vaultLive,#vaultLight){visibility:hidden}
  <button id="menu" title="暂停、练习和按键说明 Esc" aria-label="摄制组"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>摄制组</span></button>
  </nav>
 </header>
+<div id="brief" hidden role="status"></div>
 <div id="aural" role="status" hidden></div><div id="tapTrace" hidden></div><div id="clockRoom" hidden></div>
 <div id="heel" hidden><strong id="heelTell"></strong><div><span></span><i></i></div></div>
-<div id="vaultLive" hidden aria-label="架在入口的 B 机实时画面"><b>● B　 LIVE</b><i></i></div>
+<div id="vaultLive" hidden aria-label="B 机实时画面"><b>● B　 LIVE</b><i></i></div>
 <div id="vaultLight" role="status" hidden><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M9 15c0-3-3-3-3-7a6 6 0 0 1 12 0c0 4-3 4-3 7Z"/></svg><span></span></div>
 <div id="drumBeat" hidden><div id="boatTrack"><div id="boatFill"></div></div><span id="oarCount"></span></div>
 <div id="rear" hidden><div class="viewBody"><strong>SONG · B</strong><b></b><b></b><b></b><em></em></div><span>后录　/　B</span><i></i></div><div id="pressure" hidden></div>
@@ -659,6 +716,7 @@ body.reading :is(#heel,#vaultLive,#vaultLight){visibility:hidden}
  <div class="paperTop"><span>《东川路八百号》</span><span>B 机 · 期末摄制组</span></div>
  <div class="titleRow"><h2 id="sheetTitle">夜拍守则</h2><div class="chop">严禁<br>涂改</div></div>
  <ol id="clauses"></ol>
+ <div id="fieldNote" hidden></div>
  <div class="marginalia" id="verse" hidden></div>
  <div class="turnPage"><span class="paperFoot">器材组存档　/　孤本</span><button id="fold">收好守则</button></div>
  </article>
@@ -1416,8 +1474,10 @@ zone=2
 const stairH=3.06, stairZ=2.88, stairR=1.94, stairStart=2.26
 const stairSpan=stairZ*2+pi*stairR
 const stairEdge=n=>stairStart+n*stairSpan
-const vaultEnd=stairEdge(7)+2*stairZ+1.62
-const storeys=['8F','B1','B2','B3','B4','B5','B6','B7','416']
+// Pairs preserve the orientation of the last landing and the B camera.
+const vaultFlights=12,wellDepth=vaultFlights*stairH
+const vaultEnd=stairEdge(vaultFlights-1)+2*stairZ+1.62
+const storeys=['8F',...Array.from({length:vaultFlights-1},(_,i)=>'B'+(i+1)),'416']
 const vaultSide=n=>n%2?1:-1
 const vaultSpot=(n,x,y,z)=>[x*vaultSide(n),y-n*stairH,z*vaultSide(n)]
 const vaultAngle=n=>n%2?0:pi
@@ -1471,8 +1531,8 @@ for(let [n,name] of storeys.entries()){
   r(10,10,492,492,paper);r(14,14,484,484,n>=7?'#541f16':'#1a3737')
   r(33,38,43,37,'#c04423');t('图 书 馆   /   藏 书 区',279,56,28,paper,hei,600)
   l(34,95,478,95,3,paper)
-  t(name,252,258,n===8?211:257,paper,'Arial',750)
-  t(n===8?'04  /  16':n?'地 下 书 库':'八 层 阅 览 室',255,443,34,paper,hei,700)
+  t(name,252,258,n===vaultFlights||n>=10?198:257,paper,'Arial',750)
+  t(n===vaultFlights?'04  /  16':n?'地 下 书 库':'八 层 阅 览 室',255,443,34,paper,hei,700)
  },5)
  MAT[k]=[k,'f9edda',13]
 }
@@ -1563,18 +1623,20 @@ geo('vaultLight',()=>{
 // Utility risers and the void continue across storeys, including when looking down.
 make('wellShell',()=>{
  B(0,3.91,0,6.48,.24,14.21,'rough')
- B(0,-8*stairH-.82,0,6.38,.193,14.06,'obsidian')
+ B(0,-wellDepth-.82,0,6.38,.193,14.06,'obsidian')
  for(let sign of [-1,1]){
-  B(sign*3.18,-10.54,0,.147,30.13,14.28,'archiveWall')
+  // The far ends remain closed even when the detailed bays are culled.
+  B(0,1.74-wellDepth/2,sign>0?9.49:-7.125,6.48,wellDepth+5.24,.111,'wellSteel')
+  B(sign*3.18,1.7-wellDepth/2,0,.147,wellDepth+5.79,14.28,'archiveWall')
   for(let k=0;k<3;k++){
    const x=sign*(3.018-.116*k),z=sign*(2.286+k*.145)
-   R([x,-24.45,z],[x,3.91,z],k===0?.077:.038,k===0?'agedPaint':'iron',7)
-   for(let n=0;n<9;n++)B(x,1.78-n*stairH,z,.17,.047,.19,'wellBolt')
+   R([x,-wellDepth,z],[x,3.91,z],k===0?.077:.038,k===0?'agedPaint':'iron',7)
+   for(let n=0;n<=vaultFlights;n++)B(x,1.78-n*stairH,z,.17,.047,.19,'wellBolt')
   }
-  B(sign*3.052,-10.588,sign*3.092,.198,29.9,.33,'rough')
+  B(sign*3.052,1.65-wellDepth/2,sign*3.092,.198,wellDepth+5.52,.33,'rough')
  }
 })
-for(let i=0;i<8;i++){
+for(let i=0;i<vaultFlights;i++){
  const xturn=i%2?pi:0
  putObj('stairFlight',0,-i*stairH,0,xturn,{storey:i+.5})
  make('stairSide'+i,()=>{
@@ -1592,11 +1654,11 @@ for(let i=0;i<8;i++){
   for(let j=0;j<2;j++)R([-3.045,2.723+j*.104,2.91],[-3.045,2.723-stairH+j*.104,-2.92],.021,'wellBolt',5)
  },0,-i*stairH,0,xturn,{storey:i+.5})
 }
-for(let n=0;n<=8;n++){
+for(let n=0;n<=vaultFlights;n++){
  const y=-n*stairH,angle=vaultAngle(n)
  make('archiveLanding'+n,()=>{
   B(0,-.115,-4.95,6.241,.23,4.14,'stairFloor')
-  if(n===8)B(0,-.128,1.954,6.3,.242,9.679,'rough')
+  if(n===vaultFlights)B(0,-.128,1.954,6.3,.242,9.679,'rough')
   use('landingRail',0,0,0)
   if(n===0){
    B(-.957,2.018,-6.989,4.413,4.277,.18,'archiveWall')
@@ -1611,7 +1673,7 @@ for(let n=0;n<=8;n++){
    if(n)B(sign*1.51,.551,-6.856,3.01,1.102,.06,n>=6?'archiveTileB':'archiveTile')
    if(n)B(sign*1.51,1.12,-6.82,3.01,.044,.094,'wellSteel')
    // Enamel number panels face both directions of travel.
-   if(n===0&&sign===1||n===8||n===7&&sign===1)continue
+   if(n===0&&sign===1||n===vaultFlights||n===7&&sign===1)continue
    const x=n===7?0:sign*2.305
    if(n===7){V(x,2.504,-6.079,.716,.797,'vaultSign7');continue}
    B(x,1.812,-6.774,1.042,1.148,.128,'iron')
@@ -1620,7 +1682,7 @@ for(let n=0;n<=8;n++){
    B(x,2.402,-6.656,.828,.023,.097,n>6?'redTube':'dustLamp')
    shade(x,-6.738,1.721,.62,.007,'soft')
   }
-  if(n!==8)use('vaultLight',0,2.917,-6.654)
+  if(n!==vaultFlights)use('vaultLight',0,2.917,-6.654)
   for(let j=0;j<2;j++){
    const t=3.27+j*.149
    R([-3.11,t,-6.724],[3.11,t,-6.724],.042,j?'wellSteel':'agedPaint',6)
@@ -1682,11 +1744,49 @@ for(let n=0;n<=8;n++){
    for(let j of [-1,1]){V(j*1.183,1.47,-6.766,1.22,2.694,'seep');use('hydrant',j*1.087,0,-6.38)}
    flat(0,.021,-4.901,5.96,3.775,'waterMark')
   }
-  if(n===7||n===8){
+  // The last four bays are the closed part of the archive.
+  if(n===8){
+   use('accessDoor',.03,0,-6.66)
+   for(let j of [-1,1]){
+    use('hydrant',j*1.14,0,-6.34)
+    for(let k=0;k<4;k++)R([.66*j+k*.19*j,.09,-6.14],[.66*j+k*.19*j,3.18,-6.14],.055,k===0?'agedPaint':'iron',8)
+   }
+   B(0,1.15,-6.452,1.64,.161,.049,'agedPaint')
+   for(let k=-4;k<=4;k++)B(k*.166,1.151,-6.422,.067,.14,.017,'brass')
+  }
+  if(n===9){
+   // A book return halfway out of the wall, loose index cards on the tile.
+   B(0,1.32,-6.65,3.31,2.59,.334,'wellSteel')
+   for(let row=0;row<8;row++)for(let col=0;col<6;col++){
+    let x=.533*(col-2.5),y=.184+.31*row,z=-6.481+((row===4&&col===3)?.336:0)
+    B(x,y,z-.214,.516,.294,.45,'oak')
+    B(x,y+.04,z+.018,.17,.068,.017,'brass')
+    B(x,y+.044,z+.03,.14,.049,.013,'pap')
+    B(x,y-.049,z+.063,.159,.029,.085,'iron')
+   }
+   for(let k=0;k<11;k++)A(.97*Math.cos(k*11),.008+k*.001,-5.63+.63*Math.sin(k*2),k*.9,()=>flat(0,0,0,.203,.148,'pap'))
+  }
+  if(n===10){
+   frame(0,1.6,-6.32,3.32,2.94,.103,.19,'wellSteel')
+   B(0,1.56,-6.655,3.26,2.98,.056,'obsidian')
+   for(let k=-7;k<=7;k++)B(k*.21,1.57,-6.282,.028,2.92,.045,'wellBolt')
+   for(let y of [.73,2.17])B(0,y,-6.25,3.22,.058,.045,'iron')
+   use('bench',.32,0,-5.68)
+   use('clock',0,2.54,-6.201)
+  }
+  if(n===11){
+   use('accessDoor',0,0,-6.49)
+   for(let i=0;i<3;i++)V(0,.546+.652*i,-6.369,1.059,.41,'stackHush')
+   for(let j of [-1,1]){
+    use('chair',j*.945,0,-5.86,-j*.59)
+    V(j*1.12,1.828,-6.706,.67,1.015,'examSheet')
+   }
+  }
+  if(n===7||n===vaultFlights){
    for(let k=-1;k<=1;k++){
-    if(n===8&&k<1)continue
+    if(n===vaultFlights&&k<1)continue
     use('vaultRack',k*1.66,0,-6.521)
-    if(n===8)use('shelfStock',k*1.66,0,-6.521)
+    if(n===vaultFlights)use('shelfStock',k*1.66,0,-6.521)
    }
   }
  },0,y,0,angle,{storey:n})
@@ -3166,7 +3266,7 @@ const cassette=make('archiveTape',()=>{
   for(let j of [-1,1])R([s*.198,j*.092,.035],[s*.198,j*.092,.04],.007,'brass',7)
  }
  V(0,-.069,.031,.346,.081,'cassetteLabel')
-},1.659,-8*stairH+.977,5.549,pi,{pitchX:-.32,storey:8})
+},1.659,-wellDepth+.977,5.549,pi,{pitchX:-.32,storey:vaultFlights})
 geo('tiredReader',()=>{
  const wool='#853423',hem='#b0533f'
  for(const s of [-1,1]){
@@ -3314,7 +3414,7 @@ make('lastScreen',()=>{
  B(.281,.851,.535,.46,.026,.213,'iron')
  shade(0,.176,2.82,1.837)
 
-},1.94,-8*stairH,6.185,pi,{storey:8})
+},1.94,-wellDepth,6.185,pi,{storey:vaultFlights})
 // The live and recorded lenses film separate figures. Neither is drawn
 // over the player's own first-person view.
 const archivePlayer=makeWalker(),recordedPlayer=makeWalker(),climber=makeWalker()
@@ -3325,8 +3425,6 @@ const filmCameras=[archivePlayer,recordedPlayer].map((a,j)=>{
 })
 const lastPassenger=makeWalker()
 for(const o of lastPassenger.all)o.lens='live'
-const belowRail=putObj('body2')
-const belowFace=putObj('readerFace')
 geo('puddleStudent',()=>{use('body0',0,0,0);use('head0',0,1.613,0);use('archiveCamera',.078,1.302,.275)})
 const puddlePair=[-1,1].map((s,i)=>copyAt(i?'visitor':'puddleStudent',6,s*.469,.019,-5.948,.062,{onlyMirror:true}))
 // A set of wet soles passes the threshold. The person casting them can
@@ -3348,6 +3446,96 @@ const wetSoles=Array.from({length:5},(_,i)=>putObj('traceOfFeet',-1.501+.11*(i%2
 
 // Keep the following scenes on their existing procedural texture sequence.
 seed=4005804748
+
+// A single occupant lives between the flights. The same joints are filmed from
+// the stairs and the overhead camera, so the two views share both time and height.
+zone=2
+MAT.vellum=['plaster','e0d9bb',26,.26]
+MAT.threadRed=['plain','c3291e',27]
+MAT.chalkSkin=['grain','d6d3c7',26,.19]
+geo('keeperMantle',()=>{
+ shape([[-.78,.123,.113,0,-.14],[-.384,.198,.141,0,-.065],[.016,.237,.221],[.189,.352,.194],[.305,.175,.141]],'soaked',18)
+ for(let s of [-1,1])for(let i=0;i<7;i++){
+  let a=[s*(.129+.031*i),.17,.19-.038*i],b=[s*(.139+.022*i),-.437,-.018+.103*Math.sin(i)]
+  R(a,b,.071,'blackhair',7,.039)
+  R(b,[b[0]+s*.087*Math.cos(i),-1.03-.24*Math.cos(i*2),-.338],.041,'blackhair',6,.003)
+ }
+ for(let i=-3;i<4;i++)R([i*.062,.204,.126],[i*.033,-.71,-.04],.036,'soaked',6,.009)
+ R([-.178,.262,.074],[.205,.133,.154],.051,'threadRed',8)
+ R([.205,.133,.154],[-.012,-.368,.166],.035,'threadRed',7,.006)
+})
+geo('keeperFace',()=>{
+ ball(0,.013,0,.25,.265,.242,'blackhair',20,14)
+ ball(0,-.023,.074,.192,.251,.203,'vellum',23,15)
+ for(let i=-5;i<=5;i++){
+  const x=i*.026
+  R([x*.57,.214,.099],[x+.033,.119,.219-.004*Math.abs(i)],.044,'blackhair',7,.019)
+  R([x+.033,.12,.219-.004*Math.abs(i)],[x+.01,.041-.026*Math.cos(i*1.66)-.031*Math.max(0,i),.292-.005*Math.abs(i)],.021,'blackhair',7,.003)
+ }
+ for(let s of [-1,1]){
+  ball(.074*s,.009,.253,.056,.031,.019,'hollow',16,11)
+  R([.018*s,.043,.269],[.127*s,.067,.23],.012,'blackhair',7,.006)
+  ball(.079*s,.007,.277,.008,.008,.005,'eyemilk',12,8)
+  R([s*.092,-.002,.264],[s*.105,-.156,.196],.009,'threadRed',7,.003)
+  for(let i=0;i<10;i++){
+   let x=s*(.103+.015*i),y=-.131+.032*Math.cos(4*i)
+   let a=[s*.09,.232,.027],b=[x,.116,.235-i*.018],d=[x+s*.031,y,.214-i*.028]
+   R(a,b,.057,'blackhair',7,.039);R(b,d,.042,'blackhair',7,.033)
+   R(d,[x+s*.049,-.542-.218*Math.cos(i*1.82),-.094-i*.022],.034,'blackhair',7,.004)
+  }
+ }
+ ball(.005,-.119,.239,.032,.09,.024,'hollow',15,9)
+ for(let s of [-1,1]){
+  R([.021*s,-.071,.269],[.061*s,-.148,.24],.009,'bruise',6,.002)
+  R([.087*s,.008,.272],[.112*s,-.097,.221],.012,'threadRed',6,.004)
+  R([.125*s,.055,.205],[.174*s,-.142,.188],.026,'blackhair',6,.016)
+ }
+ for(let j=-1;j<=1;j+=2)R([.02*j,-.084,.257],[.08*j,-.149,.223],.009,'bruise',5,.002)
+ for(let i=-2;i<3;i++)B(i*.010,-.062,.266,.008,.022,.006,'vellum')
+ for(let i=-4;i<=4;i++)R([i*.019,.203,.125],[i*.036-.032,.073+.034*Math.cos(i*2),.27-.014*Math.abs(i)],.025,'blackhair',7,.009)
+})
+geo('keeperLimb',()=>R([0,0,0],[0,0,1],.134,'soaked',9,.086))
+geo('keeperBone',()=>R([0,0,0],[0,0,1],.085,'chalkSkin',9,.047))
+geo('keeperPalm',()=>{
+ ball(0,.02,0,.073,.101,.047,'vellum')
+ for(let i=-2;i<=2;i++){
+  let knuckle=[i*.039,.206-.022*Math.abs(i),.034]
+  R([i*.029,.055,0],knuckle,.017,'vellum',6,.011)
+  R(knuckle,[i*.039,.243-.034*Math.abs(i),.105],.012,'vellum',6,.004)
+ }
+})
+const shaftKeeper={
+ body:putObj('keeperMantle'),face:putObj('keeperFace'),
+ arms:Array.from({length:4},(_,i)=>({s:i%2?1:-1,pair:i>>1,
+  sleeve:putObj('keeperLimb'),wrist:putObj('keeperBone'),hand:putObj('keeperPalm')}))
+}
+const wellPieces=[shaftKeeper.body,shaftKeeper.face,...shaftKeeper.arms.flatMap(a=>[a.sleeve,a.wrist,a.hand])]
+for(const o of wellPieces)o.well=true
+
+// These shapes only occupy the path during a power cut. The gallery behind
+// the door and the figures on the steps use different instances.
+geo('suspendedReader',()=>{
+ shape([[.115,.068,.075],[.219,.261,.146],[.534,.18,.149],[1.05,.304,.205],[1.42,.097,.089]],'soaked',13)
+ for(let s of [-1,1]){
+  R([s*.19,.244,.011],[s*.277,-.098,.029],.072,'soaked',9,.052)
+  R([s*.277,-.098,.029],[s*.285,-.546,.075],.045,'chalkSkin',9,.028)
+  for(let k=-2;k<=2;k++)R([s*.282,-.516,.076],[s*.301+k*.024,-.725+.021*Math.abs(k),.162],.014,'vellum',6,.006)
+ }
+})
+geo('loosePage',()=>{
+ B(0,0,.001,.284,.377,.016,'vellum')
+ for(let s of [-1,1]){
+  ball(s*.061,.028,.012,.036,.015,.008,'hollow',9,6)
+  R([s*.071,.018,.013],[s*.064,-.117,.014],.005,'threadRed',5,.001)
+ }
+ for(let i=0;i<4;i++)B(0,.089+.022*i,.011,.208,.006,.003,'#665c56')
+})
+const fallingReader=putObj('suspendedReader'),otherFace=putObj('readerFace')
+const crawlBody=putObj('nightGown0')
+const crawlArms=[-1,1].map(s=>({s,upper:putObj('keeperLimb'),lower:putObj('keeperBone'),hand:putObj('wraithClaw')}))
+const passingParts=[fallingReader,otherFace,crawlBody,...crawlArms.flatMap(a=>[a.upper,a.lower,a.hand])]
+const landingShade=makeWalker()
+for(const p of [...passingParts,...climber.all,...landingShade.all])p.specter=true
 
 // One jetty, two clocks. Reflection-only objects use the lake's mirrored camera.
 zone=0
@@ -3534,7 +3722,7 @@ function judgeLake(drop){
  if(frozen()||loc!==0||!takeClock.ready)return
  const early=task.lag<0
  const msg=drop?'已删除':'已保留'
- resolveRound(drop===early,drop===early?msg:early?'岸上还没动，水里已经动了。':'那一条，只是慢了半拍。')
+ resolveRound(drop===early,drop===early?msg:early?'倒影比岸上先动，你却保留了这段录像。':'倒影比岸上晚动，你误删了正常录像。')
 }
 
 // 416 from the top bunk. The sliding curtains, two rails and hands are all in world space.
@@ -3731,7 +3919,7 @@ uniform vec3 cam,dir,accent; uniform vec2 cropOrigin;
 uniform float flip,time,power,brightness,season,unreal,cloudTex;
 uniform int scene; uniform sampler2D monitor; uniform float screenLens, lampLevel;
 uniform vec2 beam;
-uniform float mood,wellPlane;
+uniform float mood,wellPlane,wellRole;
 uniform vec3 stacksInfo;
 uniform vec3 lakeAction;
 uniform vec4 railPulse;
@@ -4022,7 +4210,7 @@ void main(){
  }
  if(lib){
   // Fixtures follow the two alternating flights and their landing heights.
-  float below=smoothstep(5.1,24.,-y);
+  float below=smoothstep(6.1,34.,-y);
   float damp=smoothstep(10.,23.,-y);
   float nearEnd=smoothstep(1.85,4.52,abs(z));
   float lampY=y-grid(y-2.8-(z>0.?0.:3.06),6.12);
@@ -4042,13 +4230,13 @@ void main(){
   float stain=noiseAt(vec2((x+z)*.41,y*.16),2.6);
   if(abs(n.y)<.25&&abs(x)>2.95)light*=.41+stain*.93;
   if(abs(x)>2.86||abs(z)>6.51)light*=.86;
-  float archiveRed=smoothstep(16.2,22.42,-y);
+  float archiveRed=smoothstep(25.2,35.22,-y);
   light*=mix(vec3(.91,.931,.973),vec3(.941,.472,.436),archiveRed);
-  light+=vec3(.256,.041,.012)*fall((y+22.4)*.79);
+  light+=vec3(.256,.041,.012)*fall((y+34.64)*.79);
   light+=vec3(.302,.151,.037)*fall((y+7.7)*3.1)*fall((z+5.72)*2.2);
   if(stacksInfo.y>.5)light*=vec3(.821,.941,1.063);
   if(signZ>0.&&y< -13.4&&y> -19.5)light*=vec3(.691,.896,1.13);
-  if(y< -21.5)light+=vec3(.294,.769,1.)*dotlamp(vec3(1.858,-23.092,5.258),n,1.18);
+  if(y< -33.7)light+=vec3(.294,.769,1.)*dotlamp(vec3(1.858,-35.332,5.258),n,1.18);
   if(y>0.&&z>6.44)light+=vec3(.66,.83,.774)*dotlamp(vec3(-1.94,2.48,7.976),n,1.41);
   light+=vec3(.543,.376,.187)*dotlamp(vec3(-1.27,1.889,4.089),n,1.003);
   // Local ambient occlusion at the wall, along the slab, and under the rail.
@@ -4151,13 +4339,39 @@ float fog=1.-exp(-(lake?.0044:gate?.008:room?.016:lib?.025:.021)*dist);
  if(lake||gate)fog+=.132*(1.-smoothstep(.0,3.2,y))*smoothstep(8.,32.,dist);
  color=mix(color,air,sat(fog)*.91);
  if(lib){
-  float depth=smoothstep(1.,24.,-y);
+  float depth=smoothstep(1.,35.,-y);
   if(K==1.)color=mix(vec3(.792,1.06,.981),vec3(1.155,.459,.174),depth);
+  // An emergency light sweeps each landing in sequence, even on mute.
   float visibility=stacksInfo.x;
+  float alarm=mood*(stacksInfo.z<.5?1.:0.);
+  if(alarm>.001){
+   float ray=.5+.5*cos(time*3.91+.83*y+z*.46+x*.61);
+   float sweep=ray*ray*ray;
+   vec3 bulb=vec3(1.08,.079,.027)*(.311+.72*sweep)*(.075+base*.74);
+   vec3 red=color*vec3(.882,.389,.342)+bulb;
+   if(K==1.||K==7.)red=vec3(1.31,.229,.09);
+   if(K==13.||K==11.)red=mix(red,color,.58);
+   color=mix(color,red,alarm);
+  }
   vec3 moon=vec3(.017,.032,.045)+vec3(.122,.223,.286)*base*fall(dist*.283);
   moon+=vec3(.014,.033,.044)*fall((abs(x)-1.03)*.92);
   if(K==11.||K==7.)moon+=color*.246;
   if(K==13.)moon+=color*.098;
+  if(wellRole>.5){
+   float facing=.36+.64*abs(dot(V,n));
+   vec3 spillLight=mix(vec3(.61,.79,.93),vec3(1.,.535,.436),alarm*.64);
+   moon=vec3(.008,.009,.015)+spillLight*(base*(.24+.52*facing)+.028*pow(1.-facing,2.));
+   if(K==11.||K==27.)moon=base*1.28;
+   if(K==0.&&base.r>.48&&base.r>base.g*1.54)moon*=.68;
+   if(K==13.)moon=base*.73;
+   if(wellRole>1.5){
+    color+=vec3(.052,.055,.069)*facing;
+    if(K==26.)color=mix(color,base*(.198+.618*facing),.57);
+    if(K==27.)color=base*1.28;
+    if(K==13.)color=base*.67;
+    if(K==11.)color=base*1.16;
+   }
+  }
   color=mix(moon,color,visibility);
   color*=.96-.143*smoothstep(2.9,9.,dist);
   if(stacksInfo.z<.5)color*=1.-.51*dot(screen,screen);
@@ -4259,7 +4473,7 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  f1('unlisted',k===5&&task.floor===404?1:0);
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
- gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',mood);f1('wellPlane',k===2?-6*stairH+.021:0)
+ gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',k===2?cart.sweep:mood);f1('wellPlane',k===2?-6*stairH+.021:0)
  f3('stacksInfo',[k===2?cart.fade:1,k===2&&cart.up?1:0,0])
  gl.uniform4f(idU('crossing'),k===6&&river.shadow?river.shadow.pass:0,k===6?river.from:1,k===6?river.course:0,k===6?river.distance:0)
  f1('boatX',k===6?river.x:0)
@@ -4271,7 +4485,8 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  gl.uniform2f(idU('cropOrigin'),0,0)
  function pass(b,crop=null,lens=''){
  const inWell=k===2,mirrorPass=b&&lens!=='tv'
- const h=inWell?(lens?0:stairsAt(cart.s).h):0
+ const h=inWell?(lens==='shaft'?cart.s*wellDepth/vaultEnd/stairH:lens?0:stairsAt(cart.s).h):0
+ let lit=-1
  f1('flip',mirrorPass?-1:1);gl.bindFramebuffer(gl.FRAMEBUFFER,b?fb:null);gl.bindTexture(tt,b?null:tex)
  let [ox,oy,w,H]=crop||[0,0,cv.width>>b,cv.height>>b]
  gl.viewport(ox,oy,w,H);gl.uniform2f(idU('res'),w,H);gl.uniform2f(idU('cropOrigin'),ox,oy)
@@ -4284,9 +4499,14 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  if(item.hidden||(!crop&&item.rearOnly)||(b&&item.noMirror)||(!odd&&item.odd)||(odd&&item.plain)||(!b&&item.onlyMirror))continue
  if(inWell){
    if(item.lens&&item.lens!==lens||lens&&item===wanderingLens)continue
-   if(item.storey!=null&&Math.abs(item.storey-h)>(!lens&&cart.lean>.02?10:2.46))continue
+   if(lens&&item.specter||lens&&lens!=='shaft'&&item.well)continue
+   if(item.storey!=null&&Math.abs(item.storey-h)>(!lens&&cart.overlook>.02?4.5:2.46))continue
   }
  let {v,no,ng,nh}=buffers[item.key];if(j===1&&!ng||j===2&&!nh||!j&&!no)continue
+ if(inWell){
+  const role=item.well?2:item.specter?1:0
+  if(role!==lit){lit=role;f1('wellRole',role)}
+ }
  gl.bindVertexArray(v);f1('stretch',item.scale||1);f1('pitchX',item.pitchX||0);f1('roll',item.roll||0);gl.uniform4f(idU('obj'),...item.pos,item.angle||0);gl.drawArrays(gl.TRIANGLES,j===1?no:j===2?no+ng:0,j===1?ng:j===2?nh:no)
  }}
  gl.disable(gl.BLEND);gl.depthMask(true)}
@@ -4296,7 +4516,7 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
   // B6 reflects in its own pool. Near 416 reuse the offscreen buffer for
   // moving footage on the CRT. Neither extra lens can film its own output.
   const feed=$('vaultLive')
-  feed.hidden=!cart.placed||!!finishState||reviewing||cinema||(!cart.up&&cart.s>8.7)
+  feed.hidden=cart.state==='caught'||!cart.placed||!!finishState||reviewing||cinema||(!cart.up&&cart.s>8.7)
   function extraView(shot,lens,aspect,type){
    const right=norm(cross(shot.dir,[0,1,0]))
    f3('cam',shot.eye);f3('rgt',right);f3('dir',shot.dir);f3('up',cross(right,shot.dir))
@@ -4316,8 +4536,8 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
    const rect=[Math.round(box.x*sx),Math.round(cv.height-box.bottom*sy),Math.round(box.width*sx),Math.round(box.height*sy)]
    if(rect[2]&&rect[3]){
     gl.enable(gl.SCISSOR_TEST);gl.scissor(...rect)
-    extraView(cart.live,1.47,rect[2]/rect[3],1)
-    pass(0,rect,'live')
+    extraView(cart.live,cart.shaftView?2.71:1.47,rect[2]/rect[3],cart.shaftView?3:1)
+    pass(0,rect,cart.shaftView?'shaft':'live')
     gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height)
    }
   }
@@ -4504,19 +4724,37 @@ const nightRules=[
  '不要吵醒他',
  '灯笼看得见脚步。',
  '黑影过船底，停桨，停鼓。',
- '见异折返，无异直行。',
+ '有异常就掉头，没异常就直走。',
  '有人问校名，别说自己的。',
  '一根红绳，只认一只手。'
 ]
 const notes=[
  '我还没举起摄影机。',
  '黑影走了，船往哪边倒，就往反方向压。校名可以借。',
- '灯灭的时候，我多走了一级台阶。他也多走了一级。',
+ '我停下来，井里那四只手也停了。',
  '等人跨过那道缝。按钮上没有四〇四。',
  '一间教室两扇门。那姑娘每天都从对面走来。',
  '黄灯我就松手了。它还数了半步。',
  '没戴红绳，或者伸出两只手，就把帘子拉上。'
 ]
+// The short field instructions belong to the current take. The handwritten
+// note and the unlabelled ten rules on the sheet remain separate.
+const fieldNotes=[
+ '倒影先动就删除，晚动就保留。',
+ '黑影过船底时收桨、停鼓。船往哪边倒，就往反方向压。',
+ '下楼取带，拿到后跑回电梯。\n灯灭就停，灯亮再走。',
+ '让真人先进来，在伪人进门前按一次关门。',
+ '有异常就掉头走，没异常就往前走。\n判断正确，往回走也能进入下一段。\n连过 8 段才能出去，走错就回入口。',
+ '灯灭时前进，红灯亮起前停下。',
+ '一只手戴红绳，递东西。没红绳或有两只手，就拉帘。'
+]
+const runNote='左右避开桌椅，别让身后的人追上。'
+const wingClues={
+ swap:'103 教室的两扇门挂着不同的号码',last:'最后一块门牌写着 404',reverse:'教室门牌从 104 倒着排到了 101',all:'门牌全变成了 404',
+ first:'第一只钟的数字是反着排的',clock:'第二只钟的数字是反着排的',dial:'第三只钟上有两个 6',
+ turn:'经过的女生把头拧到了背后',float:'女生的双脚没有着地',back:'女生是倒着走过来的',
+ sign:'第一块安全出口的箭头朝下',exit:'第二块安全出口的箭头朝下',knock:'教室门里有人敲门',rain:'走廊尽头悬着一排红伞',chair:'走廊中间有两把椅子叠在一起'
+}
 const levels=notes.map((note,i)=>({title:['湖边素材','跟船','地下书库','下行','长镜头','返校','隔帘递物'][i],unit:['条','程','次','站','段','次','夜'][i],note}))
 const chooseOne=a=>a[Math.floor(Math.random()*a.length)]
 function shuffle(xs){
@@ -4669,8 +4907,26 @@ function enterRound(lobby=false){
  for(let d of doors){d.want=d.open=0;moveDoor(d,0)}
  home();setupHUD();acoustics(loc)
  if(loc===5)cue('drag',.25)
- if(loc===2)hear('小蕙　「B 机架在入口就好。」',4.3)
+
  tableau(elapsed);syncPanel();filmRecord();forcePaint=true
+}
+// Only the entrances get the longer two-way explanation. No repeated
+// popups between flights, stops or correct corridor decisions.
+function showBrief(){
+ const note=$('brief')
+ let msg=''
+ if(!finishState&&!task.run&&!task.lobby&&round===0){
+  if(loc===4){
+   if(wingState.miss&&(wingState.entry||age<3.22))msg=wingState.miss
+   else if(wingState.entry)msg=fieldNotes[level]
+  }else if(loc===2&&!cart.up&&cart.s<.54)msg=fieldNotes[level]
+  else if(loc===0&&age<3.2||loc===1&&roomState.phase==='entry'||
+      loc===3&&!gate.started||loc===5&&age<3.2||loc===6&&!river.rowing&&!river.distance)
+    msg=fieldNotes[level]
+ }
+ if(note.textContent!==msg)note.textContent=msg
+ note.classList.toggle('mistake',!!wingState.miss&&!!msg)
+ note.hidden=!msg
 }
 function panelButton(id,text,cls,act){
  let b=document.createElement('button');b.id=id;b.innerHTML=text;b.className=cls
@@ -4704,7 +4960,7 @@ function setupHUD(){
   holdElement(panelButton('walkOn','按住前进','major'),moveHold)
  }else if(loc===5){
   if(task.lobby){$('method').textContent='1 F';setInstruction('到站');return}
-  setInstruction('只接真人　·　按一次关门')
+  setInstruction('')
   panelButton('go','关门'+space,'major',shutCab)
  }else if(loc===2){
   vaultPanel()
@@ -4718,30 +4974,41 @@ function inspectAt(x,y){
  if(loc===2)touchVault(x,y)
 
 }
+function vaultRetry(){return loc===2&&cart.up&&failureRestart()===2}
+function retryText(){
+ if(failureRestart()!==level)return '回到思源湖'
+ if(vaultRetry())return '从拿带后重跑'
+ return task.run?'从白线重跑':loc===5?'重新发车':'本关重来'
+}
+function failureLabel(){
+ if(loc===2)return cart.state==='caught'?'被追上了':'熄灯时移动'
+ if(task.run)return '被追上了'
+ return [visits[level],loc===5?task.floor+' F':loc===0?'第 '+(round+1)+' 条素材':''].filter(Boolean).join('　·　')
+}
 function failureRestart(){return !practice&&data.hard?0:level}
 function resolveRound(good,note,admit=false){
  if(finishState||panelOpen())return
- releaseKeys();toast('');$('evidence').replaceChildren()
+ releaseKeys();toast('');$('evidence').replaceChildren();$('brief').hidden=true
  let end=round+1===deck.length&&(loc!==5||task.lobby)
  let duration=!good?Infinity:end&&!practice?3.18:loc===5&&!task.lobby?1.02:loc===4?1.53:end?1.42:1.05
  if(!good&&loc===5)home()
  $('meterBox').hidden=$('hands').hidden=$('alarmCue').hidden=true
  resetEffects();asideTime=0;jolt=0
  $('lakeTime').hidden=$('nightLine').hidden=$('clockRoom').hidden=true
- finishState={good,note,t:0,admit,end,delay:duration,shock:!good&&data.soft}
+ finishState={good,note,t:0,admit,end,delay:duration,shock:!good&&data.soft&&!(loc===2&&cart.state==='caught')}
  $('tilt').hidden=$('bottom').hidden=$('marker').hidden=$('doorTag').hidden=$('restore').hidden=$('steer').hidden=true
  $('volumesUI').hidden=true
  $('reply').className=good?'good':'wrong'
  $('reply').hidden=loc===5&&good&&!task.lobby
- $('stamp').textContent=good?(end?(practice?'单关通过':'第 '+pad2(level+1)+' 场　／　停机'):'已通过　'+(round+1)+' / '+deck.filter(q=>!q.run).length):loc===4?'又回到了白线前':'记录不符'
+ $('stamp').textContent=good?(end?(practice?'单关通过':'第 '+pad2(level+1)+' 场　／　停机'):'已通过　'+(round+1)+' / '+deck.filter(q=>!q.run).length):failureLabel()
  if(end&&good&&!practice)film.messages[level]=recorderLines[level]
  if(loc===0&&good&&!end)$('stamp').textContent='B 机　/　'+pad2(round+1)
  $('verdict').textContent=end&&good&&!practice?recorderLines[level]:note
- $('retry').textContent=failureRestart()!==level?'回到思源湖':loc===4?'从第一段重走':loc===5?'重新发车':'本关重来'
+ $('retry').textContent=retryText()
  $('retryRow').hidden=true
  if(task.run){$('rear').hidden=true;$('pressure').hidden=true}
  if(!good){
-  if(task.run){if(failureRestart()===4)$('retry').textContent='从白线重跑';$('stamp').textContent='脚步合在了一起'}
+
 
   if(loc===6)$('drumBeat').hidden=true
   startFright(finishState)
@@ -4771,7 +5038,9 @@ function retryChapter(){
   if(!f)rideCount=0
   else if(loc===5)rideCount-=aboard.length
  }
- if(task.run&&f===4)enterRound();else chapter(f)
+ if(vaultRetry()){
+  chapter(f);beginAscent();tableau(elapsed);syncPanel()
+ }else if(task.run&&f===4)enterRound();else chapter(f)
 }
 
 
@@ -4784,6 +5053,8 @@ function showRules(plain){
   li.append(num,document.createTextNode(line))
   sheet.appendChild(li)
  })
+ $('fieldNote').hidden=plain
+ $('fieldNote').textContent=plain?'':task.run?runNote:fieldNotes[level]
  ink.hidden=plain
  ink.textContent=plain?'':task.run?'小蕙说后面没人。她在看前置镜头。':levels[level].note
  $('manual').scrollTop=0
@@ -4854,7 +5125,7 @@ function leavePractice(){
 }
 function syncPanel(){
  if(cinema||won)return
- drawEvents()
+ drawEvents();showBrief()
  let live=!frozen()
  if(!finishState){
   if(loc===5)showCab()
@@ -4882,7 +5153,10 @@ function tick(dt){
   let a=finishState;a.t+=dt
   if(a.threshold){
    if(a.t>=a.delay){
-    if(!a.good){if(!practice)attempts++;chapter(4)}
+    if(!a.good){
+     if(!practice)attempts++
+     chapter(4);wingState.miss=a.note;showBrief()
+    }
     else{round++;enterRound()}
     return
    }
@@ -4956,7 +5230,7 @@ function crossGate(dt){
  if(gate.phase>=gate.limit)gatePhase(({go:'warn',warn:'stop',stop:'go'})[gate.signal])
  if(!go)return
  if(gate.signal==='stop'){
-  if(gate.phase>.14)resolveRound(false,'灯笼亮了。石阶上多出半个脚印。')
+  if(gate.phase>.14)resolveRound(false,'红灯亮了，你还在往前走。')
   return
  }
  let d=3.845*dt;gate.meters+=d;steps(d)
@@ -5123,7 +5397,7 @@ function typeDigit(n){
 function decodeRoll(){
  if(!reviewing||!unlocking||typed.length!==route.length)return
  if(typed!==film.digits.join('')){
-  $('lockError').textContent='密码不符。场记和回放都还在。'
+  $('lockError').textContent='密码输错了。按拍摄顺序输入七张红签上的数字。'
   cue('latch',.38,0,.61);typed='';keyRead();return
  }
  data.clears++;saveData();startFilm()
@@ -5247,7 +5521,7 @@ function crossUnderHull(dt){
   q.pass=atGunwale+.056*ease(q.exposure/stopWindow)
   if(q.exposure>stopWindow){
    r.loss='under';r.reaction='paddle';r.lostSide=r.last
-   resolveRound(false,'收桨晚了。水下多了一支桨。')
+   resolveRound(false,'黑影靠近后你没及时收桨，惊动了它。')
   }
   return
  }
@@ -5290,7 +5564,7 @@ function rightBoat(dt,wheel){
  r.x+=dt*.25*r.balance
  if(drift>=1){
   r.reaction='capsize';r.loss='capsize'
-  resolveRound(false,s>0?'右舷进水了。船往右倒，向左压。':'左舷进水了。船往左倒，向右压。')
+  resolveRound(false,s>0?'船向右倾斜，你没及时向左压，翻船了。':'船向左倾斜，你没及时向右压，翻船了。')
  }
 }
 function showWake(){
@@ -5401,7 +5675,7 @@ function answerBoat(i){
  $('bridgeCall').classList.remove('asking')
  if(i!==2){
   river.loss='name';river.reaction=i===0?'crew':'bridge'
-  resolveRound(false,i===0?'“谁让你说实话的？”':'“那你住几号楼？”')
+  resolveRound(false,i===0?'你报了交大的真名，整船人都回头了。':'你冒充华师大学生，桥上的人认出了你。')
   return
  }
  $('speaker').textContent='全船齐喊'
@@ -5425,7 +5699,7 @@ function rowRiver(dt){
   r.x+=dt*r.speed*Math.sin(r.course)*2.17
   const bow=r.x+6.02*Math.sin(r.course)
   if(Math.abs(bow)>6.92||Math.abs(r.x)>6.51){
-   r.loss='bank';resolveRound(false,'船搁浅了。');return
+   r.loss='bank';resolveRound(false,'船偏得太远，撞上了河岸。');return
   }
   if(!r.shadow&&r.distance>=r.pauses[0])startCrossing()
   if(r.shadow){
@@ -5440,7 +5714,7 @@ function rowRiver(dt){
   }
   if(!r.shadow&&r.distance>=riverLength-.104){
    if(Math.abs(bow)>2.12){
-    r.loss='pier';resolveRound(false,'船头撞上了桥墩。');return
+    r.loss='pier';resolveRound(false,'进桥洞时船头没对正，撞上了桥墩。');return
    }
    r.phase=-1;r.moored=age;r.speed=0
    r.atBridge={x:r.x,angle:r.course,z:r.distance}
@@ -5478,7 +5752,7 @@ function tapDrum(x,y){
   // Only a real drum hit during the pass under the boat can disturb it.
   const q=r.shadow
   if(q.shown&&!r.rowing&&q.pass>=.35&&q.pass<=.69){
-   r.loss='under';r.reaction='drum';resolveRound(false,'鼓槌自己动了。')
+   r.loss='under';r.reaction='drum';resolveRound(false,'黑影还在船底，你敲鼓惊动了它。')
   }
   return
  }
@@ -5630,7 +5904,7 @@ function driveRun(dt){
 
  let u=clamp((3.01-c.gap)/2.6,0,1)
  $('pressure').hidden=false;$('pressure').style.opacity=(.1+u*.9).toFixed(2)
- if(c.gap<=.57){resolveRound(false,'后面那双鞋，踩上了你的鞋跟。');return}
+ if(c.gap<=.57){resolveRound(false,'你被桌椅挡住，身后的人追上了你。');return}
  if(c.meters>35.111){resolveRound(true,'你推开了那扇门。')}
 }
 function trackActors(){
@@ -5771,7 +6045,7 @@ function quietRoom(){
 function railPanel(){
  panelButton('offer','','major',()=>returnAction(true))
  panelButton('closeFold','','',()=>returnAction(false))
- setInstruction('小蕙的台灯还亮着。')
+ setInstruction('')
 }
 function nextRoomStage(stage){
  roomState.phase=stage
@@ -5831,7 +6105,7 @@ function nightRoom(dt){
   }
   if(t>(q.give?1.76:1.37)){
    if(!q.valid){
-    resolveRound(false,!q.give?'刚才只有一只手，腕上系着红绳。':q.kind==='twin'?'小蕙一个人，怎么从两边接？':'接走东西的手，腕上没有红绳。');return
+    resolveRound(false,!q.give?'你拉上了床帘，挡住了小蕙戴红绳的手。':q.kind==='twin'?'两只手同时伸进来，你把东西递了出去。':'你把东西递给了没戴红绳的手。');return
    }
    if(q.give)q.count++
    q.at++
@@ -5860,7 +6134,7 @@ function showRail(){
  if(no.textContent!==skip)no.textContent=skip
  if(!entry&&q.inBed){
   $('method').textContent='归还　'+q.count+' / 3'
-  setInstruction('一只手，一根红绳。')
+  setInstruction('')
  }
  const msg=$('nightLine')
  msg.hidden=!q.inBed||q.phase==='after'||q.phase==='climb'
@@ -5943,11 +6217,12 @@ function onCab(dt){
   if(remain>0&&c.closedAt==null)continue
   const normal=g.kind==='ok',through=c.open>.34
   if(normal&&!through){
-   c.failed=g;resolveRound(false,'关在外面的，是个活人。');return
+   c.failed=g;resolveRound(false,'关门太早，真人还没进电梯。');return
   }
   if(!normal&&through){
    c.failed=g;g.outcome='intruder'
-   resolveRound(false,task.floor===404?'门缝上沿，垂下来一绺头发。':intruders[g.kind],true);return
+   const tell=task.floor===404?'它是从天花板上爬进来的。':intruders[g.kind]
+   resolveRound(false,(c.button?'关门晚了，':'你没关门，')+'伪人进来了。'+tell,true);return
   }
   if(normal){
    g.outcome='in';g.seat=aboard.length
@@ -5980,7 +6255,9 @@ function exitWing(back){
  if(frozen()||task.run||wingState.entry)return
  let correct=back===(task.faults.length>0)
  // Travel through the chosen end. The corridor itself is the verdict.
- resolveRound(correct,'')
+ const why=correct?'':back?'第 '+(round+1)+' 段没有异常，你却掉了头。\n已回到入口。':
+  '第 '+(round+1)+' 段，'+wingClues[task.faults[0]]+'。\n你没有掉头，已回到入口。'
+ resolveRound(correct,why)
  let f=finishState
  f.threshold=true;f.back=back;f.delay=correct?.59:data.soft?1.22:.87
  $('reply').hidden=true
@@ -6013,38 +6290,39 @@ function focusAhead(){
 // Signed distance along one stairwell. Walking back samples the same path in
 // reverse, including the two landings on either side of every flight.
 function stairsAt(distance){
- const s=clamp(distance,0,vaultEnd),n=clamp(Math.floor((s-stairStart)/stairSpan),0,7)
+ const s=clamp(distance,0,vaultEnd),n=clamp(Math.floor((s-stairStart)/stairSpan),0,vaultFlights-1)
  const d=s-stairEdge(n),side=n%2?-1:1
- const h=n+clamp(d/(2*stairZ),0,1),u=n===7?0:Math.max(0,(d-2*stairZ)/stairR)
- const x=-side*stairR*Math.cos(u),z=side*(stairZ-Math.min(d,n===7?vaultEnd:2*stairZ)-stairR*Math.sin(u))
+ const h=n+clamp(d/(2*stairZ),0,1),u=n===vaultFlights-1?0:Math.max(0,(d-2*stairZ)/stairR)
+ const x=-side*stairR*Math.cos(u),z=side*(stairZ-Math.min(d,n===vaultFlights-1?vaultEnd:2*stairZ)-stairR*Math.sin(u))
  const yaw=n*pi+u
  return {x,y:-stairH*h,z,yaw,h,n,u,s}
 }
+// One encounter per band. Each deck is shuffled without replacement, including
+// the direction from which the figure passes. A late warning never spans a turn.
 function vaultOutages(up){
- const flights=up?[6,chooseOne([3,4]),chooseOne([1,2])]:[1,chooseOne([2,3]),chooseOne([5,6])]
- return flights.map((n,i)=>({
-  at:stairEdge(n)+(up?5.73:.38)+(Math.random()-.5)*1.14,
-  warning:(i===0?1.63:1.34)+Math.random()*.23,
-  duration:2.32+Math.random()*.75,
-  guest:up?[1,2,chooseOne([0,1])][i]:[0,1,2][i]
- }))
+ const bands=up?[[9,10],[7,8],[5,6],[3,4],[1,2]]:[[1,2],[3,4],[5,6,7],[8,9]]
+ const cast=shuffle(up?['crawl','ceiling','lunge','double','tilt','side']:['pass','page','back','float','book'])
+ return bands.map((band,i)=>{
+  const n=chooseOne(band)
+  return {n,at:stairEdge(n)+(up?5.63:.14)+(Math.random()-.5)*.42,
+   warning:(i===0?1.55:1.32)+Math.random()*.24,
+   duration:(up?2.16:2.39)+Math.random()*.51,guest:cast[i],side:chooseOne([-1,1])}
+ })
+}
+function landingCast(up){
+ const choices=up?[[2,3],[7,8],[10,11]]:[[2,4],[8,9]]
+ return choices.map((pair,i)=>({n:chooseOne(pair),kind:up?['neck','turn','arms'][i]:['back','blank'][i]}))
 }
 function newVault(){
  return {s:0,state:'down',up:false,moving:false,walk:0,fade:1,queue:vaultOutages(false),event:null,
-  pan:0,tilt:0,lean:0,looking:false,glances:0,at:0,phase:0,
-  timeOnTape:0,live:null,crt:null,tapeOut:false,open:0,placed:false}
+  pan:0,tilt:0,phase:0,landings:landingCast(false),timeOnTape:0,live:null,crt:null,tapeOut:false,
+  open:0,placed:false,hunt:null,sweep:0,overlook:0}
 }
 const vaultHeld=()=>pressing()||keys.has('KeyW')||keys.has('ArrowUp')
 const onStairs=()=>cart.state==='up'||cart.state==='down'
 function vaultCenter(){
- cart.pan=cart.tilt=0;cart.looking=false;dragPoint=null;zoom=false
+ cart.pan=cart.tilt=0;dragPoint=null;zoom=false
  cv.classList.remove('dragging');$('restore').hidden=true
-}
-function peerDown(){
- if(frozen()||!onStairs())return
- const on=!cart.looking
- vaultCenter();cart.looking=on
- if(on){cart.counted=false;cue('linen',.155,-.38)}
 }
 function stageVault(name){
  const c=cart
@@ -6062,48 +6340,55 @@ function collectTape(){
   stageVault('close');cue('switch',.32)
  }
 }
+function beginAscent(){
+ const c=cart
+ // A key pressed during the turn is an intentional early start. Do not
+ // discard it and then wait for a key-repeat that the controls ignore.
+ if(c.state==='turn'){c.state='up';c.phase=0;vaultCenter()}
+ else stageVault('up')
+ c.s=vaultEnd;c.up=c.placed=c.tapeOut=true;c.queue=vaultOutages(true);c.landings=landingCast(true)
+ c.sweep=1;c.fade=1;c.event=null;c.timeOnTape=4.88
+ c.hunt={travel:-11.2,gap:11.2,wait:1.54,beat:0,foot:0,wave:0}
+ cue('alarm',.22,.51,.75);vaultView()
+}
 function touchVault(x,y){
  if(cart.state!=='tape')return
  const spot=aim(cassette.pos)
  if(spot&&Math.abs(x-spot[0])<Math.max(31,spot[2]*.31)&&Math.abs(y-spot[1])<Math.max(29,spot[2]*.227))collectTape()
 }
 function vaultPanel(){
- panelButton('lookWell','探身','',peerDown)
  holdElement(panelButton('go','按住下楼','major'),down=>{
   if(down&&!onStairs()){collectTape();return}
   moveHold(down)
  })
- // Native keyboard activation for a focused action button.
  $('go').onclick=e=>{if(!e.detail)collectTape()}
 }
 function showVault(){
  const c=cart,m=touchMode(),walk=onStairs(),take=c.state==='tape',door=c.state==='door'
- const button=$('go'),look=$('lookWell'),q=c.event
+ const button=$('go'),q=c.event
  const different=(el,s)=>{if(el.textContent!==s)el.textContent=s}
  $('meterBox').hidden=true
  $('buttons').hidden=!(walk||take||door)
- look.hidden=!walk
- different(look,(c.looking?'收回':'探身')+(m?'':'　Q'))
- look.setAttribute('aria-pressed',String(c.looking))
  button.classList.toggle('on',walk&&vaultHeld())
- different(button,walk?(c.up?'按住上楼':'按住下楼'):(take?'拿走录像带':'关门')+(m?'':'　空格'))
- setInstruction(walk?(m?'按住行走　·　拖动环顾':'按住 W 行走　·　拖动环顾'):take?'上院　/　空镜':door?'8 F　·　2 号梯':'')
+ different(button,walk?(c.up?'按住往上跑':'按住下楼')+(m?'':'　W'):(take?'拿走录像带':'关门')+(m?'':'　空格'))
  const warning=$('vaultLight')
  warning.hidden=!q
  if(q){
   warning.classList.toggle('off',q.dark)
-  different(warning.querySelector('span'),q.dark?'灯灭了':'灯管闪烁')
+  different(warning.querySelector('span'),q.dark?'灯灭':'灯管闪烁')
  }
  const h=Math.ceil(stairsAt(c.s).h-.34)
- different($('method'),(c.up?'↑　':'↓　')+storeys[clamp(h,0,8)])
- $('vaultLive').classList.toggle('loose',c.up&&c.s<15)
+ different($('method'),(c.up?'↑　':'↓　')+storeys[clamp(h,0,vaultFlights)])
+ const feed=$('vaultLive')
+ feed.classList.toggle('loose',c.up&&c.s<15)
+ feed.classList.toggle('danger',!!c.shaftView&&c.hunt.gap<5.7)
+ different(feed.querySelector('b'),c.shaftView?'● B　楼梯井':'● B　LIVE')
 }
 function lampTick(dt){
  const c=cart
  let e=c.event
  if(!e&&c.queue.length&&(c.up?c.s<=c.queue[0].at:c.s>=c.queue[0].at)){
-  let next=c.queue.shift()
-  e=c.event={...next,t:0,dark:false,exposed:0}
+  e=c.event={...c.queue.shift(),t:0,dark:false,exposed:0}
   cue('switch',.33,-.44,.63)
  }
  if(!e)return
@@ -6117,15 +6402,53 @@ function lampTick(dt){
  e.black=e.t-e.warning
  if(e.black>=e.duration){
   c.event=null;c.fade=1;cue('switch',.37,.38)
+  // Time to notice that the light has returned, even with sound disabled.
+  if(c.hunt)c.hunt.wait=.82
   return
  }
- c.fade=.042+.3*ease((e.black-e.duration+.17)/.17)
+ c.fade=.045+.3*ease((e.black-e.duration+.17)/.17)
  if(e.black>.48&&e.black<e.duration-.15&&vaultHeld()){
   e.exposed+=dt
-  if(e.exposed>.18){resolveRound(false,'灯灭以后，楼梯上还有脚步。');return}
+  if(e.exposed>.18){resolveRound(false,'灯灭后你还在走，脚步声惊动了它。');return}
  }
- if(e.guest&&e.black>.61&&!e.passed){e.passed=true;cue('step',.21,.43,.79)}
- if(e.guest&&e.black>1.27&&!e.brushed){e.brushed=true;cue('linen',.28,-.66,.761)}
+ if(e.black>.42&&!e.passed){e.passed=true;cue(e.guest==='page'?'linen':'step',.26,e.side*.63,.79)}
+ if(e.black>1.24&&!e.brushed){e.brushed=true;cue(c.up?'drag':'linen',c.up?.34:.24,-e.side*.68,c.up?1.19:.86)}
+}
+// Measure the lead in metres of stairs, then project the pursuer's progress
+// vertically onto the well. A stop during the warning or blackout costs nothing.
+function closeGap(c,dt,speed){
+ const q=c.hunt
+ const covered=vaultEnd-c.s
+ if(c.event){
+  // Match the player's remaining strides while the lamps flicker. The lead
+  // neither grows nor shrinks, and both figures stop with the lights out.
+  q.travel=covered-q.gap
+  return
+ }
+ if(q.wait>0){
+  q.wait=Math.max(0,q.wait-dt)
+  if(!c.moving)return
+  q.wait=0
+ }
+ const pulse=.5+.5*Math.sin(covered*.27-.56)
+ const surge=.949+.165*pulse+.068*ease((covered-83)/39)
+ // With correct inputs every route is winnable, independent of frame rate.
+ // Only hesitation can close the last three metres.
+ const pace=speed*(c.moving&&q.gap<3.35?Math.min(.969,surge):surge)
+ q.travel+=pace*dt
+ q.gap=covered-q.travel
+ q.beat+=dt*pace*1.6
+ if(q.beat>=q.foot){
+  const reach=ease((11-q.gap)/9)
+  cue('step',.14+reach*.22,Math.cos(q.foot)*.51,.69+reach*.25)
+  q.foot+=pi
+ }
+ q.wave+=dt
+ if(q.wave>6.7){q.wave=0;cue('alarm',.125,-.19,.78)}
+ if(q.gap<=0){
+  stageVault('caught');q.gap=0
+  cue('drag',.43,.15,.71)
+ }
 }
 function walkVault(dt){
  const c=cart
@@ -6133,9 +6456,6 @@ function walkVault(dt){
  if(c.tapeOut)c.timeOnTape+=dt
  if(onStairs()){
   const go=vaultHeld()
-  if(go&&c.looking)vaultCenter()
-  c.lean=clamp(c.lean+dt*(c.looking?1:-1)*2.03,0,1)
-  if(c.looking&&c.lean>.83&&!c.counted){c.glances++;c.counted=true;c.at=age}
   if(go&&!dragPoint){
    const decay=Math.exp(-dt*4.2)
    c.pan*=decay;c.tilt*=decay
@@ -6143,22 +6463,30 @@ function walkVault(dt){
   }
   lampTick(dt)
   if(finishState)return
-  c.moving=go&&!c.event?.dark&&c.lean<.01
+  c.moving=go&&!c.event?.dark
+  const prev=c.s,step=stairsAt(prev),turn=step.u>0
+  const arc=c.up?pi-step.u:step.u
+  const bend=turn?Math.exp(-((arc-.784)**2)/.176):0
+  const speed=c.up?4.85-1.49*bend:3.52-1.271*bend
   if(c.moving){
-   const prev=c.s,step=stairsAt(prev),turn=step.u>0
-   const arc=c.up?pi-step.u:step.u
-   const speed=turn?3.31-1.34*Math.exp(-((arc-.784)**2)/.146):3.26
    c.s=clamp(prev+dt*speed*(c.up?-1:1),0,vaultEnd)
    c.walk+=Math.abs(c.s-prev)
-   steps(Math.abs(c.s-prev)*.944)
+   steps(Math.abs(c.s-prev)*(c.up?.85:.944))
    if(!c.placed){c.placed=true;cue('frame',.27,.58);$('vaultLive').hidden=false}
    if(c.s>=vaultEnd&&!c.up){stageVault('tape');cue('motor',.17)}
    if(c.s<=0&&c.up){stageVault('board');cue('latch',.36)}
   }
+  if(c.state==='up')closeGap(c,dt,speed)
   if(c.up&&c.s<16&&!c.detach){c.detach=true;cue('motor',.27,.41,.78)}
  }else if(c.state==='turn'){
-  if(c.phase>3.77){c.up=true;c.queue=vaultOutages(true);stageVault('up')}
+  c.sweep=ease((c.phase-1.83)/.96)
+  if(c.phase>2.21&&!c.awoke){c.awoke=true;cue('alarm',.24,-.38,.69)}
+  if(c.phase>3.32&&!c.arm){c.arm=true;cue('drag',.36,.4,.76)}
+  if(c.phase>4.88)beginAscent()
+ }else if(c.state==='caught'){
+  if(c.phase>1.06){resolveRound(false,'你在亮灯时停得太久，被井里的东西追上了。');return}
  }else if(c.state==='board'){
+  c.sweep=1-ease(c.phase/1.73)
   if(c.phase>2.68)stageVault('door')
  }else if(c.state==='close'){
   while((c.lastStep||0)<4&&c.phase>.41+.281*(c.lastStep||0)){
@@ -6175,14 +6503,14 @@ function vaultView(){
  const b=matchMedia('(prefers-reduced-motion: reduce)').matches?0:.013
  const incline=ease((r.s-.15)/2)*(1-ease((r.s-vaultEnd+2.6)/2.6))
  const landing=Math.sin(r.u)**2
- const turn=c.up?1:c.state==='turn'?ease((t-2.21)/1.53):0
+ const turn=c.up?1:c.state==='turn'?ease((t-1.81)/1.49):0
  const lift=c.state==='board'?ease((t-.26)/1.74):['close','door'].includes(c.state)?1:0
  c.open=1-ease((c.s-1.7)/5.4)
  if(!c.up)c.open=0
  if(c.state==='close')c.open=1-ease((t-1.43)/.87)
  const around=c.state==='board'?ease((t-1.37)/1.3):lift
  const monitor=ease((r.s-vaultEnd+2.81)/2.81)*(1-turn)
- let x=r.x,y=r.y+1.549+Math.sin(c.walk*6.33)*b,z=r.z+3.028*lift
+ let x=r.x,y=r.y+1.549+Math.sin(c.walk*6.33)*b*(c.up?2.14:1),z=r.z+3.028*lift
  let yaw=r.yaw+pi*turn+pi*around
  let pitch=-.232+incline*(-.235+.733*turn)
  pitch+=.135*(1-ease(c.s/2.12))*(1-turn)
@@ -6200,16 +6528,28 @@ function vaultView(){
   const interest=low?-.878:r.n===1?-.382:r.n===2||r.n===4?-.22:-.086
   pitch+=gaze*(interest-pitch)
  }
- const lean=ease(c.lean)
- if(lean>0){
-  const facingWell=Math.atan2(-x,z)
-  const offset=Math.atan2(Math.sin(facingWell-yaw),Math.cos(facingWell-yaw))
-  yaw+=offset*lean
-  x=x*(1-lean)+clamp(x*.166,-.39,.39)*lean
-  z=z*(1-lean)+clamp(z*.43,-1.57,1.57)*lean
-  pitch+=(-1.42-pitch)*lean
+ // A brief sightline through the gap in the rails, first on the way down,
+ // then to the exact same mask waking as the tape comes out.
+ const d=c.s-stairEdge(vaultFlights-2)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const cross=!c.up&&!c.event&&c.state==='down'?ease((d-.41)/2.63)*(1-ease((d-4.21)/2.71)):0
+ const wake=c.state==='turn'?ease((t-2.12)/1.06)*(1-ease((t-4.05)/.81)):0
+ const caught=c.state==='caught'?ease(t/(data.soft?.63:.91)):0
+ const glance=c.overlook=Math.max(cross*(reduced?.74:1),wake,caught)
+ if(glance>0){
+  const near=c.state==='caught'&&data.soft
+  const px=.12,pz=near?1.25:caught||wake?data.soft?1.96:2.64:1.96
+  x+=(px-x)*glance
+  z+=(pz-z)*glance
+  const depth=cross?(-wellDepth+1.12):caught?(r.y+(near?1.05:.82)):(-wellDepth+1.278)
+  const dx=-x,dz=.18-z,desired=Math.atan2(dx,-dz)
+  let offset=Math.atan2(Math.sin(desired-yaw),Math.cos(desired-yaw))
+  // At a half-turn keep winding in the same direction across the pi seam.
+  if(c.state==='turn'&&offset<-.5)offset+=TAU
+  yaw+=glance*offset
+  pitch+=(Math.atan2(depth-y,Math.hypot(dx,dz))-pitch)*glance
  }
- const baseFov=1.176-.157*monitor+.092*lean+.048*landing
+ const baseFov=1.176-.157*monitor+.047*landing+(c.up&&!reduced?.07:0)-.16*cross
  Object.assign(pov,{x,y,z,a:yaw+c.pan,p:clamp(pitch+c.tilt,-1.513,1.345),angle:baseFov})
 }
 function setFigure(actor,point,back,step,moving,offset=0,hue=0){
@@ -6247,6 +6587,13 @@ function archiveAngles(c,t){
  let target=plus(anchor,mul(sub(aimAt,anchor),seek))
  let dir=norm(sub(target,eye))
  c.live={eye,dir}
+ c.shaftView=!!(c.hunt&&c.state==='up'&&c.s>6.8)
+ if(c.shaftView){
+  const height=-c.s*wellDepth/vaultEnd+1.74
+  const from=[.179,height,1.91]
+  const targetY=keeperHeight(c)+.38
+  c.live={eye:from,dir:norm(sub([0,targetY,.18],from))}
+ }
  wanderingLens.pos=eye
  wanderingLens.angle=Math.atan2(dir[0],dir[2])
  wanderingLens.pitchX=-Math.asin(dir[1])
@@ -6285,23 +6632,132 @@ function poseVault(t){
  sceneTags[2].hidden=sceneTags[2].hidden||c.s>5.73||c.up
  for(let [i,d] of stackDoors.entries())d.pos[0]=-stairR+(i*2-1)*(.4+.813*c.open)
  archiveAngles(c,t)
- const e=c.event
- if(e?.dark&&e.guest){
-  const u=e.black/e.duration,travel=c.up?-1:1
-  const d=clamp(e.start+travel*(3.794-7.41*u),0,vaultEnd)
-  const step=stairsAt(d)
-  setFigure(climber,step,!c.up,d*4.81,1,data.soft?.51:.778,2)
-  climber.head.key=e.guest===2?'head3':'head0'
-  climber.head.angle+=travel*1.48*ease((u-.23)/.43)
- }else ghostOut(climber)
- belowRail.hidden=belowFace.hidden=c.lean<.29||c.glances<2||stairsAt(c.s).h>6.43
- if(!belowRail.hidden){
-  const p=stairsAt(c.s),k=Math.ceil(p.h)+1,side=k%2?1:-1
-  const y=-stairH*(k+.5)
-  belowRail.pos=[side*1.211,y,.066];belowRail.angle=-side*pi/2
-  belowFace.pos=[side*.979,y+1.591,.043];belowFace.scale=1.089;belowFace.angle=-side*pi/2
-  belowFace.pitchX=c.glances>=3?-.051-1.314*ease((age-c.at)/.7):.499
+ poseKeeper(c,t)
+ poseVisitors(c,t)
+}
+// Four hands alternate reach, plant, pull. The red sash and chipped white
+// mask identify the same figure at rest, in the turn and in the live feed.
+function keeperHeight(c){
+ const q=c.hunt
+ if(!q)return -wellDepth+.415+.368*c.sweep
+ const ascended=Math.max(0,q.travel)*wellDepth/vaultEnd
+ let y=-wellDepth+.78+ascended
+ if(c.state==='caught')y+=(stairsAt(c.s).y+(data.soft?.72:.52)-y)*ease(c.phase/.51)
+ return y
+}
+function poseKeeper(c,t){
+ const q=c.hunt,active=c.state==='up'||c.state==='caught'
+ const awake=!!q||c.state==='turn'
+ const p=awake?c.state==='turn'?ease((c.phase-2.48)/1.05):1:0
+ const beat=q?Math.max(0,q.travel)*1.34:p*2
+ const y=keeperHeight(c)
+ const sway=.093*Math.sin(beat)*p,x=sway,z=.153+.079*Math.cos(beat*.5)
+ const {body,face,arms}=shaftKeeper
+ const offstage=!(active||!c.up&&c.s>stairEdge(vaultFlights-4))
+ for(const part of wellPieces)part.hidden=offstage
+ if(offstage)return
+ body.pos=[x,y,z];body.angle=sway;body.pitchX=.44*(1-p)
+ const lift=.036*Math.sin(beat*2)
+ face.pos=[x+.042*Math.sin(beat*.67),y+.395+.183*p+lift,z+.139+.112*(1-p)]
+ face.scale=1.32+.08*p;face.roll=-.23+.12*Math.sin(beat*.49)
+ face.angle=-.056+.135*Math.cos(beat*.64)
+ face.pitchX=c.state==='caught'?-.31:active?-1.04:.138-.61*p+.036*Math.cos(t*1.94)
+ if(!awake)face.pitchX=-.538+.053*Math.cos(t*1.68)
+ if(c.state==='turn')face.roll-=.37*ease((c.phase-3.42)/.51)
+ for(let {s,pair,sleeve,wrist,hand} of arms){
+  const phase=(beat+(s===1?pi:0)+pair*1.83)/TAU
+  const u=phase-Math.floor(phase),reach=ease(u/.4),plant=Math.sin(pi*clamp(u/.4,0,1))
+  const shoulder=[x+s*.231,y+.172-pair*.25,z+.039]
+  const elbow=[s*(.657-.129*plant),y+.172+.147*s-.42*pair,.51-.97*pair+.227*plant]
+  const knuckle=[s*(.89-.158*plant),y+(.234+(reach-u)*1.246)*p+.19-.301*pair,.79-1.66*pair]
+  pointArm(sleeve,shoulder,elbow);pointArm(wrist,elbow,knuckle)
+  hand.pos=knuckle;hand.angle=s*pi/2;hand.roll=s*.109
  }
+}
+function onLanding(c){
+ const sign=c.up?-1:1
+ const shot=c.landings.find(item=>Math.abs(c.s-stairEdge(item.n)+stairR*pi*.5)<6.64)
+ if(!shot||c.event?.dark){ghostOut(landingShade);return}
+ const {n,kind}=shot
+ const time=(c.s-stairEdge(n)+stairR*pi*.5)*sign
+ // Materialise ahead of the bend, retreat into the stacks before the turn.
+ const bend=ease((time+3.05)/2.41)
+ const [x,y,z]=vaultSpot(n,sign*(-.526+.36*bend),0,n===3?-6.216:n===10?-5.144:-5.526)
+ const actor=landingShade
+ walkActor(actor,kind,2,x,z,vaultAngle(n)-sign*.21,time,.06)
+ for(const part of actor.all)if(!part.hidden)part.pos[1]+=y
+ actor.shadow.hidden=true
+ actor.head.key=c.up?'invertedFace':'readerFace'
+ actor.head.angle=vaultAngle(n)-sign*(1.22*(1-bend)+.13)
+ actor.head.roll=c.up?.16+.88*bend:.02
+ actor.head.pitchX=c.up?-.269:.37*(1-bend)
+ if(c.up)actor.head.scale=1.21
+}
+function poseVisitors(c,t){
+ onLanding(c)
+ const e=c.event,rig=climber
+ for(const obj of passingParts)obj.hidden=true
+ ghostOut(rig)
+ if(!e?.dark)return
+ const u=clamp(e.black/e.duration,0,1)
+ const high=c.up,travel=high?-1:1,kind=e.guest
+ const p=stairsAt(e.start),sign=e.side
+ const forward=[Math.sin(p.yaw)*travel,0,-Math.cos(p.yaw)*travel]
+ const across=[Math.cos(p.yaw)*travel,0,Math.sin(p.yaw)*travel]
+ const at=(d,side,h)=>[p.x+d*forward[0]+side*across[0],h,p.z+d*forward[2]+side*across[2]]
+ const angle=Math.atan2(-forward[0],-forward[2]),base=p.y
+ const envelope=ease(u/.19)*(1-ease((u-.79)/.21))
+ const floorY=d=>stairsAt(c.s+d*travel).y
+ const near=data.soft?.46:.82
+ if(kind==='crawl'||kind==='ceiling'){
+  const ceiling=kind==='ceiling'
+  const pull=ease((u-.14)/.6),d=2.78-(data.soft?1.85:1.16)*pull
+  const off=sign*(.29+.22*Math.cos(u*7.4)),flinch=ease((u-.72)/.28)
+  const y=ceiling?base+3.37-1.01*envelope:floorY(d)+.482+.188*envelope-.771*(1-envelope)
+  const yaw=angle+sign*.103
+  const head=otherFace
+  head.hidden=false;head.pos=at(d,off,y+(ceiling?-.209:.216)+.091*Math.cos(u*13))
+  head.key=ceiling?'invertedFace':'bentFace';head.scale=1.49;head.angle=yaw
+  head.roll=(ceiling?pi:0)+.276*sign+.232*Math.sin(u*9)
+  head.pitchX=(ceiling?.61:-.31)+.64*flinch
+  if(ceiling){
+   fallingReader.hidden=false;fallingReader.pos=at(d+.05,off,y);fallingReader.angle=yaw
+  }else{
+   crawlBody.hidden=false;crawlBody.pos=at(d+.34,off,y);crawlBody.angle=yaw;crawlBody.pitchX=-.4
+   for(const {s,upper,lower,hand} of crawlArms){
+    const wave=Math.cos(u*18+s*1.57),reach=d-.155+.225*wave
+    const elbow=at(d+.145,off+s*.463,y+.014+.166*wave)
+    const claw=at(reach,off+s*.212,floorY(reach)+.03+.091*(1-wave)-.5*(1-envelope))
+    upper.hidden=lower.hidden=hand.hidden=false
+    pointArm(upper,at(d+.267,off+s*.187,y),elbow)
+    pointArm(lower,elbow,claw);hand.pos=claw;hand.angle=yaw
+   }
+  }
+  return
+ }
+ const lunge=kind==='lunge'
+ const d=lunge?3.019-(data.soft?2.34:1.758)*ease((u-.27)/.33)+1.53*ease((u-.75)/.25):3.07-(high?5.29:4.56)*ease(u)
+ const side=sign*(lunge?.196+.59*(1-envelope):.135+(near-.135)*ease((1.91-d)/1.6))
+ const [x,y,z]=at(d,side,floorY(d))
+ const effect=lunge?'arms':kind==='pass'||kind==='page'?'ok':kind==='side'?'neck':kind
+ walkActor(rig,effect,kind==='page'||kind==='double'?1:kind==='float'||kind==='tilt'||kind==='back'?0:2,x,z,angle,3.96*d,kind==='float'?0:.88)
+ for(const o of rig.all)if(!o.hidden)o.pos[1]+=y+(lunge?-.244-.34*(1-envelope):0)
+ rig.shadow.hidden=true
+ const head=rig.head
+ head.key=kind==='page'?'loosePage':kind==='book'?'headBook':high?'bentFace':'readerFace'
+ head.scale=high?1.393:1.174
+ head.angle=angle+sign*.931*ease((u-.44)/.28)
+ head.pitchX=high?.484:-.416
+ if(lunge){head.roll=.44*sign;head.pitchX=.27}
+ if(kind==='double'){rig.extra.key='readerFace';rig.extra.pitchX=.32;rig.extra.scale=1.23}
+ if(!high&&kind!=='page')head.roll=.36*sign
+ if(kind==='back'){head.angle+=pi*(1-ease((u-.16)/.29));head.pitchX=-.26}
+ if(kind==='float'){head.pitchX=-.69;head.roll=-.95*sign}
+ if(kind==='side'){
+  head.key='invertedFace';head.roll=sign*(1.47+.14*Math.sin(u*14))
+  head.pos=plus(head.pos,mul(across,.21*sign))
+ }
+ if(kind==='page'){head.pitchX=-.31;head.pos=plus(head.pos,mul(forward,-.09))}
 }
 
 // Pointer, touchscreen and keyboard all feed the same action functions.
@@ -6330,7 +6786,7 @@ cv.onpointerdown=e=>{
  dragPoint={x:e.clientX,y:e.clientY,a:pov.a,p:pov.p,id:e.pointerId,moved:false,touch:e.pointerType==='touch'}
  cv.setPointerCapture(e.pointerId);beamAt(e.clientX,e.clientY)
  if(loc===2){
-  if(!onStairs()||cart.looking)return
+  if(!onStairs())return
   dragPoint.pan=cart.pan;dragPoint.tilt=cart.tilt
  }
 }
@@ -6385,7 +6841,7 @@ steering.onlostpointercapture=steering.onpointerup=steering.onpointercancel=()=>
 $('restore').onclick=()=>{if(!frozen())focusAhead()}
 $('exitPractice').onclick=()=>{if(!readingRules)leavePractice()}
 $('restart').onclick=()=>practice?leavePractice():restart()
-$('hard').onchange=()=>{data.hard=$('hard').checked;setMode();saveData();if(finishState&&!finishState.good)$('retry').textContent=failureRestart()!==level?'回到思源湖':task.run?'从白线重跑':'本关重来'}
+$('hard').onchange=()=>{data.hard=$('hard').checked;setMode();saveData();if(finishState&&!finishState.good)$('retry').textContent=retryText()}
 $('doorTag').onclick=door
 $('retry').onclick=retryChapter
 $('drillMenu').onclick=openMenu
@@ -6399,7 +6855,7 @@ $('sprintPractice').onclick=()=>beginPractice(4,true)
 for(let [i,k] of route.entries()){
  const b=document.createElement('button')
  b.dataset.page=pad2(i+1)
- b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','下楼取带 · 原路返回','八站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
+ b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','下楼取带 · 逃出书库','八站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
  b.onclick=()=>beginPractice(i);$('drills').appendChild(b)
 }
 addEventListener('keydown',e=>{
@@ -6431,7 +6887,6 @@ addEventListener('keydown',e=>{
   return
  }
  if(loc===2){
-  if(c==='KeyQ'){peerDown();return}
   if((c==='Space'||c==='KeyE'||c==='Enter')&&!onStairs()){e.preventDefault();collectTape();return}
  }
  keys.add(c)
