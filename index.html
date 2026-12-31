@@ -651,6 +651,17 @@ body.reading #brief,#hud:has(#pop:not([hidden])) #brief{visibility:hidden}
  #hud[data-take="4"] #brief{top:37%;max-width:56vw;line-height:1.48}
  #hud[data-take="4"] #brief.mistake{top:30%}
 }
+
+#archive{border-top:1px solid #bec6bb36;margin:14px 0 6px;padding:0 0 5px;color:#dbd8c8;font:14px/1.67 var(--serif)}
+#archive summary{cursor:pointer;font:600 14px/1.6 var(--serif);letter-spacing:.08em;color:#e4c799;padding:14px 0}
+#archive p{margin:0 0 16px;font-size:14px;color:#b1bfb5}
+#archive section{border-top:1px dotted #c5bfac33;padding:10px 0}
+#archive h3{margin:0 0 6px;color:#e4c799;font:600 15px/1.5 var(--serif);letter-spacing:.18em}
+#archive section div{display:flex;gap:12px;line-height:1.65;margin:3px 0}
+#archive small{font:12px/1.9 var(--num);color:#9faaa4;font-variant-numeric:tabular-nums}
+
+#lakeTime.liveTake i{background:#e4b4a0}
+#lakeTime.liveTake span:before{content:'';display:inline-block;width:6px;height:6px;margin:0 7px 2px 0;border-radius:50%;background:#cc4934;box-shadow:0 0 9px #c74d34}
 </style></head>
 <body>
 <div id="loading"><b>东川路八百号</b><span id="loadingMsg">正在装入 B 机的存储卡…</span></div>
@@ -708,6 +719,7 @@ body.reading #brief,#hud:has(#pop:not([hidden])) #brief{visibility:hidden}
 <p id="keys"></p>
 <div class="divider">单关练习 <span>保留主线进度</span></div>
 <div id="drills"></div><button id="sprintPractice">单练　／　红灯追逐</button>
+<details id="archive"><summary></summary><p>正常时，迎面来的女生会一直往前走。你们擦肩以后，她会从另一端离开。</p></details>
 <div class="extras"><label><input id="hard" type="checkbox"> 一命夜巡</label><span id="modeText"></span></div>
 <div class="tray"><button id="restart">重开主线</button><button class="major" id="resume">继续拍摄</button></div>
 </div></div>
@@ -949,22 +961,33 @@ geo('room',()=>{
  for(let x of [-4.1,-6.9])for(let z of [-2.25,2.25])use('ceilingLight',x,3.45,z,pi/2)
  for(let j=0;j<3;j++){let z=-3+j*3;at(-9.538,1.9,z,pi/2,()=>{frame(0,0,0,2.6,1.95,.067,.071,'trim');face(0,0,.04,2.47,1.81,'night');box(0,0,.068,.044,1.953,.063,'iron')})}
 })
+geo('passageLeaf',()=>{
+ box(0,1.26,0,1.139,2.501,.062,'trim')
+ for(let dir of [-1,1])at(0,0,0,dir>0?0:pi,()=>{
+  box(0,.608,.039,1.034,1.108,.032,'jade')
+  box(0,1.769,.039,.898,1.11,.03,'metal')
+  face(0,1.771,.056,.807,1.021,'#0b2329')
+  box(0,1.09,.093,1.01,.08,.081,'#bf9867')
+  box(0,.151,.069,1.073,.202,.022,'iron')
+  box(0,2.421,.048,1.078,.024,.02,'oak')
+ })
+})
 geo('wing',()=>{
  box(-3.8,-.081,-20,11.72,.16,40.2,'floor')
  box(-3.8,3.56,-20,11.72,.22,40.2,'wall')
  // Small landings continue through both ends of the wing.
- for(let z of [3.96,-43.96]){
+ for(let z of [3,-43]){
   box(0,-.081,z,4.2,.16,8,'floor');box(0,3.56,z,4.2,.22,8,'wall')
   for(let sign of [-1,1]){
    box(2.073*sign,1.72,z,.139,3.46,8,'wall')
    box(1.991*sign,.56,z,.05,1.12,8,'jade')
    box(1.98*sign,1.102,z,.081,.059,8,'trim')
    box(1.98*sign,.108,z,.074,.21,8,'iron')
-   use('ceilingLight',0,3.45,z+sign*2.2)
+   use('ceilingLight',0,3.45,z+sign*1.45)
   }
  }
- use('endwall',0,0,-47.8);use('endwall',0,0,7.8,pi)
- for(let z of [0,-40]){
+ for(let z of [0,-40,6,-46]){
+  if(z===6||z===-46)for(const side of [-1,1])use('passageLeaf',.568*side,0,z)
   box(0,3.015,z,4.09,.87,.19,'wall')
   for(let d of [-1,1]){
    box(1.616*d,1.298,z,.901,2.60,.17,'wall')
@@ -974,11 +997,11 @@ geo('wing',()=>{
   }
   box(0,2.531,z,2.369,.085,.25,'metal');box(0,.011,z,2.312,.022,.307,'trim')
  }
- for(let s of [-1,1])at(1.959*s,1.672,3.21,-s*pi/2,()=>{
+ for(let z of [3,-43])for(let s of [-1,1])at(1.959*s,1.672,z,-s*pi/2,()=>{
   box(0,0,0,1.69,1.074,.038,'iron')
   face(0,0,.026,1.594,.983,'address')
  })
- use('bench',1.645,0,5.58,right)
+
 
  box(-5.91,1.725,0,7.64,3.45,.173,'wall')
  for(let s of [-1,1]){
@@ -996,7 +1019,6 @@ geo('wing',()=>{
  })
  use('window',2.06,0,z,right)
  box(0,3.298,z-2.5,4.12,.295,.213,'wall')
- use('ceilingLight',0,3.45,z)
  if(i%2===0)use('bench',1.628,0,z-.9,right)
 
  }
@@ -1019,22 +1041,12 @@ map('entranceBoard','#123636',(g,r,t)=>{
 },2)
 MAT.entryInk=['entranceBoard','ffffff',13]
 geo('entrySign',()=>{box(0,0,0,2.02,.51,.062,'iron');face(0,0,.037,1.982,.489,'entryInk')})
-inst('entrySign',0,2.942,.16)
-geo('passageLeaf',()=>{
- box(0,1.26,0,1.139,2.501,.062,'trim')
- for(let dir of [-1,1])at(0,0,0,dir>0?0:pi,()=>{
-  box(0,.608,.039,1.034,1.108,.032,'jade')
-  box(0,1.769,.039,.898,1.11,.03,'metal')
-  face(0,1.771,.056,.807,1.021,'#0b2329')
-  box(0,1.09,.093,1.01,.08,.081,'#bf9867')
-  box(0,.151,.069,1.073,.202,.022,'iron')
-  box(0,2.421,.048,1.078,.024,.02,'oak')
- })
-})
+const wingEntryBoard=inst('entrySign',0,2.942,.16)
+const hallTubes=Array.from({length:8},(_,i)=>inst('ceilingLight',0,3.45,-2.5-5*i))
 const portals=[0,-40].map(z=>[-1,1].map(s=>inst('passageLeaf',s*.572,0,z)))
 function placePortals(){
  for(const [i,pair] of portals.entries()){
-  let gap=ease((4.26-Math.abs(pov.z+i*40))/2.56)
+  let gap=task.run&&i===0?1-ease((chase.meters-5)/2):ease((3-Math.abs(pov.z+i*40))/1.88)
   pair.forEach((leaf,j)=>leaf.pos[0]=(j?1:-1)*(.568+1.172*gap))
  }
 }
@@ -2097,7 +2109,8 @@ make('car',()=>{
  B(j*1.814,.576,-11.927,.041,1.162,23.96,'jade')
  B(j*1.787,1.159,-11.927,.049,.056,23.96,'trim')
  for(let z of [-2.77,-6.25,-9.71,-13.2,-16.72,-20.23])A(j*1.772,0,z,-j*pi/2,()=>{
- use('door',0,0,0)
+ if(z!==-6.25)use('door',0,0,0)
+ else V(0,1.143,-.04,1.132,2.289,'#080d12')
  frame(0,1.17,.033,1.236,2.401,.08,.093,'iron')
  V(0,1.68,-.029,.818,.775,'dark')})
  }
@@ -2221,6 +2234,30 @@ geo('surprise',()=>{use('head3',0,0,0)
  R([0,-.23,0],[0,-.074,0],.07,'maskpaper',10)
  R([0,-.248,0],[0,-.152,0],.137,'lip',15,.111)})
 
+
+const sideDoors=[-1,1].map(j=>putObj('door',j*1.772,0,-6.25,-j*pi/2))
+const shaftRail=make('shaftRail',()=>{
+ // A strip of wall between the two landings, seen through the windows.
+ B(0,0,0,4.23,5.88,.08,'#252622')
+ for(const x of [-.79,0,.79]){
+  B(x,0,.077,.068,5.88,.054,'iron')
+  for(let j=-5;j<=5;j++)B(x,j*.475,.109,.027,.027,.011,'metal')
+ }
+ for(const y of [-1.69,-.91,.91,1.69]){
+  B(0,y,.135,3.83,.192,.112,'metal')
+  B(0,y+.075,.211,3.77,.021,.031,'patina')
+ }
+ for(const y of [-1.26,.083,1.26]){
+  B(0,y,.09,3.97,.082,.032,'amber')
+  for(const x of [-.42,.42])glow(x,y,.14,1.407)
+ }
+},0,0,-.59)
+const carArrows=[0,1,2].map(i=>{
+ for(const active of [0,1])if(i===0)geo('downLamp'+active,()=>{
+  for(let side of [-1,1])R([side*.071,.021,0],[0,-.021,0],.012,active?'amber':'#614b2a',6)
+ })
+ return putObj('downLamp0',-.395,2.57-.069*i,.146)
+})
 
 for(let obj of layerSets[0])if(obj.odd)obj.hidden=true
 zone=1
@@ -2884,6 +2921,99 @@ function poseUnlisted(rig,g,x,z,beat,rush){
  }
 }
 
+// On a regular floor the same coat and face last right up to the turn.
+geo('jawTear',()=>{
+ const edge=(t,lower)=>[.157*t,-.038+.084*t*t-(lower?.108:.008)*(1-t*t),.157-.064*t*t]
+ for(let j=-9;j<9;j++){
+  let a=j/9,b=(j+1)/9
+  sheet(edge(a,0),edge(a,1),edge(b,1),edge(b,0),'hollow')
+  for(let k of [0,1]){
+   R(edge(a,k),edge(b,k),.008,'lacquer',7)
+   const p=edge((a+b)/2,k),height=.029*(1-a*a)*(.64+.31*Math.sin(48*a))
+   R(plus(p,[0,0,.006]),plus(p,[0,height*(k?1:-1),.009]),.006,'eyemilk',6,.001)
+  }
+ }
+ for(const s of [-1,1]){
+  ball(s*.047,.002,.143,.031,.019,.013,'hollow')
+  ball(s*.047,.004,.157,.006,.007,.002,'eyemilk')
+ }
+})
+for(const tone of ['shade','veil']){
+ const dark=tone==='shade',cloth=dark?'#17151d':'#cfd0c2'
+ geo('mourning'+tone,()=>{
+  shape([[.103,.389,.245],[.549,.306,.186],[.97,.215,.15],[1.354,.268,.142],[1.449,.131,.107]],cloth,19)
+  for(let k=-5;k<=5;k++){
+   const x=k*.071
+   R([x*.66,.91,.023],[x,.049+.083*Math.cos(11*k),.142],.067,cloth,9,.044)
+  }
+  for(const s of [-1,1]){
+   R([s*.148,1.372,0],[s*.292,1.309,.025],.081,cloth,11,.111)
+   R([s*.282,1.309,.02],[s*.419,.791,.27],.103,cloth,11,.081)
+   R([s*.419,.791,.27],[s*.461,.392,.33],.059,'silt',11,.04)
+   for(let k=-2;k<=2;k++){
+    R([s*.465+k*.014,.4,.337],[s*.454+k*.031,.184+.025*Math.abs(k),.436],.011,'silt',6,.006)
+   }
+  }
+  R([0,1.415,0],[0,1.644,.005],.062,'silt',8)
+  for(let k=-4;k<=4;k++)R([k*.031,1.558,-.078],[k*.046,.84+.192*Math.sin(k*3),-.211],.048,'blackhair',8,.026)
+ })
+}
+geo('shadeHead',()=>{
+ ball(0,0,.013,.156,.195,.136,'obsidian',17,14)
+ for(const s of [-1,1]){
+  ball(s*.059,.029,.14,.029,.016,.006,'eyemilk')
+  R([s*.156,.036,0],[s*.169,-.417,.138],.047,'blackhair',8,.011)
+  for(let i=0;i<6;i++){
+   R([s*.024*i,.079,.08],[s*(.022*i+.031),-.289-.049*i,.211],.012,'blackhair',7,.001)
+  }
+ }
+ ball(0,-.083,.143,.043,.082,.012,'hollow')
+})
+function distortWalker(p,g,time,beat,rush){
+ const k=g.kind,h=p.head,e=p.extra
+ if(k==='split'||k==='snap'){
+  const u=ease((time-g.reveal)/(k==='snap'?.145:.28))
+  if(!u)return
+  if(k==='snap'){
+   h.roll=1.69*u+.048*Math.sin(beat)
+   h.pos[0]-=.161*u;h.pos[1]-=.103*u
+   if(u>.66)h.key='bentFace'
+  }else{
+   h.roll=-.28*u;h.scale=1+.21*u
+   e.hidden=false;e.key='jawTear';e.angle=h.angle;e.roll=h.roll;e.scale=h.scale*u
+   e.pos=plus(h.pos,[0,-.079*(1-u),.154*(1-u)])
+  }
+  for(const [i,arm] of p.arms.entries())arm.roll+=(i?1:-1)*.57*u
+ }
+ if(k==='veil'||k==='shade'){
+  for(const obj of p.all)if(obj!==p.body&&obj!==p.shadow&&obj!==h)obj.hidden=true
+  const sway=Math.sin(beat*.23)
+  p.body.key='mourning'+k
+  const lift=k==='veil'?.16+.107*sway:0
+  p.body.pos[1]+=lift
+  h.key=k==='veil'?'invertedFace':'shadeHead'
+  h.pos[1]+=lift;h.roll=(k==='veil'?-.42:.27)+.169*sway
+  h.scale=1.16+.12*rush;h.pitchX=-.085
+ }
+}
+// She pulls on the ground behind her, feet first. The face looks back over the spine.
+function retreatOnFloor(rig,x,z,beat,rush){
+ const {body,head,arms,all}=rig
+ for(const o of all)o.hidden=false
+ let reach=ease((z+5)/4),sway=Math.sin(beat*.41)
+ const base=z-1.028+.354*rush,y=.412+.043*Math.cos(beat)
+ body.pos=[x,y,base];body.roll=0;body.angle=pi+.093*sway
+ head.pos=[x+.114*sway,y+.25+.09*reach+(1.32-y-.34)*rush,base-.338+.876*rush]
+ head.roll=2.5+.314*sway-1.96*rush;head.pitchX=-.25*(1-rush)
+ head.angle=-.06*x;head.scale=1.29+.21*reach
+ for(const {s,upper,lower,hand} of arms){
+  let lift=Math.max(0,s*Math.sin(beat)),pull=.32*s*Math.cos(beat)
+  const anchor=[x+s*.197,y,base-.217],joint=[x+s*.586,y+.085*lift,base-.27+pull*.61]
+  const end=[x+s*.476,.021+.151*lift,base-.28+pull]
+  pointArm(upper,anchor,joint);pointArm(lower,joint,end)
+  hand.pos=end;hand.angle=pi;hand.roll=0
+ }
+}
 
 // Short in-world reaction shots. Keep the failure panel out of the shot until it has played.
 zone=6
@@ -3104,7 +3234,7 @@ function walkActor(a,k,hue,x,z,yaw,beat,strength,school=false,rush=0){
  poseTraveler(a,hue,x,z,yaw+(k==='back'?pi*(1-rush):0),beat,strength)
  const b=a.body,h=a.head,e=a.extra
  e.hidden=a.bag.hidden=true
- h.roll=.025*Math.sin(beat*.5);h.scale=1;h.pitchX=0
+ b.pitchX=0;h.roll=.025*Math.sin(beat*.5);h.scale=1;h.pitchX=0
  if(school){b.key='classCoat';h.key='head0';a.bag.hidden=false;a.bag.pos=[...b.pos];a.bag.angle=b.angle}
  e.scale=1;e.roll=0;e.angle=b.angle
  for(let [i,arm] of a.arms.entries()){
@@ -3145,15 +3275,28 @@ map('impossible','#15090b',(g,r,t,l)=>{
 },1)
 MAT.impossibleSign=['impossible','ffffff',13]
 geo('level404',()=>V(0,0,0,.524,.189,'impossibleSign'))
-const queueRigs=[makeWalker(),makeWalker()]
-const ridingRigs=Array.from({length:5},makeWalker)
-const carSeats=[[-1.13,.559],[1.13,.559],[-1.446,1.264],[1.446,1.264],[-.825,1.72]]
+const queueRigs=Array.from({length:3},makeWalker)
+const carSeats=[[-1.26,.514],[1.26,.514],[-1.448,1.151],[1.448,1.151],[-1.34,1.835],[1.34,1.835],[-.756,1.856],[.756,1.856]]
+const ridingRigs=carSeats.map(makeWalker)
 function poseCab(){
- const a=finishState,time=cab.time
+ const a=finishState,travelling=a?.good&&!task.lobby,time=cab.time+(travelling?a.t:0)
+ const ambush=task.riders?.find(g=>g.door)
+ for(let [i,d] of sideDoors.entries()){
+  const s=i*2-1,delta=ambush&&ambush.side===s?time-ambush.ready:-1
+  const theta=1.441*ease(delta/.213)-.137*ease((delta-.209)/.156)
+  d.pos=[s*(1.772-.565*Math.sin(theta)),0,-6.815+.565*Math.cos(theta)]
+  d.angle=-s*(pi/2+theta)
+ }
+ const drop=cab.drop||0
+ shaftRail.hidden=!travelling||drop<=0||drop>=1
+ shaftRail.pos[1]=-3.25+9.45*drop
+ for(const [j,o] of carArrows.entries()){
+  o.hidden=!travelling;o.key='downLamp'+(Math.floor((a?.t||0)*7)%3===j?1:0)
+ }
  let aperture=cab.open
- if(a?.good)aperture*=1-ease(a.t/.62)
+ if(travelling)aperture*=1-ease(a.t/.409)
  if(a?.shock&&a.admit)aperture=1-ease((a.t-.75)/.26)
- carNum.key='level'+(task.floor===404&&time<1.39&&Math.floor(time*8)%2?3:task.floor)
+ carNum.key='level'+(drop>=.62?cab.dest:task.floor)
  shutters.forEach((d,i)=>d.pos[0]=(i*2-1)*(.522+1.003*aperture))
  ridingRigs.forEach((p,i)=>{
   if(i>=aboard.length){ghostOut(p);return}
@@ -3164,11 +3307,23 @@ function poseCab(){
  for(const rig of lostPair)for(const obj of rig.all)obj.hidden=true
  queueRigs.forEach((p,j)=>{
   let g=task.riders?.[j]
-  if(!g||g.outcome==='denied'&&time-g.at>1.12){ghostOut(p);return}
+  if(!g||g.door&&time<g.ready||g.outcome==='denied'&&drop>.41){ghostOut(p);return}
   let k=g.kind,side=g.side,t=time-g.at
-  const leader=task.riders[0]
-  const rem=Math.max(approach(g,time),j&&time<leader.at?approach(leader,time)+1.44:0),ran=g.dash?Math.max(0,7.8-rem):0
-  let x=side*(.361+.17*ease(rem/5)),z=-.428-rem,yaw=0
+  const leader=task.riders[0],human=k==='ok'
+  // The second passenger walks abreast. Only threats wait behind the whole group.
+  let rem=approach(g,time)
+  if(!human)for(const person of task.riders){
+   if(person.kind==='ok'&&time<person.at)rem=Math.max(rem,approach(person,time)+1.51)
+  }
+  if(!human&&j&&leader.kind!=='ok'&&k!=='crawl'&&time<leader.at)rem=Math.max(rem,approach(leader,time)+1.136)
+  let x=side*(.334+.114*ease(rem/5)),z=(human?.046:-.428)-rem,yaw=0
+  if(g.door){
+   const u=ease((time-g.ready)/.86)
+   x=side*(1.606-1.514*u)
+   yaw=-side*1.03*(1-u)
+  }
+  if(k==='reverseCrawl')x=.068*Math.sin(time*2)
+  const ran=g.dash?Math.max(0,Math.min(g.distance,7.8)-rem):0
   let beat=(g.distance-rem)*4.38-ran*1.18+Math.max(0,t)*8.32,strength=time>g.ready?1:0
   let rush=0
   if(g.outcome==='in'){
@@ -3184,14 +3339,16 @@ function poseCab(){
   if(a?.admit&&g===cab.failed&&a.shock){
    rush=ease((a.t-.037)/.637);x*=1-rush;z+=2.22*rush;beat+=a.t*18
   }
+  if(k==='reverseCrawl'){ghostOut(p);retreatOnFloor(lostPair[0],x,z,beat*.72,rush);return}
   if(k==='ceiling'||k==='crawl'){
    ghostOut(p)
    const near=approach(leader,time)
-   if(j&&near>0)z=-.428-Math.min(rem,near*1.28+1.32)
+   if(task.floor===404&&j&&near>0)z=-.428-Math.min(rem,near*1.28+1.32)
    poseUnlisted(lostPair[k==='ceiling'?1:0],g,x,z,beat*.92,rush)
    return
   }
   walkActor(p,k,g.real,x,z,yaw,beat,k==='float'?0:strength,false,rush)
+  distortWalker(p,g,time,beat,rush)
   if(rush){
    let tuck=ease((rush-.28)/.67),offset=(1.32-p.head.pos[1]-(k==='hanger'?1.56:0))*tuck
    for(let obj of p.all)if(!obj.hidden&&obj!==p.shadow)obj.pos[1]+=offset
@@ -3211,7 +3368,79 @@ geo('sixClock',()=>{use('clock',0,0,0)
  let uv=a=>[.5+.5*Math.cos(a),.5-.5*Math.sin(a)]
  tri([0,0,.031],[.231*Math.cos(u),.231*Math.sin(u),.031],[.231*Math.cos(v),.231*Math.sin(v),.031],'repeatSix',[[.5,.5],uv(u),uv(v)])}
 })
-const classmate=makeWalker(),pursuer=makeWalker()
+const classmate=makeWalker(),otherGirl=makeWalker(),pursuer=makeWalker()
+const palmMarks=putObj('bedMarks'),invertedSeat=putObj('chair',-.503,3.39,-16.65)
+invertedSeat.roll=pi
+const frontRow=Array.from({length:5},(_,i)=>putObj('chair',-.98+i*.49,0,-26.8))
+geo('unlitTube',()=>{
+ for(const s of [-1,1]){
+  B(0,-.095,s*.48,.023,.19,.036,'metal')
+  B(s*.077,-.265,0,.065,.051,1.14,'#4b5652')
+ }
+ B(0,-.182,0,.337,.08,1.256,'metal')
+})
+geo('reversedPanel',()=>{
+ for(const s of [-1,1]){
+  B(.29*s,-.39,0,.018,.53,.021,'dark')
+  A(0,0,0,s===1?0:pi,()=>V(0,0,.057,.957,.316,'exit'))
+ }
+ B(0,0,0,1.011,.369,.109,'dark')
+})
+geo('footShadow',()=>{
+ shade(0,-1.89,1.16,.98,.021)
+ shade(0,-1.07,1.71,1.64,.021)
+ for(const s of [-1,1])shade(s*.415,-1.52,.31,.9,.021)
+})
+const secondShadow=putObj('footShadow')
+function wingDetails(has){
+ wingEntryBoard.hidden=!wingState.entry
+ if(!wingState.entry&&passer.moving&&passer.z<3&&passer.z> -3&&!task.run&&!finishState?.threshold){
+  const w=ease((3-Math.abs(passer.z))/1.88)
+  for(const leaf of portals[0])leaf.pos[0]=Math.sign(leaf.pos[0])*Math.max(Math.abs(leaf.pos[0]),.568+1.172*w)
+ }
+ frontRow.forEach(o=>o.hidden=!has('audience'))
+ invertedSeat.hidden=!has('dangling')
+ const door=doors[3]
+ palmMarks.hidden=!has('hands')
+ palmMarks.angle=door.angle;palmMarks.scale=.93
+ palmMarks.pos=plus(door.pos,rot([0,1.68,.012],door.angle))
+ secondExit.roll=has('invert')?pi:0
+ if(has('invert'))secondExit.key='reversedPanel'
+ clocksInWing[1].roll=has('upside')?pi:0
+ const wave=has('wave')?age%5.36:-1
+ hallTubes.forEach((tube,i)=>{
+  tube.angle=has('across')&&i===3?pi/2:0
+  tube.hidden=has('gap')&&i===4
+  tube.pos[0]=has('zigzag')?(i%2?.815:-.815):0
+  const since=wave-(7-i)*.378
+  tube.off=tube.hidden||since>=0&&since<1.89
+  tube.key=tube.off?'unlitTube':'ceilingLight'
+ })
+}
+function walkPast(has){
+ const t=passer,delta=pov.z-t.z,live=!(t.z>2.8||t.z< -39.13)
+ if(!live){ghostOut(classmate);return}
+ const kind=['float','turn','back'].find(has)||'ok'
+ walkActor(classmate,kind,2,t.x,t.z,t.yaw||0,t.beat,has('float')?0:t.speed,true)
+ const head=classmate.head
+ if(has('twins'))walkActor(otherGirl,'ok',2,.62,t.z,0,t.beat,t.speed,true)
+ if(has('still')&&t.passed){
+  // A lifted heel, a stopped stride, a shadow that stayed on the wall.
+  classmate.limbs[1].shoe.pos[1]+=.095
+  classmate.limbs[1].shoe.pitchX=.33
+ }
+ if(has('gaze')){
+  const dx=pov.x-t.x
+  head.angle=Math.atan2(Math.sign(dx||1)*Math.max(.16,Math.abs(dx)),delta)*ease((6.51-delta)/3.92)
+  head.roll=-.209*ease((4-delta)/2)
+ }
+ if(has('pale')&&delta<7){head.key='bentFace';head.roll=.31;head.scale=1.135}
+ if(t.passed&&has('follow')){
+  head.roll=-.156;head.pitchX=.059
+  secondShadow.hidden=false;secondShadow.pos=[t.x,0,t.z-.53]
+ }
+}
+
 for(let item of pursuer.all)item.rearOnly=true
 const stacked=[putObj('chair',.857,0,-21.4,.36),putObj('chair',.844,.477,-21.4,-.31)]
 geo('strobe',()=>{
@@ -3235,6 +3464,8 @@ function poseWing(){
  firstExit.key=has('sign')?'arrowDown':'exitSign'
  secondExit.key=has('exit')?'arrowDown':'exitSign'
  clocksInWing.forEach((c,i)=>c.key=has(['first','clock','dial'][i])?(i===2?'sixClock':'wrongClock'):'clock')
+ wingDetails(has)
+ ghostOut(otherGirl);secondShadow.hidden=true
  stacked.forEach(a=>a.hidden=!has('chair'))
  hanging.forEach((a,i)=>{a.hidden=!has('rain');a.pos=[1.14+.23*Math.sin(i),2.31+.23*Math.cos(i),-31.1-i*.76]})
  for(let obj of alarms)obj.hidden=!task.run
@@ -3242,11 +3473,21 @@ function poseWing(){
   ghostOut(classmate)
   if(wingState.entry){ghostOut(pursuer);return}
   walkActor(pursuer,'ok',2,follower.pos[0],follower.pos[2],pi,chase.trail*5.5,chase.started?1:0,true)
-  pursuer.head.key='head3';pursuer.head.roll=-.168
+  const close=ease((4.8-chase.gap)/3.73)
+  pursuer.head.key='invertedFace'
+  pursuer.head.scale=1.026+.159*close
+  pursuer.head.roll=-.14-.265*close+.051*Math.sin(chase.stride*1.94)
+  pursuer.head.pos[2]-=close*.096
+  pursuer.head.pos[1]-=close*.106
+  pursuer.body.pitchX=.048*close
+  pursuer.arms[1].pitchX+=close*(1.38-pursuer.arms[1].pitchX)
+  pursuer.arms[0].pitchX+=close*.53
+  pursuer.arms[1].roll=.32*close
+  pursuer.head.angle+=chase.x*.16
   return
  }
  ghostOut(pursuer)
- walkActor(classmate,task.faults.find(k=>['float','turn','back'].includes(k))||'ok',2,passer.x,passer.z,0,passer.beat,passer.speed,true)
+ walkPast(has)
 }
 
 zone=2
@@ -3679,6 +3920,7 @@ function poseCast(group,time){
  }
 }
 function poseLake(t){
+ poseWitness()
  const showing=!opening,clock=takeClock.time-task.at
  landing.hidden=!showing
  for(let [i,sail] of sails.entries()){sail.hidden=showing&&i===1;sail.pos[0]=showing?[-5.45,0,5.65][i]:(i-1)*3.15+.57}
@@ -3703,7 +3945,10 @@ function advanceLake(dt){
  const q=takeClock
  q.time+=dt
  if(q.time>=task.duration){
-  q.time-=task.duration;q.played++;q.sounded=false
+  q.time-=task.duration;q.played++;q.sounded=q.echo=false
+ }
+ if(!q.echo&&q.time>=task.at+task.lag){
+  q.echo=true;cue('drop',.26,-.28,.65)
  }
  if(!q.sounded&&q.time>=task.at){
   q.sounded=true
@@ -3715,7 +3960,8 @@ function showLake(){
  const q=takeClock
  $('saveClip').disabled=$('dropClip').disabled=!q.ready
  const stamp=$('lakeTime')
- stamp.querySelector('span').textContent='B　/　'+pad2(round+1)+'　　 00:0'+Math.floor(q.time)+':'+pad2(Math.floor(q.time%1*24))
+ stamp.classList.toggle('liveTake',q.ready)
+ stamp.querySelector('span').textContent=(q.played?'↻ ':'B　/　')+pad2(round+1)+'　　 00:0'+Math.floor(q.time)+':'+pad2(Math.floor(q.time%1*24))
  stamp.querySelector('i').style.width=(q.time/task.duration*100)+'%'
 }
 function judgeLake(drop){
@@ -3723,6 +3969,78 @@ function judgeLake(drop){
  const early=task.lag<0
  const msg=drop?'已删除':'已保留'
  resolveRound(drop===early,drop===early?msg:early?'倒影比岸上先动，你却保留了这段录像。':'倒影比岸上晚动，你误删了正常录像。')
+}
+
+// The third subject is seen only on the water track. The recording freezes
+// on a decision, yet something below the landing keeps moving between cuts.
+zone=0
+const waterWitness=(()=>{
+ const start=layerSets[0].length
+ const figure=make('otherOperator',()=>{
+  use('head0',0,0,0)
+  for(const s of [-1,1]){
+   ball(s*.048,.002,.142,.032,.021,.009,'hollow')
+   ball(s*.048,.004,.152,.005,.006,.002,'eyemilk')
+   for(let i=0;i<6;i++){
+    const x=s*(.105+.011*i)
+    R([x,.041,.087],[x*1.29,-.29-.064*Math.sin(i),.091],.018,'blackhair',6,.002)
+   }
+  }
+  R([0,-.097,.023],[0,-.235,.013],.062,'silt')
+  shape([[-.65,.264,.146],[-.341,.247,.171],[-.255,.221,.153],[-.201,.085,.079]],'oxblood',15)
+  for(let s of [-1,1])R([s*.203,-.301,.051],[s*.29,-.56,.13],.091,'oxblood',12,.062)
+ },0,0,0)
+ const lens=putObj('lensB')
+ const hands=[-1,1].map(s=>putObj('wraithClaw'))
+ const all=layerSets[0].slice(start)
+ for(const o of all)o.onlyMirror=o.hidden=true
+ return {figure,lens,hands,all}
+})()
+function poseWitness(){
+ const {figure,lens,hands,all}=waterWitness,q=takeClock
+ for(const o of all)o.hidden=true
+ q.ring=0
+ if(opening||finishState&&!finishState.good)return
+ const cut=!!finishState?.good,t=cut?finishState.t:0
+ const u=cut?ease(t/.82):0
+ const extra=clamp(q.played,0,3)*.105
+ const x=[-.96,-.73,.81,.55,0][round]
+ const z=[-5.55,-4.95,-4.13,-3.59,-3.07][round]+extra+u*(round===4?.88:.5)
+ const y=.374+.026*Math.cos(elapsed*2.15)
+ q.witness=[x,y,z]
+ q.ring=cut?ease(t/.31):0
+ if(!cut)return
+ if(round>=1){
+  figure.hidden=false;figure.roll=pi+.07*Math.sin(elapsed*1.9)-.169*(1-u)
+  figure.pos=[x,y-1.17*(1-u),z]
+  figure.pitchX=.38-.25*ease((t-.42)/.38)
+  figure.angle=-.24*x
+  figure.scale=.84+.107*round
+ }
+ const filming=round===4?ease((t-.86)/.69):0
+ if(filming){
+  lens.hidden=false;lens.pos=[x,y+.439*(1-filming),z+.319]
+  lens.roll=pi;lens.scale=1.13;lens.pitchX=.108
+ }
+ hands.forEach((o,i)=>{
+  const sign=i*2-1,w=ease((t-i*.134)/.47)
+  o.hidden=w<.02;o.angle=sign*.115;o.roll=pi
+  o.pos=[x+sign*(.339-.102*filming),.424*w-.19+filming*.133,z+.33+.127*w]
+  o.pitchX=.71-.474*w+filming*.73
+ })
+}
+function waterCut(a){
+ const t=a.t,q=takeClock,shot=q.witness
+ if(!shot)return
+ const slow=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const u=ease(t/(slow?.96:.73)),eye=a.eye
+ const az=Math.atan2(shot[0]-eye.x,eye.z-shot[2])
+ const el=-Math.atan2(eye.y+shot[1]+.184,Math.hypot(shot[0]-eye.x,eye.z-shot[2]-.12))
+ const angle=az-eye.a
+ pov.a=eye.a+Math.atan2(Math.sin(angle),Math.cos(angle))*u
+ pov.p=eye.p+(el-eye.p)*u
+ if(!a.water&&t>.21){a.water=true;cue('under',.23+round*.049,0,.91)}
+ if(round===4&&t>1.61&&!a.snap){a.snap=true;cue('frame',.42,0,.91)}
 }
 
 // 416 from the top bunk. The sliding curtains, two rails and hands are all in world space.
@@ -3916,12 +4234,13 @@ precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray atlas;uniform sampler2D mirror;
 uniform vec3 cam,dir,accent; uniform vec2 cropOrigin;
+uniform float extinguished,staggered,descent;
 uniform float flip,time,power,brightness,season,unreal,cloudTex;
 uniform int scene; uniform sampler2D monitor; uniform float screenLens, lampLevel;
 uniform vec2 beam;
 uniform float mood,wellPlane,wellRole;
 uniform vec3 stacksInfo;
-uniform vec3 lakeAction;
+uniform vec3 lakeAction;uniform vec4 darkWater;
 uniform vec4 railPulse;
 uniform vec2 res;
 in vec3 P,N,C;in vec2 UV;flat in float I,K;out vec4 frag;
@@ -4118,8 +4437,19 @@ void main(){
  wt+=dropWave*.26;
  vec2 dp=vec2(w1*.035,(wt*.044+w2*.014))*(.26+.57*min(1.,dist*.06));
  bool footage=scene==0&&lakeAction.x>.5;
+ float circles=0.;
+ if(footage&&darkWater.z>0.){
+   vec2 off=P.xz-darkWater.xy;
+   float front=length(off)-.84*darkWater.w;
+   circles=darkWater.z*sin(front*37.)*exp(-abs(front)*4.);
+   dp+=vec2(.029,.079)*circles;
+ }
  vec3 rr=reflected(st+(footage?.235:.79)*dp,footage?vec2(.00047,.00076):vec2(.0009,.0021));
- if(footage)rr*=vec3(1.225,1.131,1.116);
+ if(footage){
+  rr*=vec3(1.337,1.202,1.157);
+  rr+=vec3(.114,.289,.316)*max(0.,circles);
+  if(darkWater.z>.001)rr*=1.-.62*darkWater.z*smoothstep(.42,1.72,length(P.xz-darkWater.xy));
+ }
  color=vec3(.004,.026,.035)+rr*vec3(.69,.87,.91)*(.89-.64*look)+vec3(.031,.067,.082)*(1.+wt*1.88);
  if(scene==7&&crossing.x>0.)color=undertow(color,dp,wt);
  color+=vec3(.4,.59,.67)*pow(sat(wt*2.1+.49),9.)*(.066+.93*fall((V.x+.44)*14.))*(footage?.34:1.);
@@ -4135,6 +4465,10 @@ void main(){
    light+=vec3(.631,.453,.265)*dotlamp(vec3(-.969,1.576,.444),n,.883);
    light+=vec3(.16,.36,.392)*dotlamp(vec3(0.,2.141,-9.716),n,1.799);
    if(z > -.18 && K==18.)light+=vec3(.273,.255,.225)*pow(sat(dot(reflect(-V,n),normalize(vec3(-.263,.45,1.)))),9.);
+   if(descent>0.&&z>-.19){
+    float pulse=fall(6.*grid(y+3.25-9.45*descent,1.32));
+    light+=vec3(.65,.365,.14)*pulse*sin(descent*3.14159);
+   }
    if(z< -1.)light*=.82;
    if(z< -8.)light+=vec3(.20,.36,.42)*dotlamp(vec3(0.,2.44,z-grid(z+1.6,4.18)),n,1.6);
    light*=1.-.57*smoothstep(7.,18.,-z);
@@ -4160,6 +4494,7 @@ void main(){
  if(y<.06&&z>0.)light*=.75;
  }
  if(scene==0&&lakeAction.x>.5){
+    if(flip<0.&&darkWater.z>.001)light+=vec3(.53,.796,.927)*dotlamp(vec3(darkWater.x,.62,darkWater.y+.6),n,.87)*darkWater.z;
     light+=vec3(.62,.78,.94)*dotlamp(vec3(.34,2.73,-4.65),n,2.38);
     light+=vec3(.98,.58,.28)*dotlamp(vec3(-1.79,2.76,-5.9),n,1.77)*1.28;
     light+=vec3(1.18,.69,.21)*dotlamp(vec3(.02,1.6,-6.5),n,1.115)*(flip<0.?lakeAction.z:lakeAction.y);
@@ -4277,6 +4612,11 @@ void main(){
  float bay=floor(-z*.2),side=1.-smoothstep(-2.4,-2.05,x);
  vec3 lpos=vec3(side>.5?(x<-5.5?-6.9:-4.1):0.,3.16,-(bay+.5)*5.);
  float strength=side>.5?.49:bay==2.?.41+.04*sin(time*3.):(bay==5.?.26:bay==1.?.37:bay==6.?.47:1.);
+ if(side<.5&&bay>=0.&&bay<8.){
+  lpos.x=staggered*(mod(bay,2.)*2.-1.)*.815;
+  if(mod(floor(extinguished/exp2(bay)),2.)>.5)strength=.023;
+ }
+ if(z>0.||z< -40.){float dz=z>0.?z:-40.-z;lpos.z=(z>0.?0.:-40.)+(z>0.?1.:-1.)*(dz<3.?1.55:4.45);}
  float outer=1.-smoothstep(1.,4.,abs(2.-x));
  light=vec3(.085,.129,.15)+vec3(.146,.309,.45)*outer*(.72-.47*n.x);
  light+=vec3(1.3,1.48,1.24)*dotlamp(lpos,n,1.94)*strength;
@@ -4320,13 +4660,13 @@ void main(){
  }
  if(y<.04)color+=vec3(.046,.068,.083)*smoothstep(1.81,7.83,z+17.)*(1.-smoothstep(1.,4.,abs(x)));
 }
-if(scene==5&&unlisted>.5){
+if(scene==5&&unlisted>.001){
  float alarm=.48+.52*sin(3.3*time+z*.61);
  float deep=smoothstep(-.24,-.26+1.48,-z);
  float strip=fall((y-2.64)*1.52)+fall(y*2.1);
  vec3 dye=vec3(.83,.059,.019)*(.48+.52*alarm)*(.12+base*.71)*strip;
- color=mix(color,color*vec3(.68,.45,.499)+dye,mix(.58,1.,deep));
- if(K==1.)color=vec3(1.02,.17,.068)*(.72+.28*alarm);
+ color=mix(color,color*vec3(.68,.45,.499)+dye,unlisted*mix(.58,1.,deep));
+ if(K==1.)color=mix(color,vec3(1.02,.17,.068)*(.72+.28*alarm),unlisted);
  if(K==11.||K==13.)color=mix(color,base,.67);
 }
 if(K==13.&&lake&&z< -32.)color*=.36+.68*step(.45,rnd(floor(vec2(x*.46,y*.369))));
@@ -4378,6 +4718,12 @@ float fog=1.-exp(-(lake?.0044:gate?.008:room?.016:lib?.025:.021)*dist);
   if(stacksInfo.z>.5){
    color=mix(vec3(dot(color,vec3(.28,.58,.14)))*vec3(.828,1.08,.94),color,.429)+.021;
   }
+ }
+ if(scene==0&&lakeAction.x>.5&&flip>0.){
+   float dim=darkWater.z;
+   color*=1.-(.41+.41*dim)*dot(screen,screen);
+   if(K!=8.&&P.z<-5.97)color*=1.-.62*dim;
+   color*=vec3(.987,1.,1.063);
  }
  if(wing&&mood>.001){
   float rel=grid(z+3.9,5.);
@@ -4470,7 +4816,11 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  f3('cam',cam);f3('rgt',h);f3('dir',d);f3('up',v)
  if((k===4||k===6)&&pov.roll){let r=pov.roll;f3('rgt',plus(mul(h,Math.cos(r)),mul(v,Math.sin(r))));f3('up',plus(mul(v,Math.cos(r)),mul(h,-Math.sin(r))))}
  let a=1/Math.tan(fov/2);gl.uniform2f(idU('pr'),a*cv.height/cv.width,a)
- f1('unlisted',k===5&&task.floor===404?1:0);
+ f1('extinguished',k===4?hallTubes.reduce((v,t,i)=>t.off?v+(1<<i):v,0):0)
+ f1('staggered',k===4&&task.faults.includes('zigzag')?1:0)
+ const shaft=k===5?cab.drop||0:0
+ f1('descent',shaft)
+ f1('unlisted',k===5?(task.floor===404?1-ease(shaft*2):cab.dest===404?ease(shaft*2-1):0):0)
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
  gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',k===2?cart.sweep:mood);f1('wellPlane',k===2?-6*stairH+.021:0)
@@ -4478,6 +4828,8 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  gl.uniform4f(idU('crossing'),k===6&&river.shadow?river.shadow.pass:0,k===6?river.from:1,k===6?river.course:0,k===6?river.distance:0)
  f1('boatX',k===6?river.x:0)
  const lampShot=k===0&&task.subject==='lamp'
+ const ripple=k===0&&takeClock.ring?takeClock.witness:null
+ gl.uniform4f(idU('darkWater'),ripple?ripple[0]:0,ripple?ripple[2]:0,ripple?takeClock.ring:0,ripple?finishState.t:0)
  f3('lakeAction',[k===0&&!opening?1:0,lampShot&&takeClock.time<task.at?1:0,lampShot&&takeClock.time<task.at+task.lag?1:0])
  const bed=k===1&&!cinema&&roomState.phase!=='entry'&&roomState.phase!=='climb'
  gl.uniform4f(idU('railPulse'),bed?1:0,bed?roomState.far:0,bed?roomState.near:0,bed?roomState.bend:0)
@@ -4546,9 +4898,9 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
   let rect=frameRear()
   if(rect){
    gl.enable(gl.SCISSOR_TEST);gl.scissor(...rect)
-   let d=norm(sub([follower.pos[0],1.284,follower.pos[2]],cam)),h=norm(cross(d,[0,1,0]))
+   let d=norm(sub([follower.pos[0]*.86,1.18+.291*ease((4.2-chase.gap)/3.1),follower.pos[2]],cam)),h=norm(cross(d,[0,1,0]))
    f3('rgt',h);f3('dir',d);f3('up',cross(h,d))
-   let focus=1.62+.87*ease((chase.intro-1.39)/1.31)*(1-ease((chase.intro-3.39)/.81));gl.uniform2f(idU('pr'),focus*rect[3]/rect[2],focus);f1('brightness',1.53)
+   let focus=2.39+.91*ease((chase.intro-1.39)/1.31)*(1-ease((chase.intro-3.39)/.81))-.57*ease((3.3-chase.gap)/2.25);gl.uniform2f(idU('pr'),focus*rect[3]/rect[2],focus);f1('brightness',1.53)
    pass(0,rect)
    gl.disable(gl.SCISSOR_TEST);gl.viewport(0,0,cv.width,cv.height)
   }
@@ -4693,7 +5045,7 @@ function blocked(x,z){
  if(loc===3){
  if(z> -12.34&&Math.abs(x)>4.197||z< -12.34&&z> -21.93&&Math.abs(x)>2.596||z<=-21.93&&Math.abs(x)>2.64)return true}
  if(loc===4){
- if(z>0&&Math.abs(x)>1.414)return true
+ if(z>5.63||z>0&&Math.abs(x)>1.414)return true
  if((z>-.36&&z<.36||z< -39.64)&&Math.abs(x)>1.008)return true
  if(task.id!==0)for(let a of dynamic)if(!a.hidden&&a.key!=='umbrella'&&Math.hypot(x-a.pos[0],z-a.pos[2])<.448)return true
  for(let q of doors)if(Math.abs(q.z-z)<1.28&&x< -1.749&&x> -3.738){
@@ -4733,7 +5085,7 @@ const notes=[
  '黑影走了，船往哪边倒，就往反方向压。校名可以借。',
  '我停下来，井里那四只手也停了。',
  '等人跨过那道缝。按钮上没有四〇四。',
- '一间教室两扇门。那姑娘每天都从对面走来。',
+ '一间教室两扇门。她走过以后，你再看一眼。',
  '黄灯我就松手了。它还数了半步。',
  '没戴红绳，或者伸出两只手，就把帘子拉上。'
 ]
@@ -4749,12 +5101,17 @@ const fieldNotes=[
  '一只手戴红绳，递东西。没红绳或有两只手，就拉帘。'
 ]
 const runNote='左右避开桌椅，别让身后的人追上。'
-const wingClues={
- swap:'103 教室的两扇门挂着不同的号码',last:'最后一块门牌写着 404',reverse:'教室门牌从 104 倒着排到了 101',all:'门牌全变成了 404',
- first:'第一只钟的数字是反着排的',clock:'第二只钟的数字是反着排的',dial:'第三只钟上有两个 6',
- turn:'经过的女生把头拧到了背后',float:'女生的双脚没有着地',back:'女生是倒着走过来的',
- sign:'第一块安全出口的箭头朝下',exit:'第二块安全出口的箭头朝下',knock:'教室门里有人敲门',rain:'走廊尽头悬着一排红伞',chair:'走廊中间有两把椅子叠在一起'
+// The archive, the verdicts and the draw share these keys. One selection per family.
+const wingArchive={
+ '教室门牌':{swap:'103 教室的两扇门挂着不同的号码',last:'最后一块门牌写着 404',reverse:'教室门牌从 104 倒着排到了 101',all:'门牌全变成了 404'},
+ '钟表':{first:'第一只钟的数字是反着排的',clock:'第二只钟的数字是反着排的',dial:'第三只钟上有两个 6',upside:'第二只钟整个倒挂着'},
+ '安全出口':{sign:'第一块安全出口的箭头朝下',exit:'第二块安全出口的箭头朝下',invert:'第二块安全出口的字和箭头都倒了过来'},
+ '路过的同学':{turn:'经过的女生把头拧到了背后',float:'女生的双脚没有着地',back:'女生是倒着走过来的',follow:'擦肩后，女生一直紧贴在你身后',gaze:'擦肩时，女生一直转头盯着你',pale:'女生靠近时露出了一张鬼脸',still:'擦肩后，女生停在原地，连迈出去的脚也没落下',twins:'走来两个一模一样的女生，连步子都一样'},
+ '顶灯':{across:'一盏顶灯横着装在走廊里',gap:'中间少了一盏顶灯',zigzag:'顶灯一左一右地错开了',wave:'顶灯从远到近一盏接一盏地熄灭'},
+ '教室门':{knock:'教室里有人敲门，门板跟着震动',ajar:'你走近时，教室门自己打开了',hands:'两只手印贴在教室门的玻璃上'},
+ '杂物':{rain:'走廊尽头悬着一排红伞',chair:'走廊中间有两把椅子叠在一起',dangling:'有把椅子倒挂在天花板上',audience:'一排椅子正对着你'}
 }
+const wingClues=Object.assign({},...Object.values(wingArchive))
 const levels=notes.map((note,i)=>({title:['湖边素材','跟船','地下书库','下行','长镜头','返校','隔帘递物'][i],unit:['条','程','次','站','段','次','夜'][i],note}))
 const chooseOne=a=>a[Math.floor(Math.random()*a.length)]
 function shuffle(xs){
@@ -4765,45 +5122,60 @@ function shuffle(xs){
 const ease=v=>{v=clamp(v,0,1);return v*v*(3-2*v)}
 const arrows=''
 const intruders={back:'她倒着进来了。',float:'那双鞋一直悬在地上。',blank:'她没有五官。',arms:'他多出一双手。',tilt:'她的脸是倒着的。',double:'两个人只穿了一件外套。',neck:'脖子从领口一直长到了顶灯。',lantern:'他顶着一盏亮着的灯笼。',hanger:'衣架上那件空外套也进来了。',turn:'只有她的头在往后看。',book:'领子上架着一本摊开的书。',paper:'她戴着一张纸脸。'}
-// Distances and times are sampled together. The same trajectory drives footsteps,
-// the actual walker and the threshold. Every mixed encounter has an open interval.
+Object.assign(intruders,{
+ snap:'进门前，她的头突然歪到了肩上。',split:'那张嘴一直裂到了两只耳朵下面。',
+ reverseCrawl:'它趴在地上，脚朝前倒爬进来了。',veil:'白衣下面没有脚。',shade:'那团黑影从侧门扑了进来。',
+ ceiling:'它是从天花板上爬进来的。',crawl:'它是贴着地面爬进来的。'
+})
+// Each set includes a late reveal, a concealed crawler and an ambush.
+// Times are absolute threshold crossings, shared by rendering and judgement.
 function rideDeck(){
- const bag=shuffle(Object.keys(intruders))
- const pair=()=>['ok',bag.pop()]
- const mid=shuffle([pair(),[bag.pop()],pair()])
- const cast=[['ok'],[bag.pop()],...mid,['ceiling','crawl'],pair(),pair()]
- const sprintRounds=[chooseOne([2,3,4]),5,chooseOne([6,7])]
+ const reveals=shuffle(['snap','split'])
+ const plain=shuffle(['back','float','blank','arms','tilt','double','neck','lantern','hanger','turn','book','paper'])
+ const mid=shuffle([
+  ['ok','ok','reverseCrawl'],
+  ['ok','shade'],
+  [reveals.pop(),chooseOne(['neck','double','veil'])]
+ ])
+ const late=shuffle([['ok',chooseOne(['veil','ceiling','crawl']),plain.pop()],['ok','ok',plain.pop()]])
+ const cast=[['ok'],[reveals.pop()],...mid,['ceiling','crawl'],...late]
  return [8,7,6,5,4,404,3,2].map((floor,i)=>{
-  const sign=chooseOne([-1,1]),ready=floor===404?1.58:.37
-  let first=ready+(i===0?6.9:4.65+Math.random()*1.96)
-  return {id:0,floor,riders:cast[i].map((kind,j)=>{
-   let dash=kind!=='ok'&&sprintRounds.includes(i)&&j===cast[i].length-1
-   let at=first+(j?(dash?1.98+Math.random()*.42:2.42+Math.random()*.91):0)
-   let side=cast[i].length===1?0:j?-sign:sign
-   let distance=(j?19:14)+Math.random()*2.36
-   return {kind,side,real:chooseOne([0,1,2]),at,ready,distance,dash,pace:.87+Math.random()*.27,foot:ready}
-  })}
+  const sign=chooseOne([-1,1]),start=floor===404?1.58:.37
+  const realCount=cast[i].filter(k=>k==='ok').length
+  const first=start+(i===0?6.65:4.5+Math.random()*1.12)
+  const clothes=shuffle([0,1,2])
+  const leadIn=14.4+Math.random()*1.6,step=.965+Math.random()*.076
+  const station={id:0,floor}
+  station.riders=cast[i].map((kind,j)=>{
+   const human=kind==='ok',door=kind==='shade'
+   const dash=door||kind==='reverseCrawl'||kind==='crawl'||kind==='snap'||(!human&&i>5&&j===realCount)
+   let at=first+(human?j*.14:realCount?1.96+Math.random()*.34+(j-realCount)*.93:j*1.26)
+   if(door)at=first+2.37
+   const side=door?-sign:cast[i].length===1||kind==='reverseCrawl'?0:!human&&realCount===2?0:j%2?-sign:sign
+   const ready=door?at-2.19:start
+   const distance=door?5.82:human||!j?leadIn:19.11+Math.random()*1.64
+   return {kind,at,ready,side,distance,door,dash,foot:ready,real:clothes[j],
+    reveal:at-(kind==='split'?1.63:1.48),pace:human?step:.83+Math.random()*.39,
+    stagger:kind==='veil'||kind==='split'||(!dash&&!human&&Math.random()<.38)}
+  })
+  return station
  })
 }
 // Eight physical decisions. Consecutive quiet stretches can occur even near the exit.
 function hallDeck(){
- let clear=new Set()
- if(Math.random()<.56)clear.add(0)
- if(Math.random()<.57){
-  let at=chooseOne([1,2,3,4,5,5,6])
-  clear.add(at);clear.add(at+1)
- }
- const target=chooseOne([2,3,3,4])
- for(let i of shuffle([0,1,2,3,4,5,6,7])){
+ const clear=new Set()
+ if(Math.random()<.42){clear.add(4);clear.add(5)}
+ const target=chooseOne([2,3,3])
+ if(clear.size<target&&Math.random()<.51)clear.add(0)
+ for(const i of shuffle([0,1,2,3,4,5,6])){
   if(clear.size>=target)break
+  if(clear.size>=2&&[[i-2,i-1],[i-1,i+1],[i+1,i+2]].some(pair=>pair.every(n=>clear.has(n))))continue
   clear.add(i)
  }
- let last=[]
+ const bags=Object.values(wingArchive).map(group=>shuffle(Object.keys(group)))
  return Array.from({length:8},(_,i)=>{
-  let groups=[['swap','last','reverse','all'],['first','clock','dial'],['turn','float','back'],['sign','exit'],['knock'],['rain'],['chair']]
-  let count=clear.has(i)?0:i<2?1:i<5?chooseOne([1,1,2]):i<7?chooseOne([2,2,3]):chooseOne([2,3,4])
-  let faults=shuffle(groups).map(g=>chooseOne(g)).filter(f=>!last.includes(f)).slice(0,count)
-  last=faults
+  let count=clear.has(i)?0:i<2?1:i<5?chooseOne([1,1,2]):i<7?chooseOne([2,2,3]):chooseOne([3,4])
+  const faults=shuffle(bags.filter(b=>b.length)).slice(0,count).map(b=>b.pop())
   return {id:faults.length?20:0,faults}
  }).concat({id:0,run:true,faults:[]})
 }
@@ -4873,14 +5245,22 @@ function field(){
  if(loc===0&&!opening){
   const canopy=task.subject==='umbrella'?1.077-.166*clamp((innerHeight-355)/413,0,1):0
   const base=Math.max(pov.angle,canopy,.91+.115*clamp(1-innerWidth/innerHeight,0,1))
-  return zoom?base*.71:base
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const tight=task.subject==='umbrella'?.037:task.subject==='walk'?.072:.122
+  const live=base-tight*(reduced?.77:ease(takeClock.time/1.24)*(1-ease((takeClock.time-4.69)/.73)))
+  if(finishState?.good){
+   const u=ease(finishState.t/.93)
+   const target=Math.max(reduced?.82:.593,Math.min(.973,.438*innerHeight/innerWidth))
+   return live+(target-live)*u
+  }
+  return zoom?live*.71:live
  }
  if(cinema)return 2*Math.atan(Math.tan(pov.angle/2)*clamp(1.61*cv.height/cv.width,1,4))
  let aspect=innerWidth/innerHeight,w=[1.256,.824,1.18,1.32,1.245,1.43,1.581][loc]
  // At the bridge, frame the speakers above the choices even on a portrait screen.
  if(loc===6&&pov.atBridge)w-=.73*pov.atBridge
  if(loc===1&&roomState.inBed)return Math.max(pov.angle,2*Math.atan(.291/aspect))
- if(loc===5&&task.floor===404)w-=.48*ease((cab.time-1.32)/.93)
+ if(loc===5&&task.floor===404)w-=.48*ease((cab.time-1.32)/.93)*(1-ease((cab.drop||0)*2))
  if(loc===2)w=cart.state==='tape'||cart.state==='turn'?1.065:1.131
  let angle=Math.max(pov.angle,Math.min(loc===2?2.185:1.94,2*Math.atan(w*.5/aspect)))
  return zoom?Math.min(.665,angle*.65):angle
@@ -4900,7 +5280,13 @@ function enterRound(lobby=false){
  gate={started:false,seconds:0,meters:0,signal:'wait',phase:0,limit:0}
  cart=loc===2?newVault():{};resetEvents()
  task=lobby?{floor:1,lobby:true,id:0}:deck[round]
- if(task.riders)task={...task,riders:task.riders.map(g=>({...g}))}
+ if(task.riders){
+  task={...task,riders:task.riders.map(g=>({...g}))}
+  if(task.riders[1]?.kind==='ok'){
+   // While entering, the two people keep their lanes all the way to their seats.
+   for(const i of [0,1])task.riders[i].side=Math.sign(carSeats[aboard.length+i][0])
+  }
+ }
  setTake()
  resetEncounter()
 
@@ -4981,6 +5367,7 @@ function retryText(){
  return task.run?'从白线重跑':loc===5?'重新发车':'本关重来'
 }
 function failureLabel(){
+ if(loc===6&&river.loss==='name')return river.reaction==='crew'?'船上的同学':'桥上的人'
  if(loc===2)return cart.state==='caught'?'被追上了':'熄灯时移动'
  if(task.run)return '被追上了'
  return [visits[level],loc===5?task.floor+' F':loc===0?'第 '+(round+1)+' 条素材':''].filter(Boolean).join('　·　')
@@ -4990,8 +5377,16 @@ function resolveRound(good,note,admit=false){
  if(finishState||panelOpen())return
  releaseKeys();toast('');$('evidence').replaceChildren();$('brief').hidden=true
  let end=round+1===deck.length&&(loc!==5||task.lobby)
- let duration=!good?Infinity:end&&!practice?3.18:loc===5&&!task.lobby?1.02:loc===4?1.53:end?1.42:1.05
- if(!good&&loc===5)home()
+ let duration=!good?Infinity:end&&!practice?3.18:loc===5&&!task.lobby?1.74:loc===4?1.53:end?1.42:1.05
+ if(loc===5&&!task.lobby){
+  if(!good)home()
+  else{
+   cab.dest=deck[round+1]?.floor||1
+   cab.latched=cab.open<.01
+   cab.eye={...pov};zoom=false
+   cue('motor',.36,0,.89)
+  }
+ }
  $('meterBox').hidden=$('hands').hidden=$('alarmCue').hidden=true
  resetEffects();asideTime=0;jolt=0
  $('lakeTime').hidden=$('nightLine').hidden=$('clockRoom').hidden=true
@@ -5002,7 +5397,18 @@ function resolveRound(good,note,admit=false){
  $('reply').hidden=loc===5&&good&&!task.lobby
  $('stamp').textContent=good?(end?(practice?'单关通过':'第 '+pad2(level+1)+' 场　／　停机'):'已通过　'+(round+1)+' / '+deck.filter(q=>!q.run).length):failureLabel()
  if(end&&good&&!practice)film.messages[level]=recorderLines[level]
- if(loc===0&&good&&!end)$('stamp').textContent='B 机　/　'+pad2(round+1)
+ if(loc===0&&good){
+  finishState.eye={...pov}
+  if(!end){
+   finishState.delay=1.58
+   $('reply').hidden=true
+   $('lakeTime').hidden=false
+   $('lakeTime').querySelector('span').textContent=pad2(round+1)+'　 /　'+note
+  }else{
+   finishState.delay=practice?2.38:4.44
+   $('reply').hidden=true
+  }
+ }
  $('verdict').textContent=end&&good&&!practice?recorderLines[level]:note
  $('retry').textContent=retryText()
  $('retryRow').hidden=true
@@ -5018,7 +5424,10 @@ function resolveRound(good,note,admit=false){
 function afterResult(){
  let a=finishState
  if(!a||!a.good)return
- if(loc===5&&!task.lobby&&a.admit){aboard.push(task.riders.find(g=>g.outcome==='in'));if(!practice)rideCount++}
+ if(loc===5&&!task.lobby&&a.admit){
+  const group=task.riders.filter(g=>g.outcome==='in')
+  aboard.push(...group);if(!practice)rideCount+=group.length
+ }
  if(!a.end){
   if(loc===5&&round===deck.length-1)enterRound(true)
   else{round++;enterRound()}
@@ -5151,24 +5560,19 @@ function tick(dt){
  if(toastTime>0&&(toastTime-=dt)<=0)toast('')
  if(finishState){
   let a=finishState;a.t+=dt
-  if(a.threshold){
-   if(a.t>=a.delay){
-    if(!a.good){
-     if(!practice)attempts++
-     chapter(4);wingState.miss=a.note;showBrief()
-    }
-    else{round++;enterRound()}
-    return
-   }
-   if(!a.good&&a.shock){frightTick(a);$('reply').hidden=true;$('retryRow').hidden=true}
-   pov.z+=(a.back?1:-1)*dt*2.1
-   $('black').style.opacity=ease((a.t-a.delay+.31)/.31)
-   return
+  if(a.threshold){crossLanding(a,dt);return}
+  if(loc===0&&a.good){
+   waterCut(a)
+   if(a.end&&a.t>=1.89)$('reply').hidden=false
   }
-  if(a.good&&a.end&&practice&&a.t>=.86){if($('passedDrill').hidden)afterResult();return}
+  if(a.good&&a.end&&practice&&a.t>=(loc===0?2.28:.86)){if($('passedDrill').hidden)afterResult();return}
   if(a.t>=a.delay){afterResult();return}
   if(!a.good)frightTick(a)
-  if(loc===5&&a.good&&a.admit&&a.t<1.95)steps(dt*2.1)
+  if(loc===5&&a.good&&!task.lobby){
+   lowerCar(a)
+   $('black').style.opacity=0
+   return
+  }
   $('black').style.opacity=a.shock&&frightMode==='charge'?ease((a.t-.735)/.105)*ease((1.105-a.t)/.19):clamp(1-(a.delay-a.t)/.19,0,1)
   return
  }
@@ -5675,7 +6079,7 @@ function answerBoat(i){
  $('bridgeCall').classList.remove('asking')
  if(i!==2){
   river.loss='name';river.reaction=i===0?'crew':'bridge'
-  resolveRound(false,i===0?'你报了交大的真名，整船人都回头了。':'你冒充华师大学生，桥上的人认出了你。')
+  resolveRound(false,i===0?'“谁让你说实话的？”':'“那我怎么没有见过你？”')
   return
  }
  $('speaker').textContent='全船齐喊'
@@ -5831,7 +6235,7 @@ function resetEncounter(){
  $('read').classList.toggle('unread',!seenPages.has(noteID()))
  if(task.run){
   const s=chooseOne([-1,1]),sides=chooseOne([[s,-s,s,-s],[s,s,-s,s],[s,-s,-s,s],[s,-s,s,s]])
-  chase={intro:0,started:false,meters:0,gap:2.54,active:0,side:0,x:0,cool:0,thump:0,trail:0,
+  chase={intro:0,started:false,meters:0,gap:6.6,lag:0,active:0,side:0,x:0,cool:0,thump:0,trail:0,stride:0,
    hurdles:[7.83,16.14,24.32,31.43].map((d,i)=>({d,s:sides[i]}))}
  }
 }
@@ -5886,12 +6290,16 @@ function driveRun(dt){
  }
  if(hit&&c.active>c.cool){c.cool=c.active+.56;cue('drag',.37,.16,1.37)}
  const ran=Math.max(0,next-c.meters)
- // A brief head start, then the rear camera slowly fills. A last-second sidestep can still save the run.
- const closing=.57*ease((c.active-.79)/2.62)*ease((c.gap-1.52)/1.63)
- c.trail+=dt*(4.7+.56*ease(c.active/4)+closing)*ease((c.active-.12)/.56)
- c.gap=2.54+next-c.trail
- c.meters=next;c.x=x
- if(c.active>=c.thump){cue('step',.19+.17*clamp((3.7-c.gap)/2,0,1),-.67, .81);c.thump=c.active+.32}
+ // Gain ground in three bursts. Lost time is physical distance,
+ // recovered only through clear running. A clean run always has room to escape.
+ const gain=1.78*ease((c.active-.48)/1.59)+1.66*ease((c.active-2.75)/1.23)+
+   1.22*ease((c.active-4.52)/1.03)+.87*ease((c.active-5.88)/1.12)
+ c.lag=Math.max(0,c.lag+Math.max(0,speed*dt-ran)-ran*.046)
+ c.gap=6.6-gain-c.lag
+ c.trail=6.6+next-c.gap
+ c.stride+=(c.trail-c.stride)*Math.min(1,dt*15)
+ c.meters=next;c.x=x*(1-ease((next-33.72)/2.76))
+ if(c.active>=c.thump){cue('step',.19+.17*clamp((3.7-c.gap)/2,0,1),-.67, .81);c.thump=c.active+.202+.152*clamp(c.gap/6.6,0,1)}
  steps(ran*1.26)
  pov.z=-2.93-c.meters;pov.x=c.x;pov.a=-c.x*.076+.017*Math.sin(2.625*c.meters)
  pov.p=-.085+.016*Math.cos(c.meters*5.25)
@@ -5902,10 +6310,10 @@ function driveRun(dt){
  pov.angle=1.22+(lean?0:.054*ease(c.active/.9))
  if(c.active>(c.siren??1.31)){cue('alarm',.16,c.x*.56,.97);c.siren=c.active+2.46}
 
- let u=clamp((3.01-c.gap)/2.6,0,1)
+ let u=clamp((5.15-c.gap)/4.43,0,1)
  $('pressure').hidden=false;$('pressure').style.opacity=(.1+u*.9).toFixed(2)
  if(c.gap<=.57){resolveRound(false,'你被桌椅挡住，身后的人追上了你。');return}
- if(c.meters>35.111){resolveRound(true,'你推开了那扇门。')}
+ if(c.meters>37.22){resolveRound(true,'你推开了那扇门。')}
 }
 function trackActors(){
  let visible=!!task.run
@@ -5916,7 +6324,7 @@ function trackActors(){
  }
  if(!visible||finishState)return
  const c=chase
- follower.pos=[pov.x*.48+.078*Math.sin(c.trail*1.18),.104+.059*Math.cos(c.trail*1.54),pov.z+Math.max(data.soft?.6:1.26,c.gap)]
+ follower.pos=[pov.x*(.42+.4*ease((3-c.gap)/2))+.119*Math.sin(c.trail*1.18),.104+.059*Math.cos(c.trail*1.54),pov.z+Math.max(data.soft?.6:1.26,c.gap)]
  follower.angle=pi-.086*c.x
  let n=$('rear').lastElementChild
  n.textContent=c.intro<3.46?'04:16:00':Math.max(0,c.gap).toFixed(1)+' m'
@@ -6003,7 +6411,7 @@ function rearScreen(){
  let reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
  let lift=ease((time-.43)/1.06),lower=ease((time-3.44)/.73)
  let hand=lift*(1-lower)
- let w=Math.min(innerWidth*.762,innerHeight*.97,783),small=Math.min(232,innerWidth*.381)
+ let w=Math.min(innerWidth*.762,innerHeight*.97,783),small=Math.min(278,innerWidth*.421,innerHeight*.55)
  let width=w+(small-w)*lower
  let y=(reduce?.431:1.43-lift*.965)*(1-lower)+lower*(Math.max(73,innerHeight*.126)+width/4.04)/innerHeight
  if(c.started&&!reduce)y+=Math.sin(c.meters*5.6)*.003
@@ -6180,6 +6588,28 @@ function shutCab(){
 }
 function approach(g,time){
  const t=clamp((time-g.ready)/(g.at-g.ready),0,1)
+ if(g.door){
+  const u=ease((time-g.ready)/.43)
+  return 5.82-u*.49-5.33*clamp((time-g.ready-.43)/1.76,0,1)**1.24
+ }
+ if(g.kind==='reverseCrawl'){
+  // Down between the two pairs of shoes, then a pause and one last pull.
+  const t0=g.at-1.68
+  if(time<t0)return 1.54+(g.distance-1.54)*(1-clamp((time-g.ready)/(t0-g.ready),0,1))**1.16
+  return 1.54*(1-clamp((time-t0-.39)/1.29,0,1)**1.74)
+ }
+ if(g.kind==='snap'||g.kind==='split'){
+  // Both read as ordinary people until about four metres from the sill.
+  if(time<=g.reveal){
+   const u=clamp((time-g.ready)/(g.reveal-g.ready),0,1)
+   return g.distance-(g.distance-3.61)*(u+.049*Math.sin(u*TAU))
+  }
+  return 3.61*(1-clamp((time-g.reveal-.19)/(g.at-g.reveal-.19),0,1)**1.32)
+ }
+ if(g.stagger){
+  const p=t+.052*Math.sin(2*TAU*t)+.023*Math.sin(3*TAU*t)
+  return g.distance*(1-p)**1.08
+ }
  if(g.dash){
   const left=g.at-time
   // A long hesitation, then a sprint starting about eight metres out.
@@ -6195,8 +6625,14 @@ function onCab(dt){
  if(task.lobby){c.open=ease((age-.123)/.66);return}
  let slow=task.floor===404
  if(slow)pov.angle=1.239-.291*ease((c.time-1.32)/.93)
+ else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  pov.angle=1.239-.16*ease((c.time-.85)/2.07)
  if(slow&&c.time>.31&&!c.lost){c.lost=true;cue('motor',.37,0,.61);hear('“三楼……”',1.31)}
  if(slow&&c.time>1.87&&!c.unlisted){c.unlisted=true;cue('latch',.3);hear('“四、零、四。”',1.78)}
+ const burst=task.riders.find(g=>g.door&&c.time>=g.ready)
+ if(burst&&!c.banged&&!c.closedAt){
+  c.banged=true;cue('latch',.61,burst.side*.86,1.39);cue('drag',.37,burst.side*.78,1.58)
+ }
  const park=task.riders.some(g=>g.outcome==='in'&&c.time-g.at<.48)
  const open=park||(!c.button&&c.time>(slow?1.45:.21))
  const before=c.open
@@ -6206,6 +6642,9 @@ function onCab(dt){
  for(let g of task.riders){
   if(g.outcome)continue
   let remain=g.at-c.time
+  if((g.kind==='snap'||g.kind==='split')&&c.time>=g.reveal&&!g.cracked&&c.open>0){
+   cue('switch',.43,0,.63);g.cracked=true
+  }
   if(g.dash&&remain<=1.52&&!g.running&&c.open>0){
    g.running=true;cue('drag',.31,g.side*.47,1.65)
   }
@@ -6221,18 +6660,20 @@ function onCab(dt){
   }
   if(!normal&&through){
    c.failed=g;g.outcome='intruder'
-   const tell=task.floor===404?'它是从天花板上爬进来的。':intruders[g.kind]
+   const tell=intruders[g.kind]||''
    resolveRound(false,(c.button?'关门晚了，':'你没关门，')+'伪人进来了。'+tell,true);return
   }
   if(normal){
-   g.outcome='in';g.seat=aboard.length
+   g.seat=aboard.length+task.riders.filter(other=>other.outcome==='in').length;g.outcome='in'
    cue('step',.46,g.side*.53,1.07);cue('switch',.28)
   }else{
    g.outcome='denied';g.blockedAt=c.time
    if(!c.knocked){c.knocked=true;cue('knock',.26,g.side*.49,.9);hear('门外　·　咚。',.64)}
   }
  }
- if(task.riders.every(g=>g.outcome&&c.time>(g.outcome==='in'?g.at+1.48:g.blockedAt+.69)))
+ // Start the ride as soon as the last living passenger clears the sill.
+ // Let admitted passengers finish walking to their places during descent.
+ if(task.riders.every(g=>g.outcome&&c.time>(g.outcome==='in'?g.at+.88:g.blockedAt+.28)))
   resolveRound(true,'',task.riders.some(g=>g.outcome==='in'))
 }
 function showCab(){
@@ -6257,26 +6698,79 @@ function exitWing(back){
  // Travel through the chosen end. The corridor itself is the verdict.
  const why=correct?'':back?'第 '+(round+1)+' 段没有异常，你却掉了头。\n已回到入口。':
   '第 '+(round+1)+' 段，'+wingClues[task.faults[0]]+'。\n你没有掉头，已回到入口。'
- resolveRound(correct,why)
- let f=finishState
- f.threshold=true;f.back=back;f.delay=correct?.59:data.soft?1.22:.87
- $('reply').hidden=true
- $('counts').hidden=true
- if(!correct)cue('latch',.43,0,.65)
+ // Both exits share a six-metre landing with an identical closed door.
+ // At its midpoint the next wing takes over without a cut or a lost input.
+ const a0=pov.a,goal=back?pi:0
+ finishState={threshold:true,back,good:correct,note:why,t:0,delay:.65,
+  x:pov.x,y:pov.y,p:pov.p,a:a0,z:pov.z,delta:Math.atan2(Math.sin(goal-a0),Math.cos(goal-a0))}
+ $('brief').hidden=$('restore').hidden=true
+ dragPoint=null;zoom=false;resetEffects()
+ cue('drag',.24,0,1.1)
+}
+function crossLanding(a,dt){
+ const u=clamp(a.t/a.delay,0,1),r=ease(u)
+ if(!a.swapped){
+  pov.x=a.x*(1-r);pov.p=a.p*(1-r);pov.a=a.a+a.delta*r
+  pov.z=a.z+((a.back?3:-43)-a.z)*u
+  pov.y=1.552+.014*Math.sin(pov.z*5.05)*(1-r)
+  steps(4.5*dt)
+  if(u<1)return
+  if(!a.good){
+   if(!practice)attempts++
+   chapter(4);pov.z=3;wingState.miss=a.note;showBrief()
+   return
+  }
+  if(deck[round+1].run){a.swapped=true}
+  else{
+   task=deck[++round];finishState=null;age=0
+   setTake();resetEvents()
+   wingState.joining=true
+   for(const d of doors){d.want=d.open=0;moveDoor(d,0)}
+   Object.assign(pov,{x:0,y:1.552,z:3,a:0,p:0})
+   for(const [i,b] of [...$('beads').children].entries())b.className=i<round?'done':i===round?'now':''
+   $('method').textContent='长镜头'
+   setInstruction(touchMode()?'拖动环顾　·　摇杆行走':'W / S 行走　·　拖动环顾')
+   $('black').style.opacity=0
+   cue('latch',.19)
+   return
+  }
+ }
+ // Carry the same shot through the last doors until the B-camera rises.
+ const v=clamp((a.t-a.delay)/1.27,0,1)
+ Object.assign(pov,{x:0,z:3-5.93*v,a:0,p:0,y:1.552+.013*Math.sin(v*30)})
+ steps(dt*4.6)
+ if(v>=1){round++;enterRound();pov.x=pov.a=0}
 }
 function passAlong(dt){
  const w=wingState,t=passer
- if(w.entry&&pov.z<-.45){
-  w.entry=false;cue('latch',.28);$('method').textContent='长镜头'
+ if((w.entry||w.joining)&&pov.z<-.45){
+  w.entry=w.joining=false;cue('latch',.28);$('method').textContent='长镜头'
  }
- if(!w.entry&&pov.x>-1.93){
+ if(!w.entry&&!w.joining&&pov.x>-1.93){
   if(pov.z>=.05){exitWing(true);return}
   if(pov.z<=-40.05){exitWing(false);return}
  }
  if(pov.z< -3.2)t.moving=true
- if(t.moving&&t.z< -1.41){
-  t.speed=ease((-t.z-1.38)*1.91);t.z+=dt*1.65*t.speed;t.beat+=dt*7.43*t.speed
-  if(t.beat>(t.step??1)){t.step=t.beat+pi;cue('step',.26/(1+Math.abs(pov.z-t.z)*.2),-.61,1.18)}
+ if(task.faults.includes('ajar')&&!w.opened&&pov.z< -16.4){
+  w.opened=true;doors[4].want=1;cue('latch',.49,-.8,.74)
+ }
+ if(t.moving&&t.z>=pov.z+.23&&!t.passed){
+  t.passed=true;t.passedAt=age
+  t.startX=t.x;t.startZ=t.z
+ }
+ if(t.passed&&task.faults.includes('follow')){
+  // She turns only once the two paths have crossed. Looking back doesn't
+  // drag her around the player or summon an overlay.
+  const u=ease((age-t.passedAt)/.39)
+  t.x=t.startX+(clamp(pov.x-.085,-1.53,1.45)-t.startX)*u
+  t.z=t.startZ+(pov.z+(data.soft?.78:1.1)-t.startZ)*u
+  t.yaw=pi*u;t.beat+=dt*8;t.speed=.27
+  return
+ }
+ if(t.passed&&task.faults.includes('still')){t.beat=pi*.5;t.speed=1;return}
+ if(t.moving&&t.z<3.6){
+  t.speed=1;t.z+=dt*1.65;t.beat+=dt*7.43
+  if(t.beat>(t.step??1)&&t.z<0){t.step=t.beat+pi;cue('step',.26/(1+Math.abs(pov.z-t.z)*.2),-.61,1.18)}
  }
 }
 function focusAhead(){
@@ -6285,6 +6779,18 @@ function focusAhead(){
  }
  if(loc===2){vaultCenter();vaultView();return}
  home()
+}
+function lowerCar(a){
+ const t=a.t,eye=cab.eye,dim=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const rise=ease((t-(cab.latched?.02:.36))/(cab.latched?1.56:1.26))
+ cab.drop=rise
+ const turn=ease(t/.49),lift=ease((t-.09)/.42)*(1-ease((t-1.14)/.58))
+ pov.a=eye.a*(1-turn)
+ pov.p=eye.p*(1-turn)-.02*turn+(dim?0:.132*lift)
+ pov.angle=eye.angle+(1.239-eye.angle)*turn
+ pov.y=1.32+(dim?0:.032*Math.sin(rise*TAU)+.005*Math.sin(rise*43)*lift)
+ if(rise>.73&&!cab.arriving){cab.arriving=true;cue('switch',.27);cue('latch',.26,0,1.08)}
+ $('method').textContent='↓　'+(rise<.62?task.floor:cab.dest)+' F'
 }
 
 // Signed distance along one stairwell. Walking back samples the same path in
@@ -6851,6 +7357,19 @@ $('toShift').onclick=leavePractice
 $('read').onclick=$('failRules').onclick=openRules
 $('fold').onclick=closeRules
 $('lookBack').onclick=openMenu;$('againRun').onclick=restart
+const archive=$('archive')
+archive.querySelector('summary').textContent='上院异常档案　/　'+Object.keys(wingClues).length+' 项　·　含剧透'
+let fileIndex=0
+for(const [name,group] of Object.entries(wingArchive)){
+ const sheet=document.createElement('section'),title=document.createElement('h3')
+ title.textContent=name
+ sheet.append(title)
+ for(const item of Object.values(group)){
+  const line=document.createElement('div'),serial=document.createElement('small')
+  serial.textContent=pad2(++fileIndex);line.append(serial,item);sheet.append(line)
+ }
+ archive.append(sheet)
+}
 $('sprintPractice').onclick=()=>beginPractice(4,true)
 for(let [i,k] of route.entries()){
  const b=document.createElement('button')
