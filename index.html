@@ -720,6 +720,7 @@ body.reading #brief,#hud:has(#pop:not([hidden])) #brief{visibility:hidden}
 <div class="divider">单关练习 <span>保留主线进度</span></div>
 <div id="drills"></div><button id="sprintPractice">单练　／　红灯追逐</button>
 <details id="archive"><summary></summary><p>正常时，迎面来的女生会一直往前走。你们擦肩以后，她会从另一端离开。</p></details>
+<div class="extras"><label><input id="rumble" type="checkbox"> 追逐震感</label><span id="rumbleText"></span></div>
 <div class="extras"><label><input id="hard" type="checkbox"> 一命夜巡</label><span id="modeText"></span></div>
 <div class="tray"><button id="restart">重开主线</button><button class="major" id="resume">继续拍摄</button></div>
 </div></div>
@@ -2053,7 +2054,7 @@ map('liftRules','#ede8d1',(g,r,t,l)=>{
  ;['夜间仅限下行','本梯停靠一至八层','禁止携带易燃物品','监控系统已启用'].forEach((s,i)=>{
  t(s,246,193+i*63,28,'#312925',hei,600)})
  r(40,425,432,1,'#956b47');t('★    图书馆    ·    02',254,464,24,'#842d24',song,800)},4)
-for(let n of [1,2,3,4,5,6,7,8]){
+for(let n of [0,1,2,3,4,5,6,7,8]){
  map('floor'+n,'#090f10',(g,r,t,l)=>{
  g.scale(1,1.73);t(n===1?'·':'▼',93,147,87,'#d87532',hei);t('0'+n,299,136,195,'#ffad54','Menlo',600)
  for(let j=2;j<512;j+=4){r(0,j,512,1,'#03071169')}
@@ -2121,7 +2122,7 @@ make('car',()=>{
  B(0,2.502,.099,.63,.239,.069,'iron')
 })
 const carNum=make('level2',()=>V(0,0,0,.524,.189,'panel2'),0,2.501,.139)
-for(let n of [1,3,4,5,6,7,8])geo('level'+n,()=>V(0,0,0,.524,.189,'panel'+n))
+for(let n of [0,1,3,4,5,6,7,8])geo('level'+n,()=>V(0,0,0,.524,.189,'panel'+n))
 // Both leaves follow the same latched close command.
 for(let side of [-1,1])geo('slideDoor'+side,()=>{
  const x=-.126*side,w=.532
@@ -3015,6 +3016,35 @@ function retreatOnFloor(rig,x,z,beat,rush){
  }
 }
 
+// A fourth approach plane: elbows and knees switch holds along the side wall,
+// then the body drops away from it without ever crossing a passenger.
+zone=5
+const wallGuest=(()=>{
+ const start=layerSets[5].length
+ const face=putObj('bentFace'),trunk=putObj('nightGown1')
+ const arms=[-1,1].map(side=>({side,upper:putObj('wraithArm'),lower:putObj('wraithArm'),claw:putObj('wraithClaw')}))
+ return {face,trunk,arms,all:layerSets[5].slice(start)}
+})()
+function wallRunner(g,z,beat,rush){
+ const {face,trunk,arms,all}=wallGuest
+ for(const o of all)o.hidden=false
+ const s=g.side,yank=ease((z+3.9)/3.49),sign=s*(1-yank)
+ const x=sign*1.426,y=1.77-.48*yank+.151*Math.sin(beat*.52)*(1-rush)
+ const twist=-s*1.56*(1-yank)+.22*s
+ trunk.pos=[x,y,z-.344];trunk.angle=.085*Math.cos(beat);trunk.roll=twist
+ face.pos=[x-sign*.24,y+.133*(1-yank),z+.049]
+ face.angle=-sign*.39;face.roll=twist-.284*Math.sin(beat*.39)+.57*s
+ face.pitchX=.037;face.scale=1.284
+ for(const {side,upper,lower,claw} of arms){
+  const reach=Math.sin(beat*.86)*side
+  const joint=[x+.392*side*yank-sign*.072,y+.54*side*(1-yank)-.203*yank,z-.09+reach*.273]
+  const grip=[sign*1.663+side*.378*yank,y+.493*side*(1-yank)-.526*yank,z+.054+.283*reach]
+  pointArm(upper,[x+.179*side*yank,y+.176*side*(1-yank),z-.197],joint)
+  pointArm(lower,joint,grip)
+  claw.pos=grip;claw.roll=twist;claw.angle=-sign*.181
+ }
+}
+
 // Short in-world reaction shots. Keep the failure panel out of the shot until it has played.
 zone=6
 const watchers=[-1,1].map((s,i)=>({
@@ -3275,7 +3305,7 @@ map('impossible','#15090b',(g,r,t,l)=>{
 },1)
 MAT.impossibleSign=['impossible','ffffff',13]
 geo('level404',()=>V(0,0,0,.524,.189,'impossibleSign'))
-const queueRigs=Array.from({length:3},makeWalker)
+const queueRigs=Array.from({length:4},makeWalker)
 const carSeats=[[-1.26,.514],[1.26,.514],[-1.448,1.151],[1.448,1.151],[-1.34,1.835],[1.34,1.835],[-.756,1.856],[.756,1.856]]
 const ridingRigs=carSeats.map(makeWalker)
 function poseCab(){
@@ -3304,6 +3334,7 @@ function poseCab(){
   let dx=x+(-x+s*.324)*ease(u/.417)
   walkActor(p,'ok',aboard[i].real,dx,z-(z+5.7)*u*u,ang+(-s*pi-ang)*ease(u/.43),u*37,ease(u*9)*ease((1-u)*10))
  })
+ for(const o of wallGuest.all)o.hidden=true
  for(const rig of lostPair)for(const obj of rig.all)obj.hidden=true
  queueRigs.forEach((p,j)=>{
   let g=task.riders?.[j]
@@ -3339,6 +3370,7 @@ function poseCab(){
   if(a?.admit&&g===cab.failed&&a.shock){
    rush=ease((a.t-.037)/.637);x*=1-rush;z+=2.22*rush;beat+=a.t*18
   }
+  if(k==='wall'){ghostOut(p);wallRunner(g,z,beat,rush);return}
   if(k==='reverseCrawl'){ghostOut(p);retreatOnFloor(lostPair[0],x,z,beat*.72,rush);return}
   if(k==='ceiling'||k==='crawl'){
    ghostOut(p)
@@ -3442,7 +3474,7 @@ function walkPast(has){
 }
 
 for(let item of pursuer.all)item.rearOnly=true
-const stacked=[putObj('chair',.857,0,-21.4,.36),putObj('chair',.844,.477,-21.4,-.31)]
+const stacked=Array.from({length:6},()=>putObj('chair'))
 geo('strobe',()=>{
  B(0,.071,0,.382,.081,.283,'iron')
  R([0,.052,0],[0,-.119,0],.12,'vermilion',14,.104)
@@ -3462,12 +3494,12 @@ function poseWing(){
   p.key='plate'+num
  })
  firstExit.key=has('sign')?'arrowDown':'exitSign'
- secondExit.key=has('exit')?'arrowDown':'exitSign'
+ secondExit.key='exitSign'
+ secondExit.pos[2]=has('exit')?clamp(pov.z-3.87,-35.7,-25.22):-25.22
  clocksInWing.forEach((c,i)=>c.key=has(['first','clock','dial'][i])?(i===2?'sixClock':'wrongClock'):'clock')
  wingDetails(has)
  ghostOut(otherGirl);secondShadow.hidden=true
- stacked.forEach(a=>a.hidden=!has('chair'))
- hanging.forEach((a,i)=>{a.hidden=!has('rain');a.pos=[1.14+.23*Math.sin(i),2.31+.23*Math.cos(i),-31.1-i*.76]})
+ lostFixtures(has)
  for(let obj of alarms)obj.hidden=!task.run
  if(task.run||wingState.entry){
   ghostOut(classmate)
@@ -3488,6 +3520,137 @@ function poseWing(){
  }
  ghostOut(pursuer)
  walkPast(has)
+}
+
+// The ordinary passer continues on her own route. These students have no
+// gait, only swivelling heads and a delayed turn of the shoulders.
+zone=4
+geo('whiteUniform',()=>{
+ shape([[.257,.297,.172],[.54,.29,.153],[.957,.185,.128],[1.31,.216,.148],[1.388,.166,.119],[1.417,.093,.087]],'maskpaper',20)
+ for(const s of [-1,1]){
+  R([s*.097,.048,0],[s*.091,.304,0],.047,'silt',10,.065)
+  ball(s*.103,.056,.042,.07,.056,.125,'blackhair')
+  R([s*.161,1.34,0],[s*.257,1.18,.021],.08,'maskpaper',10,.069)
+  R([s*.257,1.18,.021],[s*.274,.815,.053],.068,'maskpaper',10,.058)
+  R([s*.269,.811,.055],[s*.27,.71,.062],.038,'silt',10,.029)
+  for(let i=0;i<4;i++)R([s*.27+(i-1.5)*.013,.724,.065],[s*.27+(i-1.5)*.018,.63-.015*Math.sin(i),.092],.009,'silt',6,.004)
+  R([s*.078,1.404,.083],[0,1.224,.155],.015,'oxblood',7)
+ }
+ R([0,1.365,0],[0,1.596,0],.056,'silt',11)
+ B(0,1.159,.168,.073,.079,.009,'oxblood')
+})
+geo('uncombed',()=>{
+ use('invertedFace',0,0,0)
+ for(let i=-9;i<=9;i++){
+  const x=i*.016
+  const z=.07-.00092*i*i
+  R([x,.107,-.067],[x*1.14,-.184,-.104],.035,'blackhair',7,.032)
+  R([x*1.14,-.184,-.104],[x*1.29,-.66-.148*Math.sin(i*1.291),-.201+z],.032,'blackhair',7,.008)
+  if(i%3!==1){
+   const a=[x*.76,.163,.064],b=[x,.062+.017*Math.cos(i),.178-.0011*i*i]
+   R(a,b,.02,'blackhair',6,.009)
+   R(b,[x*1.47,-.098-.038*Math.abs(i),.215-.00082*i*i],.009,'blackhair',6,.002)
+  }
+ }
+})
+const windowClass=Array.from({length:5},()=>({
+ body:putObj('whiteUniform'),head:putObj('uncombed'),shadow:putObj('carShade')
+}))
+geo('emptyPassenger',()=>{
+ use('chair',0,0,0)
+ shape([[.47,.16,.133],[.62,.188,.161],[1.01,.224,.121],[1.074,.094,.084]],'soaked')
+ for(const s of [-1,1]){
+  R([s*.189,1,.013],[s*.246,.73,.021],.065,'soaked')
+  R([s*.246,.73,.021],[s*.208,.37,.13],.043,'silt')
+  R([s*.081,.561,0],[s*.091,.54,.29],.071,'soaked')
+  R([s*.091,.54,.29],[s*.101,.09,.313],.055,'soaked')
+  ball(s*.103,.071,.368,.068,.074,.136,'blackhair')
+ }
+})
+geo('hangingHair',()=>{
+ for(let i=-11;i<=11;i++){
+  const x=i*.014
+  R([x,.053,-.059],[x*1.342,.436,.014],.021,'blackhair',6,.016)
+  R([x*1.342,.436,.014],[x*1.65,.92+.19*Math.cos(i*6.7),.146],.016,'blackhair',6,.003)
+ }
+})
+const ceilingGuest=putObj('bentFace'),longLocks=putObj('hangingHair')
+const parasolEyes=hanging.map(()=>putObj('bentFace'))
+map('onlyHours','#dbd8c8',(g,r,t,l)=>{
+ for(let i=1;i<=60;i++){
+  const a=i*TAU/60,x=Math.sin(a),y=-Math.cos(a)
+  l(256+x*235,256+y*235,256+x*219,256+y*219,i%5?2:6,'#272b2f')
+  if(!(i%5))t(String(i/5),256+x*179,256+y*179,58,'#16191c','Arial',700)
+ }
+},2)
+geo('hoursOnly',()=>{
+ use('clock',0,0,0)
+ for(let i=0;i<48;i++){
+  const u=i*pi/24,v=(i+1)*pi/24
+  const uv=a=>[.5+.5*Math.cos(a),.5-.5*Math.sin(a)]
+  tri([0,0,.031],[.231*Math.cos(u),.231*Math.sin(u),.031],[.231*Math.cos(v),.231*Math.sin(v),.031],'onlyHours',[[.5,.5],uv(u),uv(v)])
+ }
+})
+const reversingHand=make('looseMinute',()=>{
+ B(0,.083,0,.014,.2,.005,'oxblood');B(0,0,0,.029,.029,.008,'iron')
+ B(.056,0,0,.123,.017,.004,'dark')
+},1.449,2.419,-19.963,.018)
+function lostFixtures(has){
+ const crowd=has('windowRow'),single=has('windowGirl')
+ const passed=wingState.windowAt==null?-2:age-wingState.windowAt
+ windowClass.forEach(({body,head,shadow},i)=>{
+  body.hidden=head.hidden=shadow.hidden=!(crowd||single&&i===0)
+  if(body.hidden)return
+  const x=1.335,z=crowd?-16.69-i*1.178:-17.65
+  const t=passed-i*.029,p=ease(t/.167)
+  const angle=Math.atan2(Math.min(-.03,pov.x-x),pov.z-z)
+  const target=angle<-.5*pi?angle+TAU:angle
+  const heading=angle<-.5*pi&&p<1?target:angle
+  body.pos=shadow.pos=[x,0,z]
+  body.angle=pi*.5+(angle-pi*.5)*ease((t-.078)/.52)
+  head.angle=pi*.5+(heading-pi*.5)*p
+  head.pos=[x-.046*p,1.57+.018*Math.sin(4*i),z]
+  head.roll=(i%2?-.28:.224)*p;head.pitchX=.219*(1-p)
+ })
+ reversingHand.hidden=!has('clock')
+ if(!reversingHand.hidden){clocksInWing[1].key='hoursOnly';reversingHand.roll=age*3.72}
+ const forward=(x,z)=>Math.atan2(pov.x-x,pov.z-z)
+ const tilt=ease((7-Math.abs(pov.z+21.4))/5.7)
+ const bend=.304*tilt+.017*Math.sin(age*4.2)
+ const towerX=crowd?-.84:.937,direction=forward(towerX,-21.4)
+ stacked.forEach((o,i)=>{
+  o.hidden=!has('chair')
+  const height=.473*i
+  o.pos=[towerX+height*bend*Math.sin(direction),height*Math.cos(bend),-21.4+height*bend*Math.cos(direction)]
+  o.angle=direction+.316*Math.sin(i*2.92);o.pitchX=bend
+ })
+ invertedSeat.key='emptyPassenger'
+ ceilingGuest.hidden=longLocks.hidden=invertedSeat.hidden
+ if(!invertedSeat.hidden){
+  invertedSeat.pos=[.712,3.415,-13.88]
+  const yaw=forward(.712,-13.88),near=ease((8-Math.abs(pov.z+13.88))/4.1)
+  invertedSeat.angle=.08
+  ceilingGuest.pos=longLocks.pos=[.711,2.183,-13.836]
+  ceilingGuest.angle=longLocks.angle=yaw*near
+  ceilingGuest.roll=pi+.39*near;longLocks.roll=pi+.068*Math.sin(age*2.4)
+ }
+ frontRow.forEach((o,i)=>{
+  const w=ease((-pov.z-20.56-i*.24)/1.93)
+  const x=(i-2)*.511
+  o.pos=[x,0,-26.8+.396*w]
+  o.angle=pi*(1-w)+w*forward(x,o.pos[2])
+ })
+ hanging.forEach((o,i)=>{
+  const head=parasolEyes[i]
+  o.hidden=head.hidden=!has('rain')
+  const x=(i%2?-.862:.862)+.078*Math.sin(age+i),z=-30.52-i*.914
+  const down=ease((pov.z-z)*-.37+1.97)
+  o.pos=[x,2.73+.086*Math.sin(i+age*1.52)-.414*down,z]
+  o.pitchX=pi;o.roll=.148*Math.cos(age+i)
+  head.pos=[x,o.pos[1]-.417,z]
+  head.angle=forward(x,z);head.roll=.213*Math.sin(i+age)
+  head.pitchX=.11;head.scale=1.22
+ })
 }
 
 zone=2
@@ -3778,6 +3941,82 @@ const passingParts=[fallingReader,otherFace,crawlBody,...crawlArms.flatMap(a=>[a
 const landingShade=makeWalker()
 for(const p of [...passingParts,...climber.all,...landingShade.all])p.specter=true
 
+// In the return shot the hands are placed in the same three-dimensional space
+// as the iron bars and the flood water. These figures never move the collision line.
+zone=2
+geo('barFingers',()=>{
+ ball(0,0,.045,.067,.109,.047,'chalkSkin',13,9)
+ for(let f=0;f<4;f++){
+  const y=.067-.041*f
+  R([-.04,y,.049],[.035,y,.088],.018,'chalkSkin',8,.016)
+  R([.035,y,.088],[.059,y-.006,.024],.016,'chalkSkin',8,.014)
+  R([.059,y-.006,.024],[.024,y-.019,-.013],.014,'chalkSkin',7,.008)
+  R([.027,y-.014,-.008],[.014,y-.019,-.027],.008,'blackhair',6,.002)
+ }
+ R([-.019,-.081,.04],[-.046,.041,.007],.022,'chalkSkin',8,.014)
+})
+geo('drippingPalm',()=>{
+ ball(0,0,0,.089,.111,.044,'chalkSkin')
+ for(let j=-2;j<=2;j++){
+  const p=[j*.032,.054,0],m=[j*.043,.177-.013*j*j,.04],tip=[j*.058,.251-.018*j*j,.138]
+  R(p,m,.017,'chalkSkin',8,.012);R(m,tip,.012,'chalkSkin',8,.008)
+  R(tip,plus(tip,[0,-.024,.045]),.008,'blackhair',6,.002)
+ }
+})
+geo('waterShroud',()=>{
+ shape([[-.74,.37,.22],[-.36,.286,.142],[-.25,.322,.183],[-.195,.104,.09],[-.053,.07,.072]],'soaked',14)
+ for(let s of [-1,1])for(let i=0;i<6;i++){
+  const x=s*(.118+.014*i)
+  R([x,.077,.013],[x*1.32,-.31,.091],.026,'blackhair',8,.014)
+  R([x*1.32,-.31,.091],[x*1.72,-.6-.05*i,.24],.014,'blackhair',7,.002)
+ }
+})
+const returnGuests=[10,6].flatMap(n=>Array.from({length:3},(_,i)=>{
+ const start=layerSets[2].length
+ const makePart=key=>putObj(key,0,0,0,0,{storey:n,specter:true})
+ const head=makePart(['invertedFace','bentFace','keeperFace'][i])
+ const body=makePart('waterShroud')
+ const arms=[-1,1].map(side=>({side,arm:makePart('wraithArm'),fore:makePart('wraithArm'),hand:makePart(n===6?'drippingPalm':side===1-i%2*2&&i<2?'wraithClaw':'barFingers')}))
+ return {n,i,head,body,arms,pieces:layerSets[2].slice(start)}
+}))
+function poseReturnGuests(c,t){
+ const eye=stairsAt(c.s)
+ for(const {n,i,head,body,arms,pieces} of returnGuests){
+  const d=stairEdge(n)-c.s
+  const seen=c.up&&d>-6.3&&d<9.78
+  for(const p of pieces)p.hidden=!seen
+  if(!seen)continue
+  const wet=n===6,at=(x,y,z)=>vaultSpot(n,x,y,z)
+  const u=ease((d+1.64-.84*i)/2.53),a=t*2.9+i*2.08
+  const snap=ease((d-.39-.45*i)/.91)
+  const slide=ease((d-1.19)/3.84)
+  const x=wet?[.49,-.54,1.39][i]-.43*slide+.061*Math.sin(a):[.315,-.525,1.155][i]
+  const y=wet?-.245+u*(i===0?.678:.522)+.054*Math.sin(a):[1.64,1.21,1.88][i]-.255*(1-u)+.047*Math.sin(a)
+  const z=wet?[-5.39,-5.633,-5.831][i]+.132*snap:-6.543+.138*snap
+  head.pos=at(x,y,z)
+  const look=Math.atan2(eye.x-head.pos[0],eye.z-head.pos[2])
+  const dir=look-vaultAngle(n)
+  head.angle=vaultAngle(n)+Math.atan2(Math.sin(dir),Math.cos(dir))*(wet?.87:.6)
+  head.roll=(i===1?-.76:.29)+.184*Math.sin(a)-snap*(i===1?-.55:.37)
+  head.pitchX=wet?-.78+.12*i+.172*Math.cos(a):.12*Math.cos(a)+.167-.27*snap
+  head.scale=(wet?1.16:1.11)*(i===2?.87:1)
+  body.pos=at(x,y,z-.036);body.angle=vaultAngle(n)
+  for(const {side:s,arm,fore,hand} of arms){
+   const reach=ease((d+.91-.61*i-.21*s)/1.57)
+   const through=hand.key==='wraithClaw'
+   const stretch=through?ease((d-1.05-.37*i)/.62)*(1-ease((d-3.84)/1.076)):0
+   const palm=wet?at(x+s*.326,-.28+reach*(.579+.14*Math.sin(a+s)),z+.32+.153*snap):
+    at(x+s*(through?.21:.315),y+.017+.18*s+.063*Math.sin(a+s)-.136*stretch,-6.515+.244*reach+.457*stretch)
+   const elbow=wet?at(x+s*.42,y-.305,z+.146):at(x+s*(through?.21:.29),y-.34+.14*stretch,-6.5+.29*stretch)
+   pointArm(arm,at(x+s*.185,y-.275,z-.026),elbow)
+   pointArm(fore,elbow,palm)
+   hand.pos=palm;hand.angle=vaultAngle(n);hand.roll=wet?s*-.36:.025*Math.cos(a)
+   hand.pitchX=wet?-.416+.172*Math.sin(a):through?-.37-.17*Math.cos(a):0
+   if(through){hand.scale=1.21;hand.roll=.33*s+.194*Math.cos(a)}
+  }
+ }
+}
+
 // One jetty, two clocks. Reflection-only objects use the lake's mirrored camera.
 zone=0
 const landingZ=-6.60,planks=.183
@@ -4045,6 +4284,10 @@ function waterCut(a){
 
 // 416 from the top bunk. The sliding curtains, two rails and hands are all in world space.
 zone=1
+geo('innerHidingFold',()=>{
+ cloth(0,1.079,1.463,1.56,0,'curtain',13)
+ R([.527,1.481,.071],[.527,2.927,.071],.003,'wellSteel',6)
+})
 const nearFolds=[-1,1].map(s=>make('homeFold'+s,()=>{
  cloth(0,1.062,1.727,1.192,0,'curtain',11)
  for(let j=0;j<6;j++)B(j*.192-.465,2.922,0,.026,.074,.019,'white')
@@ -4110,11 +4353,19 @@ const slit=[-1,1].map(d=>make('halfCotton'+d,()=>{
 const seamBack=make('seamBack',()=>{
  B(0,2.36,0,.59,1.12,.023,'hollow')
 },-.851,0,-4.19,pi/2)
-for(let bare of [0,1])geo('receive'+bare,()=>{
+for(let variant of [0,1,2,3,4])geo('receive'+variant,()=>{
+ const bare=variant===1,hand=variant===2||variant===4?-1:1
  const skin=bare?'#927f79':'skin416'
- R([0,.374,-.395],[.004,.174,-.119],.089,'sleep416',16,.058)
- R([.004,.192,-.139],[0,.155,-.096],.062,'#97a0a5',16,.06)
- R([0,.168,-.117],[0,.012,.009],.045,skin,16,.042)
+ if(variant>=3){
+  // The last two wrists rise from this side of the fabric.
+  R([.057*hand,.56,.146],[0,.135,-.063],.09,'sleep416',16,.053)
+  R([.006*hand,.171,-.043],[0,.131,-.064],.056,'#97a0a5',16,.054)
+  R([0,.142,-.068],[0,.012,.009],.045,skin,16,.042)
+ }else{
+  R([0,.374,-.395],[.004,.174,-.119],.089,'sleep416',16,.058)
+  R([.004,.192,-.139],[0,.155,-.096],.062,'#97a0a5',16,.06)
+  R([0,.168,-.117],[0,.012,.009],.045,skin,16,.042)
+ }
  // Knot, double winding, tails and a single brass bead.
  if(!bare){
   for(let h of [0,.019])R([0,.077+h,-.042-.017*h/.019],[0,.094+h,-.056-.017*h/.019],.047,'ribbon416',18,.048)
@@ -4125,15 +4376,15 @@ for(let bare of [0,1])geo('receive'+bare,()=>{
  }
  ball(0,.008,.029,.066,.061,.037,skin,19,11)
  for(let i=0;i<4;i++){
-  const x=(i-1.5)*.029,long=[.081,.094,.082,.062][i]*(bare?1.36:1)
+  const x=(i-1.5)*.029*hand,long=[.081,.094,.082,.062][i]*(bare?1.36:1)
   let a=[x,-.021,.035],b=[x*1.34,-.019-long*.61,.076],c=[x*1.54,-.018-long,.127-i*.004]
   R(a,b,.016,skin,9,.014);ball(...b,.014,.016,.014,skin,8,6)
   R(b,c,.014,skin,9,.011);ball(...c,.011,.013,.011,skin,9,6)
   R(c,plus(c,[0,.015,.014]),.011,skin,8,.008)
  }
- R([-.045,.016,.028],[-.076,-.004,.078],.021,skin,10,.016)
- R([-.076,-.004,.078],[-.089,.014,.114],.016,skin,9,.013)
- ball(-.089,.014,.114,.013,.013,.013,skin,9,5)
+ R([-.045*hand,.016,.028],[-.076*hand,-.004,.078],.021,skin,10,.016)
+ R([-.076*hand,-.004,.078],[-.089*hand,.014,.114],.016,skin,9,.013)
+ ball(-.089*hand,.014,.114,.013,.013,.013,skin,9,5)
 })
 const offeredPalms=[putObj('receive0'),putObj('receive0')]
 geo('loan0',()=>{
@@ -4167,7 +4418,11 @@ function poseRail(t){
  const q=roomState,active=q.inBed&&!cinema
  for(let a of bunkProps)a.hidden=!active
  for(let [i,a] of nearFolds.entries()){
-  a.pos[2]=-4.19+(i?1:-1)*(active?1.11-.58*q.fold:.537)
+  const aperture=clamp(.135*innerWidth/innerHeight,.157,.264)
+  a.key=active?'innerHidingFold':'homeFold'+(i?1:-1)
+  a.pos[0]=active?-.036+.027*q.push:.887
+  a.pos[2]=-4.19+(i?1:-1)*(active?.528+aperture*q.peek:.537)
+  a.roll=active?(i?1:-1)*.012*q.peek:0
  }
  if(!active)return
  chickBell.pos=[-.661,2.795,-4.471]
@@ -4187,15 +4442,16 @@ function poseRail(t){
   if(a.hidden)continue
   const side=i?1:-1,r=after?q.extra:i&&q.phase==='reach'?ease((q.clock-.774)/.732):q.reach
   if(!r){a.hidden=true;continue}
-  a.key='receive'+(q.kind==='bare'&&!after?1:0)
+  a.key='receive'+(after?3+i:q.kind==='bare'?1:i?2:0)
+  a.scale=after?.86:1
   a.angle=pi/2-side*.069
   a.roll=side*.104+.039*Math.sin(t*2.34+i)
   a.pitchX=.067*Math.sin(t*1.84+i)
   const spread=both?.121:0
   a.pos=[-.911+.406*r,2.134+.135*(1-r)+.005*Math.cos(2.08*t+i),-4.19-side*spread]
   if(after){
-   a.pos=[-.096-.09*r,1.969+.184*r,-4.19-side*(.276-.19*r)]
-   a.roll=pi+side*.28;a.pitchX=-.27
+   a.pos=[.103+.013*r,1.64+.399*r+.018*side,-4.19-side*(.15-.056*r)]
+   a.roll=pi+side*.138;a.pitchX=-.121
   }
  }
  const take=q.transfer,carry=take>.99?1-q.reach:0
@@ -4238,10 +4494,15 @@ uniform float extinguished,staggered,descent;
 uniform float flip,time,power,brightness,season,unreal,cloudTex;
 uniform int scene; uniform sampler2D monitor; uniform float screenLens, lampLevel;
 uniform vec2 beam;
-uniform float mood,wellPlane,wellRole;
+uniform float mood,wellPlane,wellRole,floodRise;
 uniform vec3 stacksInfo;
 uniform vec3 lakeAction;uniform vec4 darkWater;
-uniform vec4 railPulse;
+uniform vec4 railPulse,bunk;
+float shadowBone(vec2 pt,vec2 a,vec2 b,float w){
+ vec2 line=b-a;
+ float u=clamp(dot(pt-a,line)/max(.0001,dot(line,line)),0.,1.);
+ return 1.-smoothstep(.62*w,w+.008,length(pt-mix(a,b,u)));
+}
 uniform vec2 res;
 in vec3 P,N,C;in vec2 UV;flat in float I,K;out vec4 frag;
 float sat(float a){return clamp(a,0.,1.);}
@@ -4529,15 +4790,42 @@ void main(){
     light+=vec3(.86,.65,.43)*dotlamp(vec3(1.01,2.207,-4.242),n,.169)*2.42*railPulse.z;
     light+=vec3(1.42,1.08,.76)*dotlamp(vec3(-.177,2.41,-4.192),n,.43)*1.53;
     if(x>-.884&&x<-.722&&abs(z+4.19)<1.082&&y>1.88&&y<2.926){
-     float lean=railPulse.w;
-     vec2 d=vec2(z+4.116+.155*lean+.005*sin(time*.91),y-2.391+.058*lean-.011*sin(time*1.96));
-     float halo=fall(length(vec2((z+4.56)*1.92,(y-2.39)*2.54)));
-     vec3 behind=vec3(1.46,.78,.38)*halo*(.74+.32*railPulse.y);
-     float h=length(d/vec2(.144,.179));
-     float shoulder=length((d+vec2(-.048,.386))/vec2(.288,.294));
-     float locks=length((d+vec2(-.059,.146))/vec2(.132,.18));
-     float shadow=1.-smoothstep(.56,1.22,min(min(h,shoulder),locks));
-     light=(light*.72+behind*(.69+.31*abs(n.x)))*(1.-(.594+.226*lean)*shadow);
+     // Backlit cotton. The arm, palm and five fingers are projected
+     // onto the cloth independently of the wrist poking out of the seam.
+     vec2 p=vec2(z+4.19,y-2.124);
+     float u=bunk.z;
+     float breath=.008*sin(time*1.56);
+     vec2 d=p-vec2(.228+.017*bunk.w-.015*u,.204+breath-.016*bunk.w);
+     float h=length(d/vec2(.107,.134));
+     float locks=length((d+vec2(-.052,.109))/vec2(.105,.188));
+     float shoulder=length((d+vec2(-.04,.296))/vec2(.214,.21));
+     float shade=1.-smoothstep(.86,1.16,min(min(h,shoulder),locks));
+     vec2 elbow=vec2(.278+.091*u,-.198+.286*u);
+     vec2 palm=vec2(.241+.109*u,-.201+.535*u);
+     shade=max(shade,shadowBone(p,vec2(.286,.017),elbow,.054));
+     shade=max(shade,shadowBone(p,elbow,palm,.036));
+     shade=max(shade,shadowBone(p,palm,palm+vec2(.008,.055),.049));
+     for(int j=-2;j<=2;j++){
+      float k=float(j);
+      shade=max(shade,shadowBone(p,palm+vec2(.016*k,.052),palm+vec2(.029*k,.142-.014*k*k),.011));
+     }
+     float halo=fall(length((p-vec2(.35,.217))*2.9));
+     vec3 gold=vec3(1.62,1.047,.61)*halo*(1.24+.17*railPulse.y);
+     light=(light*.44+gold*(.835+.165*abs(n.x)))*(1.-.954*shade);
+    }
+    if(x>-.146&&x<.057&&abs(z+4.19)<1.144&&y>1.475){
+     vec2 p=vec2(z+4.19,y-2.095);
+     float k=bunk.y;
+     vec2 q=p-vec2(.248-.304*k,-.163+.169*k);
+     float head=1.-smoothstep(.79,1.14,length((q-vec2(-.161,.081))/vec2(.146,.194)));
+     float hand=shadowBone(q,vec2(.015,-.212),vec2(.012,.01),.058);
+     hand=max(hand,shadowBone(q,vec2(.012,.03),vec2(.014,.08),.069));
+     for(int j=-2;j<=2;j++){
+      float f=float(j);
+      hand=max(hand,shadowBone(q,vec2(.021*f,.064),vec2(.049*f,.216-.021*f*f),.015));
+     }
+     vec3 glow=vec3(.36,.47,.58)+vec3(1.66,.91,.56)*fall(length(p)*3.8);
+     light=glow*(.42+.58*abs(n.x))*(1.-max(head*.78,hand*.96)*smoothstep(.05,.58,k));
     }
   }
   if(lampLevel<0.)light+=vec3(.26,.59,.72)*dotlamp(vec3(.144,1.3,-5.658),n,.68)*1.82;
@@ -4635,8 +4923,17 @@ void main(){
  float wet=outd?(.72+sat(w1*5.+.32)*.45):.52;
  if(lib){
   float ripple=sin(time*4.87+length(P.xz-vec2(-1.49,5.12))*42.)*.003;
+  float wake=0.;
+  if(floodRise>0.){
+   for(int j=0;j<3;j++){
+    vec2 center=j==0?vec2(-.44,5.28):j==1?vec2(.61,5.51):vec2(-1.34,5.66);
+    float radius=length(P.xz-center);
+    wake+=sin(47.*radius-time*9.75)*exp(-radius*2.6)*floodRise;
+   }
+   ripple+=.037*wake;
+  }
   ref=reflected(st+vec2(.005*w1,ripple+w1*.037),vec2(.001,.002));
-  color=color*vec3(.114,.211,.235)+ref*.82+vec3(.012,.044,.058);
+  color=color*vec3(.114,.211,.235)+ref*.82+vec3(.012,.044,.058)+vec3(.21,.52,.58)*abs(wake);
  }else color=color*(outd?.76:.94)+ref*wet*(.14+.56*pow(1.-look,1.8));
  }
  if(K==1.)color=vec3(.89,1.,.906)*1.03;
@@ -4692,6 +4989,10 @@ float fog=1.-exp(-(lake?.0044:gate?.008:room?.016:lib?.025:.021)*dist);
    if(K==1.||K==7.)red=vec3(1.31,.229,.09);
    if(K==13.||K==11.)red=mix(red,color,.58);
    color=mix(color,red,alarm);
+  }
+  if(wellRole>.5&&stacksInfo.y>.5&&z>4.7&&y< -16.3&&y> -31.){
+   color=mix(color,base*vec3(.59,.656,.756)*(.72+.53*abs(dot(n,V))),.57);
+   if(K==11.)color=base*1.33;
   }
   vec3 moon=vec3(.017,.032,.045)+vec3(.122,.223,.286)*base*fall(dist*.283);
   moon+=vec3(.014,.033,.044)*fall((abs(x)-1.03)*.92);
@@ -4824,6 +5125,7 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
  gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',k===2?cart.sweep:mood);f1('wellPlane',k===2?-6*stairH+.021:0)
+ f1('floodRise',k===2&&cart.up?ease((stairEdge(6)-cart.s+1.7)/2.48):0)
  f3('stacksInfo',[k===2?cart.fade:1,k===2&&cart.up?1:0,0])
  gl.uniform4f(idU('crossing'),k===6&&river.shadow?river.shadow.pass:0,k===6?river.from:1,k===6?river.course:0,k===6?river.distance:0)
  f1('boatX',k===6?river.x:0)
@@ -4832,6 +5134,7 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  gl.uniform4f(idU('darkWater'),ripple?ripple[0]:0,ripple?ripple[2]:0,ripple?takeClock.ring:0,ripple?finishState.t:0)
  f3('lakeAction',[k===0&&!opening?1:0,lampShot&&takeClock.time<task.at?1:0,lampShot&&takeClock.time<task.at+task.lag?1:0])
  const bed=k===1&&!cinema&&roomState.phase!=='entry'&&roomState.phase!=='climb'
+ gl.uniform4f(idU('bunk'),bed?roomState.peek:0,bed?roomState.push:0,bed?roomState.arm:0,bed&&roomState.kind==='copy'?1:0)
  gl.uniform4f(idU('railPulse'),bed?1:0,bed?roomState.far:0,bed?roomState.near:0,bed?roomState.bend:0)
  let items=layerSets[k]
  gl.uniform2f(idU('cropOrigin'),0,0)
@@ -5078,7 +5381,7 @@ const nightRules=[
  '黑影过船底，停桨，停鼓。',
  '有异常就掉头，没异常就直走。',
  '有人问校名，别说自己的。',
- '一根红绳，只认一只手。'
+ '红绳可以借，影子借不走。'
 ]
 const notes=[
  '我还没举起摄影机。',
@@ -5087,7 +5390,7 @@ const notes=[
  '等人跨过那道缝。按钮上没有四〇四。',
  '一间教室两扇门。她走过以后，你再看一眼。',
  '黄灯我就松手了。它还数了半步。',
- '没戴红绳，或者伸出两只手，就把帘子拉上。'
+ '她隔着帘子伸手时，我看见她两只手还在膝盖上。'
 ]
 // The short field instructions belong to the current take. The handwritten
 // note and the unlabelled ten rules on the sheet remain separate.
@@ -5098,18 +5401,19 @@ const fieldNotes=[
  '让真人先进来，在伪人进门前按一次关门。',
  '有异常就掉头走，没异常就往前走。\n判断正确，往回走也能进入下一段。\n连过 8 段才能出去，走错就回入口。',
  '灯灭时前进，红灯亮起前停下。',
- '一只手戴红绳，递东西。没红绳或有两只手，就拉帘。'
+ '一只手，腕上有红绳。对床的影子也会抬手。\n缺一样就拉帘。'
 ]
 const runNote='左右避开桌椅，别让身后的人追上。'
 // The archive, the verdicts and the draw share these keys. One selection per family.
 const wingArchive={
  '教室门牌':{swap:'103 教室的两扇门挂着不同的号码',last:'最后一块门牌写着 404',reverse:'教室门牌从 104 倒着排到了 101',all:'门牌全变成了 404'},
- '钟表':{first:'第一只钟的数字是反着排的',clock:'第二只钟的数字是反着排的',dial:'第三只钟上有两个 6',upside:'第二只钟整个倒挂着'},
- '安全出口':{sign:'第一块安全出口的箭头朝下',exit:'第二块安全出口的箭头朝下',invert:'第二块安全出口的字和箭头都倒了过来'},
+ '钟表':{first:'第一只钟的数字是反着排的',clock:'第二只钟的指针在飞快地倒转',dial:'第三只钟上有两个 6',upside:'第二只钟整个倒挂着'},
+ '安全出口':{sign:'第一块安全出口的箭头朝下',exit:'第二块安全出口的牌子一直跟着你走',invert:'第二块安全出口的字和箭头都倒了过来'},
  '路过的同学':{turn:'经过的女生把头拧到了背后',float:'女生的双脚没有着地',back:'女生是倒着走过来的',follow:'擦肩后，女生一直紧贴在你身后',gaze:'擦肩时，女生一直转头盯着你',pale:'女生靠近时露出了一张鬼脸',still:'擦肩后，女生停在原地，连迈出去的脚也没落下',twins:'走来两个一模一样的女生，连步子都一样'},
  '顶灯':{across:'一盏顶灯横着装在走廊里',gap:'中间少了一盏顶灯',zigzag:'顶灯一左一右地错开了',wave:'顶灯从远到近一盏接一盏地熄灭'},
  '教室门':{knock:'教室里有人敲门，门板跟着震动',ajar:'你走近时，教室门自己打开了',hands:'两只手印贴在教室门的玻璃上'},
- '杂物':{rain:'走廊尽头悬着一排红伞',chair:'走廊中间有两把椅子叠在一起',dangling:'有把椅子倒挂在天花板上',audience:'一排椅子正对着你'}
+ '杂物':{rain:'悬空的红伞下有几张人脸在看你',chair:'椅子叠到了顶灯，正朝你倾斜',dangling:'天花板上的椅子坐着一个头发垂下来的人',audience:'整排空椅子都跟着你转了过来'},
+ '窗边':{windowGirl:'窗边的白衣女生突然转向你',windowRow:'窗边一排白衣女生同时扭头看你'}
 }
 const wingClues=Object.assign({},...Object.values(wingArchive))
 const levels=notes.map((note,i)=>({title:['湖边素材','跟船','地下书库','下行','长镜头','返校','隔帘递物'][i],unit:['条','程','次','站','段','次','夜'][i],note}))
@@ -5125,7 +5429,7 @@ const intruders={back:'她倒着进来了。',float:'那双鞋一直悬在地上
 Object.assign(intruders,{
  snap:'进门前，她的头突然歪到了肩上。',split:'那张嘴一直裂到了两只耳朵下面。',
  reverseCrawl:'它趴在地上，脚朝前倒爬进来了。',veil:'白衣下面没有脚。',shade:'那团黑影从侧门扑了进来。',
- ceiling:'它是从天花板上爬进来的。',crawl:'它是贴着地面爬进来的。'
+ ceiling:'它是从天花板上爬进来的。',crawl:'它是贴着地面爬进来的。',wall:'它沿着墙爬到了电梯门口。'
 })
 // Each set includes a late reveal, a concealed crawler and an ambush.
 // Times are absolute threshold crossings, shared by rendering and judgement.
@@ -5133,13 +5437,21 @@ function rideDeck(){
  const reveals=shuffle(['snap','split'])
  const plain=shuffle(['back','float','blank','arms','tilt','double','neck','lantern','hanger','turn','book','paper'])
  const mid=shuffle([
-  ['ok','ok','reverseCrawl'],
-  ['ok','shade'],
+  ['ok','ok','reverseCrawl','ceiling'],
+  ['ok','shade','wall'],
   [reveals.pop(),chooseOne(['neck','double','veil'])]
  ])
- const late=shuffle([['ok',chooseOne(['veil','ceiling','crawl']),plain.pop()],['ok','ok',plain.pop()]])
- const cast=[['ok'],[reveals.pop()],...mid,['ceiling','crawl'],...late]
- return [8,7,6,5,4,404,3,2].map((floor,i)=>{
+ // Same number on the dial twice, but only one visit is quiet. Additional
+ // attackers use separate routes: ceiling, wall, floor and side doorway.
+ const late=shuffle([['ok'],['ok','wall',plain.pop()],['ok','ok',chooseOne(['crawl','veil']),plain.pop()]])
+ // Vary the one all-human stop across both sides of the missing floor.
+ if(Math.random()<.5){
+  const j=Math.floor(Math.random()*mid.length),k=late.findIndex(a=>a.length===1)
+  ;[mid[j],late[k]]=[late[k],mid[j]]
+ }
+ const cast=[['ok','veil'],[reveals.pop()],...mid,['ceiling','crawl',plain.pop()],
+   ...late,['wall',chooseOne(['crawl','reverseCrawl']),chooseOne(['ceiling','veil'])]]
+ return [8,7,6,5,4,404,4,3,2,0].map((floor,i)=>{
   const sign=chooseOne([-1,1]),start=floor===404?1.58:.37
   const realCount=cast[i].filter(k=>k==='ok').length
   const first=start+(i===0?6.65:4.5+Math.random()*1.12)
@@ -5148,13 +5460,13 @@ function rideDeck(){
   const station={id:0,floor}
   station.riders=cast[i].map((kind,j)=>{
    const human=kind==='ok',door=kind==='shade'
-   const dash=door||kind==='reverseCrawl'||kind==='crawl'||kind==='snap'||(!human&&i>5&&j===realCount)
+   const dash=door||kind==='wall'||kind==='reverseCrawl'||kind==='crawl'||kind==='snap'||(!human&&i>5&&j===realCount)
    let at=first+(human?j*.14:realCount?1.96+Math.random()*.34+(j-realCount)*.93:j*1.26)
    if(door)at=first+2.37
-   const side=door?-sign:cast[i].length===1||kind==='reverseCrawl'?0:!human&&realCount===2?0:j%2?-sign:sign
+   const side=door?-sign:kind==='wall'?sign:cast[i].length===1||kind==='reverseCrawl'?0:j%2?-sign:sign
    const ready=door?at-2.19:start
-   const distance=door?5.82:human||!j?leadIn:19.11+Math.random()*1.64
-   return {kind,at,ready,side,distance,door,dash,foot:ready,real:clothes[j],
+   const distance=door?5.82:human||!j?leadIn:17.89+j*.77+Math.random()*.81
+   return {kind,at,ready,side,distance,door,dash,foot:ready,real:clothes[j%clothes.length],
     reveal:at-(kind==='split'?1.63:1.48),pace:human?step:.83+Math.random()*.39,
     stagger:kind==='veil'||kind==='split'||(!dash&&!human&&Math.random()<.38)}
   })
@@ -5164,18 +5476,30 @@ function rideDeck(){
 // Eight physical decisions. Consecutive quiet stretches can occur even near the exit.
 function hallDeck(){
  const clear=new Set()
- if(Math.random()<.42){clear.add(4);clear.add(5)}
- const target=chooseOne([2,3,3])
- if(clear.size<target&&Math.random()<.51)clear.add(0)
+ const target=chooseOne([1,2,2,3])
+ if(target>=2&&Math.random()<.47){clear.add(4);clear.add(5)}
+ if(clear.size<target&&Math.random()<.42)clear.add(0)
  for(const i of shuffle([0,1,2,3,4,5,6])){
   if(clear.size>=target)break
-  if(clear.size>=2&&[[i-2,i-1],[i-1,i+1],[i+1,i+2]].some(pair=>pair.every(n=>clear.has(n))))continue
+  if([[i-2,i-1],[i-1,i+1],[i+1,i+2]].some(pair=>pair.every(n=>clear.has(n))))continue
   clear.add(i)
  }
- const bags=Object.values(wingArchive).map(group=>shuffle(Object.keys(group)))
+ // Draw families before individual props. Refill only from families not
+ // used on this segment. Numbers, clocks and signs share a single slot.
+ const stock=Object.values(wingArchive).map(group=>shuffle(Object.keys(group)))
+ const windowAt=chooseOne([1,2,3,4,5,6,7].filter(i=>!clear.has(i)))
+ const last=new Map()
  return Array.from({length:8},(_,i)=>{
-  let count=clear.has(i)?0:i<2?1:i<5?chooseOne([1,1,2]):i<7?chooseOne([2,2,3]):chooseOne([3,4])
-  const faults=shuffle(bags.filter(b=>b.length)).slice(0,count).map(b=>b.pop())
+  const count=clear.has(i)?0:i<2?1:i<5?chooseOne([1,1,2]):i<7?chooseOne([2,2,3]):chooseOne([3,4])
+  const picks=i===windowAt?[7]:[]
+  const group=k=>k<3?'print':k
+  const candidates=shuffle([0,1,2,3,4,5,6]).filter(k=>stock[k].length)
+  candidates.sort((a,b)=>(last.get(group(a))??-4)-(last.get(group(b))??-4))
+  for(const k of candidates){
+   if(picks.length>=count)break
+   if(!picks.some(p=>group(p)===group(k)))picks.push(k)
+  }
+  const faults=picks.map(k=>{last.set(group(k),i);return stock[k].pop()})
   return {id:faults.length?20:0,faults}
  }).concat({id:0,run:true,faults:[]})
 }
@@ -5202,7 +5526,7 @@ let level=0,loc=0,deck=[],round=0,task={},age=0,pov={},gate={},cart={},aboard=[]
 let won=false,menuOpen=false,readingRules=false,practice=false,savedShift=null,elapsed=0
 let sprintOnly=false,seenPages=new Set(),keys=new Set(),stickVec=[0,0],heldGo=false,stepBeat=0,nextCreak=6,toastTime=0
 let jolt=0,mood=0,beam=[.5,.5],zoom=false,torch=false,attempts=0,rideCount=0,started=false
-let data={best:0,soft:!matchMedia('(prefers-reduced-motion: reduce)').matches,clears:0,hard:false}
+let data={rumble:!matchMedia('(prefers-reduced-motion: reduce)').matches,best:0,soft:!matchMedia('(prefers-reduced-motion: reduce)').matches,clears:0,hard:false}
 const safeTest=cv.hasAttribute('data-test')
 try{
  if(!safeTest){
@@ -5259,7 +5583,7 @@ function field(){
  let aspect=innerWidth/innerHeight,w=[1.256,.824,1.18,1.32,1.245,1.43,1.581][loc]
  // At the bridge, frame the speakers above the choices even on a portrait screen.
  if(loc===6&&pov.atBridge)w-=.73*pov.atBridge
- if(loc===1&&roomState.inBed)return Math.max(pov.angle,2*Math.atan(.291/aspect))
+ if(loc===1&&roomState.inBed)return Math.max(pov.angle,2*Math.atan(.49/aspect))
  if(loc===5&&task.floor===404)w-=.48*ease((cab.time-1.32)/.93)*(1-ease((cab.drop||0)*2))
  if(loc===2)w=cart.state==='tape'||cart.state==='turn'?1.065:1.131
  let angle=Math.max(pov.angle,Math.min(loc===2?2.185:1.94,2*Math.atan(w*.5/aspect)))
@@ -5273,6 +5597,7 @@ function chapter(f,fromRun=false){
 
 }
 function enterRound(lobby=false){
+ stopRumble()
  releaseKeys();finishState=null;age=0;mark=null;won=false;menuOpen=readingRules=false;jolt=0;torch=false;toast('');stepBeat=0;nextCreak=5.9
  $('passedDrill').hidden=$('reply').hidden=$('credits').hidden=$('manual').hidden=$('cover').hidden=$('doorTag').hidden=$('retryRow').hidden=true
  $('bottom').hidden=false;$('black').style.opacity=0;$('evidence').replaceChildren();$('pulse').replaceChildren()
@@ -5375,13 +5700,14 @@ function failureLabel(){
 function failureRestart(){return !practice&&data.hard?0:level}
 function resolveRound(good,note,admit=false){
  if(finishState||panelOpen())return
+ stopRumble()
  releaseKeys();toast('');$('evidence').replaceChildren();$('brief').hidden=true
  let end=round+1===deck.length&&(loc!==5||task.lobby)
  let duration=!good?Infinity:end&&!practice?3.18:loc===5&&!task.lobby?1.74:loc===4?1.53:end?1.42:1.05
  if(loc===5&&!task.lobby){
   if(!good)home()
   else{
-   cab.dest=deck[round+1]?.floor||1
+   cab.dest=deck[round+1]?.floor??1
    cab.latched=cab.open<.01
    cab.eye={...pov};zoom=false
    cue('motor',.36,0,.89)
@@ -5476,6 +5802,7 @@ function showRules(plain){
  }
 }
 function restView(){
+ stopRumble()
  if(finishState?.shock){jolt=0;finishState.shock=false;forcePaint=true}
  if(asideTime>0){asideTime=0;jolt=0;forcePaint=true}
  if(finishState&&!finishState.good)$('black').style.opacity=0
@@ -5493,6 +5820,8 @@ function closeRules(){
  $('manual').hidden=true;$('hud').inert=$('reply').inert=false;document.body.classList.remove('reading')
 }
 function setMode(){
+ $('rumble').checked=data.rumble
+ $('rumbleText').textContent=typeof navigator.vibrate==='function'?'书库返程时使用短震和镜头震颤。':'当前浏览器仅支持书库镜头震颤。'
  $('hard').checked=data.hard
  $('modeText').textContent=data.hard?'主线失误从湖边重来，走廊方向判错回入口。':'主线只重试当前关卡。单关练习不影响主线。'
 }
@@ -5596,7 +5925,7 @@ function tick(dt){
 function drawWorld(angle){
  tableau(elapsed)
  if(loc===6&&pov.shotAngle!=null)angle=pov.shotAngle
- mood=task.run?ease((chase.intro-.13)/.86):loc===5&&task.floor===404?.87:loc===3?(gate.signal==='stop'?1:gate.signal==='warn'?.36:0):loc===5&&finishState&&!finishState.good?1:0
+ mood=task.run?ease((chase.intro-.13)/.86):loc===5&&task.floor===404?.87:loc===5&&task.floor===0?.66:loc===3?(gate.signal==='stop'?1:gate.signal==='warn'?.36:0):loc===5&&finishState&&!finishState.good?1:0
  let odd=task.id>0&&loc===4
  render(loc,[pov.x,pov.y,pov.z],pov.a,pov.p,angle,elapsed,torch?1:0,odd,[1.22,1.18,1.14,1.13,1.09,1.15,1.14][loc])
 }
@@ -6436,19 +6765,22 @@ function alarmIntro(dt){
  rearScreen()
 }
 
-// Each request stays open until the player makes a decision. No sound or timing tests.
+// Inside the player's own curtain, neither time nor sound is evidence.
+// The hand and the silhouette remain in their final pose until a choice.
 const returns416=['钥匙','校园卡','录像带']
-const inbox416=['先把钥匙递给我。','校园卡也在你那儿吧？','还有最后那盘带子。']
+const inbox416=['钥匙在你那儿吗？','校园卡也递给我吧。','还有那盘带子。']
 function quietRoom(){
- const fakes=shuffle(['bare','twin'])
- if(Math.random()<.5)fakes.push(chooseOne(['bare','twin']))
  const list=['friend','friend','friend']
- for(const fake of fakes){
-  // Never make the final hand a refusal.
-  list.splice(Math.floor(Math.random()*list.length),0,fake)
+ for(const kind of shuffle(['bare','twin','copy'])){
+  list.splice(Math.floor(Math.random()*list.length),0,kind)
+ }
+ // The stolen bracelet appears only after a real hand has been seen.
+ if(list.indexOf('copy')<list.indexOf('friend')){
+  list.splice(list.indexOf('copy'),1)
+  list.splice(list.indexOf('friend')+1,0,'copy')
  }
  return {phase:'entry',light:true,inBed:false,clock:0,time:0,at:0,count:0,list,
-  reach:0,gap:0,far:0,near:0,bend:0,transfer:0,extra:0,fold:0}
+  reach:0,gap:0,far:0,near:0,bend:0,transfer:0,extra:0,fold:0,peek:0,push:0,arm:0}
 }
 function railPanel(){
  panelButton('offer','','major',()=>returnAction(true))
@@ -6459,12 +6791,13 @@ function nextRoomStage(stage){
  roomState.phase=stage
  roomState.clock=0
 }
-function presentHand(){
+function hideAtHome(){
  const q=roomState
  q.kind=q.list[q.at]
- q.transfer=0;q.gap=0;q.fold=0;q.taken=false;q.reach=0
- nextRoomStage('reach')
- cue('linen',.29,q.kind==='bare'?-.37:.33,.81)
+ q.transfer=q.gap=q.fold=q.reach=q.peek=q.arm=q.push=0
+ q.taken=false
+ nextRoomStage('hide')
+ cue('buzz',.18,.38,.87)
 }
 function returnAction(give){
  const q=roomState
@@ -6472,6 +6805,10 @@ function returnAction(give){
  if(q.phase==='entry'&&give){
   q.light=false;nextRoomStage('climb');cue('switch',.46)
   setInstruction('');return
+ }
+ if(q.phase==='hide'&&give){
+  nextRoomStage('reach')
+  cue('linen',.33,-.31,.91);return
  }
  if(q.phase!=='decide')return
  q.give=give;q.valid=give===(q.kind==='friend')
@@ -6489,67 +6826,73 @@ function nightRoom(dt){
    q.inBed=true
    pov={x:.335,y:2.023,z:-4.19,a:-pi/2,p:.149,angle:1.01}
   }
-  if(t>1.21){$('lids').style.opacity=0;presentHand()}
+  if(t>1.21){$('lids').style.opacity=0;hideAtHome()}
   return
  }
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
- pov.y=2.023+(calm?0:.004*Math.sin(q.time*1.82))
- pov.p=.149+(calm?0:.003*Math.sin(q.time*.95))
- q.bend=.51+.28*Math.sin(q.time*1.83)
- q.far=.29*q.reach
- if(q.phase==='reach'){
-  q.gap=ease((t-.15)/.64)
-  q.reach=ease((t-.392)/.94)
-  if(t>1.55)nextRoomStage('decide')
+ if(q.phase==='hide'){
+  q.push=.58*ease(t/.69)*(1-ease((t-1)/1.05))
+ }else if(q.phase==='reach'){
+  q.peek=ease(t/.58);q.push*=1-q.peek
+  q.gap=ease((t-.412)/.6)
+  q.reach=ease((t-.612)/.926)
+  if(t>1.68)nextRoomStage('decide')
  }else if(q.phase==='give'||q.phase==='close'){
   if(q.give){
    q.transfer=ease(t/.61)
    if(t>.56&&!q.taken){q.taken=true;cue('latch',.18,0,1.28)}
    q.reach=1-ease((t-.72)/.69)
    q.gap=1-ease((t-1.1)/.57)
+   q.peek=1-ease((t-1.19)/.55)
   }else{
-   q.fold=ease(t/.47)*(1-ease((t-.82)/.52))
-   q.reach=1-ease(t/.47);q.gap=1-ease((t-.18)/.46)
+   q.reach=1-ease(t/.56);q.gap=1-ease((t-.18)/.46)
+   q.peek=1-ease(t/.368)
+   q.push=ease((t-.36)/.267)*(1-ease((t-1.01)/.474))
+   if(t>.417&&!q.taken){q.taken=true;cue('knock',.32,-.43,.77)}
   }
-  if(t>(q.give?1.76:1.37)){
+  if(t>(q.give?1.81:1.51)){
    if(!q.valid){
-    resolveRound(false,!q.give?'你拉上了床帘，挡住了小蕙戴红绳的手。':q.kind==='twin'?'两只手同时伸进来，你把东西递了出去。':'你把东西递给了没戴红绳的手。');return
+    const why=!q.give?'小蕙的手影也举起来了。你把她挡在了帘外。':
+     q.kind==='copy'?'红绳是真的。可对床的影子根本没抬手。':
+     q.kind==='twin'?'两只手同时伸进来，你把东西递了出去。':'你把东西递给了没戴红绳的手。'
+    resolveRound(false,why);return
    }
    if(q.give)q.count++
    q.at++
    if(q.count===3){nextRoomStage('after');cue('linen',.22,.72,.69)}
-   else presentHand()
+   else hideAtHome()
   }
  }else if(q.phase==='after'){
-  // After the curtain closes, the fingertips reappear on the camera side.
-  q.extra=ease((t-.59)/1.38);q.bend=1-ease(t/1.14)
-  if(t>=1.57&&!q.buzz){q.buzz=true;cue('buzz',.47,.34)}
-  if(t>3.04)resolveRound(true,recorderLines[level])
+  q.extra=ease((t-1.27)/1.42)
+  if(t>=.829&&!q.buzz){q.buzz=true;cue('buzz',.47,.34)}
+  if(t>4.11)resolveRound(true,recorderLines[level])
  }
+ q.arm=q.kind==='copy'?0:q.reach
+ q.near=q.push;q.bend=.19+.09*Math.sin(q.time*1.83)+.43*q.arm
+ q.far=.44*q.reach
+ pov.x=.405-.07*q.peek
+ pov.y=2.023+(calm?0:.004*Math.sin(q.time*1.82))
+ pov.p=.149+(calm?0:.003*Math.sin(q.time*.95))
 }
 function showRail(){
  const q=roomState,btn=$('offer'),no=$('closeFold')
  if(!btn)return
- const entry=q.phase==='entry',ready=q.phase==='decide',mobile=touchMode()
+ const entry=q.phase==='entry',hidden=q.phase==='hide',ready=q.phase==='decide',mobile=touchMode()
  const secs=Math.min(3599,Math.floor(q.time))
  $('clockRoom').textContent=secs<2?'23:59:'+pad2(58+secs):'00:'+pad2(Math.floor((secs-2)/60))+':'+pad2((secs-2)%60)
  $('clockRoom').hidden=q.phase==='climb'||q.phase==='after'
  $('bottom').hidden=['climb','after'].includes(q.phase)
- btn.disabled=!entry&&!ready;no.disabled=!ready;no.hidden=entry
- const caption=(entry?'走到床边':('递'+(returns416[q.count]||'过去')))+(mobile?'':entry?'　空格':'　1')
+ btn.disabled=!entry&&!hidden&&!ready;no.disabled=!ready;no.hidden=entry||hidden
+ const caption=(entry?'关灯，躲进床帘':hidden?'掀开一条缝':('递'+(returns416[q.count]||'过去')))+(mobile?'':entry||hidden?'　空格':'　1')
  if(btn.textContent!==caption)btn.textContent=caption
  const skip='拉上床帘'+(mobile?'':'　2')
  if(no.textContent!==skip)no.textContent=skip
- if(!entry&&q.inBed){
-  $('method').textContent='归还　'+q.count+' / 3'
-  setInstruction('')
- }
- const msg=$('nightLine')
- msg.hidden=!q.inBed||q.phase==='after'||q.phase==='climb'
- const line=inbox416[q.count]||''
+ if(!entry&&q.inBed)$('method').textContent='归还　'+q.count+' / 3'
+ const msg=$('nightLine'),after=q.phase==='after'
+ msg.hidden=!q.inBed||after&&!q.buzz||q.phase==='climb'||q.phase==='close'||q.phase==='give'||q.phase==='decide'||q.phase==='reach'&&q.clock>.42
+ const line=after?'你床上怎么有两个人？':inbox416[q.count]||''
  if(!msg.hidden&&msg.lastElementChild.textContent!==line)msg.lastElementChild.textContent=line
 }
-
 
 let cab={},passer={},takeClock={},wingState={}
 const pressing=()=>heldGo||keys.has('Space')
@@ -6591,6 +6934,12 @@ function approach(g,time){
  if(g.door){
   const u=ease((time-g.ready)/.43)
   return 5.82-u*.49-5.33*clamp((time-g.ready-.43)/1.76,0,1)**1.24
+ }
+ if(g.kind==='wall'){
+  const left=Math.max(0,g.at-time)
+  if(left<1.47)return 4.69*(left/1.47)**.89
+  const u=clamp((time-g.ready)/(g.at-g.ready-1.47),0,1)
+  return 4.69+(g.distance-4.69)*(1-u)**1.89
  }
  if(g.kind==='reverseCrawl'){
   // Down between the two pairs of shoes, then a pause and one last pull.
@@ -6751,6 +7100,14 @@ function passAlong(dt){
   if(pov.z<=-40.05){exitWing(false);return}
  }
  if(pov.z< -3.2)t.moving=true
+ const crowd=task.faults.includes('windowRow')
+ if(w.windowAt==null&&(crowd||task.faults.includes('windowGirl'))&&pov.z<=(crowd?-13.39:-14.41)){
+  w.windowAt=age
+  cue('linen',.32,.78,.53)
+ }
+ if(!w.scraped&&(task.faults.includes('audience')&&pov.z< -21.5||task.faults.includes('chair')&&pov.z< -16)){
+  w.scraped=true;cue('drag',.31,.39,.81)
+ }
  if(task.faults.includes('ajar')&&!w.opened&&pov.z< -16.4){
   w.opened=true;doors[4].want=1;cue('latch',.49,-.8,.74)
  }
@@ -6806,7 +7163,7 @@ function stairsAt(distance){
 // One encounter per band. Each deck is shuffled without replacement, including
 // the direction from which the figure passes. A late warning never spans a turn.
 function vaultOutages(up){
- const bands=up?[[9,10],[7,8],[5,6],[3,4],[1,2]]:[[1,2],[3,4],[5,6,7],[8,9]]
+ const bands=up?[[9],[7,8],[5],[3,4],[1,2]]:[[1,2],[3,4],[5,6,7],[8,9]]
  const cast=shuffle(up?['crawl','ceiling','lunge','double','tilt','side']:['pass','page','back','float','book'])
  return bands.map((band,i)=>{
   const n=chooseOne(band)
@@ -6816,7 +7173,7 @@ function vaultOutages(up){
  })
 }
 function landingCast(up){
- const choices=up?[[2,3],[7,8],[10,11]]:[[2,4],[8,9]]
+ const choices=up?[[2,3],[7,8],[11]]:[[2,4],[8,9]]
  return choices.map((pair,i)=>({n:chooseOne(pair),kind:up?['neck','turn','arms'][i]:['back','blank'][i]}))
 }
 function newVault(){
@@ -6846,6 +7203,41 @@ function collectTape(){
   stageVault('close');cue('switch',.32)
  }
 }
+// Pulse the handset only during return gameplay. Unsupported devices keep
+// the same diegetic camera impulse. Neither form carries a required clue.
+let vibratingVault=false
+function stopRumble(){
+ if(vibratingVault){try{navigator.vibrate(0)}catch{}}
+ vibratingVault=false
+ if(cart)cart.impact=0
+}
+function vaultImpact(strength,pattern){
+ if(!data.rumble||panelOpen()||document.hidden||loc!==2||!cart.up)return
+ cart.impact=Math.max(cart.impact||0,strength)
+ if(typeof navigator.vibrate!=='function'||safeTest&&!cv.hasAttribute('data-preview'))return
+ try{vibratingVault=navigator.vibrate(pattern)}catch{}
+}
+function returnPulses(c,dt){
+ const h=c.hunt
+ if(!h||c.state!=='up')return
+ if(c.event){if(c.impact||vibratingVault)stopRumble();return}
+ for(const n of [10,6]){
+  const d=stairEdge(n)-c.s
+  if(d>1.17&&d<4.2&&!h.visited.includes(n)){
+   h.visited.push(n)
+   vaultImpact(n===10?.98:.82,n===10?[55,61,87]:[33,44,33,75,58])
+   cue(n===10?'latch':'under',.49,.3,n===10?.68:1.14)
+   cue(n===10?'drag':'stroke',.42,-.28,.79)
+   h.pulse=1.08
+  }
+ }
+ h.pulse-=dt
+ if(h.pulse<=0){
+  const near=ease((10.5-h.gap)/8.5)
+  h.pulse=1.91-near*1.19
+  vaultImpact(.169+.251*near,[13+Math.round(near*15),89,9+Math.round(near*12)])
+ }
+}
 function beginAscent(){
  const c=cart
  // A key pressed during the turn is an intentional early start. Do not
@@ -6854,8 +7246,8 @@ function beginAscent(){
  else stageVault('up')
  c.s=vaultEnd;c.up=c.placed=c.tapeOut=true;c.queue=vaultOutages(true);c.landings=landingCast(true)
  c.sweep=1;c.fade=1;c.event=null;c.timeOnTape=4.88
- c.hunt={travel:-11.2,gap:11.2,wait:1.54,beat:0,foot:0,wave:0}
- cue('alarm',.22,.51,.75);vaultView()
+ c.hunt={visited:[],pulse:1.16,travel:-11.2,gap:11.2,wait:1.54,beat:0,foot:0,wave:0}
+ vaultImpact(.56,[30,67,42]);cue('alarm',.22,.51,.75);vaultView()
 }
 function touchVault(x,y){
  if(cart.state!=='tape')return
@@ -6958,6 +7350,7 @@ function closeGap(c,dt,speed){
 }
 function walkVault(dt){
  const c=cart
+ c.impact=Math.max(0,(c.impact||0)-dt*2.92)
  c.phase+=dt
  if(c.tapeOut)c.timeOnTape+=dt
  if(onStairs()){
@@ -6982,7 +7375,7 @@ function walkVault(dt){
    if(c.s>=vaultEnd&&!c.up){stageVault('tape');cue('motor',.17)}
    if(c.s<=0&&c.up){stageVault('board');cue('latch',.36)}
   }
-  if(c.state==='up')closeGap(c,dt,speed)
+  if(c.state==='up'){closeGap(c,dt,speed);returnPulses(c,dt)}
   if(c.up&&c.s<16&&!c.detach){c.detach=true;cue('motor',.27,.41,.78)}
  }else if(c.state==='turn'){
   c.sweep=ease((c.phase-1.83)/.96)
@@ -7031,8 +7424,16 @@ function vaultView(){
   const gaze=ease((arc+.106)/.75)*(1-ease((arc-1.2)/.973))
   yaw+=(c.up?1:-1)*.261*focus
   const low=r.n===5
-  const interest=low?-.878:r.n===1?-.382:r.n===2||r.n===4?-.22:-.086
+  const interest=low?(c.up?-.695:-.878):r.n===1?-.382:r.n===2||r.n===4?-.22:-.086
   pitch+=gaze*(interest-pitch)
+  if(c.up&&(low||r.n===9)&&!c.event?.dark){
+   const target=vaultSpot(r.n+1,.22,low?.413:1.524,low?-5.38:-6.27)
+   const dx=target[0]-x,dz=target[2]-z
+   const lock=ease((arc+.49)/.79)*(1-ease((arc-1.22)/1.07))*(!b?.34:.799)
+   const delta=Math.atan2(dx,-dz)-yaw
+   yaw+=lock*Math.atan2(Math.sin(delta),Math.cos(delta))
+   pitch+=lock*(Math.atan2(target[1]-y,Math.hypot(dx,dz))-pitch)
+  }
  }
  // A brief sightline through the gap in the rails, first on the way down,
  // then to the exact same mask waking as the tape comes out.
@@ -7056,6 +7457,12 @@ function vaultView(){
   pitch+=(Math.atan2(depth-y,Math.hypot(dx,dz))-pitch)*glance
  }
  const baseFov=1.176-.157*monitor+.047*landing+(c.up&&!reduced?.07:0)-.16*cross
+ if(c.impact>0&&b&&data.rumble){
+  const k=c.impact
+  y+=k*.042*Math.sin(t*55)
+  pitch+=k*.031*Math.sin(t*45+.351)
+  yaw+=k*.015*Math.cos(t*68)
+ }
  Object.assign(pov,{x,y,z,a:yaw+c.pan,p:clamp(pitch+c.tilt,-1.513,1.345),angle:baseFov})
 }
 function setFigure(actor,point,back,step,moving,offset=0,hue=0){
@@ -7140,6 +7547,7 @@ function poseVault(t){
  archiveAngles(c,t)
  poseKeeper(c,t)
  poseVisitors(c,t)
+ poseReturnGuests(c,t)
 }
 // Four hands alternate reach, plant, pull. The red sash and chipped white
 // mask identify the same figure at rest, in the turn and in the live feed.
@@ -7347,6 +7755,10 @@ steering.onlostpointercapture=steering.onpointerup=steering.onpointercancel=()=>
 $('restore').onclick=()=>{if(!frozen())focusAhead()}
 $('exitPractice').onclick=()=>{if(!readingRules)leavePractice()}
 $('restart').onclick=()=>practice?leavePractice():restart()
+$('rumble').onchange=()=>{
+ data.rumble=$('rumble').checked;saveData()
+ if(!data.rumble)stopRumble()
+}
 $('hard').onchange=()=>{data.hard=$('hard').checked;setMode();saveData();if(finishState&&!finishState.good)$('retry').textContent=retryText()}
 $('doorTag').onclick=door
 $('retry').onclick=retryChapter
@@ -7374,7 +7786,7 @@ $('sprintPractice').onclick=()=>beginPractice(4,true)
 for(let [i,k] of route.entries()){
  const b=document.createElement('button')
  b.dataset.page=pad2(i+1)
- b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','下楼取带 · 逃出书库','八站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
+ b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','下楼取带 · 逃出书库','十站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
  b.onclick=()=>beginPractice(i);$('drills').appendChild(b)
 }
 addEventListener('keydown',e=>{
