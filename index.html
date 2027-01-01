@@ -662,6 +662,49 @@ body.reading #brief,#hud:has(#pop:not([hidden])) #brief{visibility:hidden}
 
 #lakeTime.liveTake i{background:#e4b4a0}
 #lakeTime.liveTake span:before{content:'';display:inline-block;width:6px;height:6px;margin:0 7px 2px 0;border-radius:50%;background:#cc4934;box-shadow:0 0 9px #c74d34}
+
+/* River race controls stay under the thumbs, clear of the bow. */
+#hud[data-take="6"] #boatTrack{position:relative;height:4px;width:clamp(82px,13vw,170px);background:#c9e6e649}
+#boatTrack:before,#boatTrack:after{content:"";position:absolute;left:29.17%;top:-2px;height:8px;border-left:2px solid #ffead2;box-shadow:0 0 3px #050a0b}
+#boatTrack:after{left:63.89%}
+#hud[data-take="6"] #oarCount{min-width:5em;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#hud[data-take="6"] #buttons button{height:49px;touch-action:none}
+#hud[data-take="6"] #buttons :is(#port,#star){padding:0 12px;width:52px;font-size:22px}
+#hud[data-take="6"] #buttons .selected{color:#ffe1ab;border-color:#ffc783db;background:#281f15bf}
+#hud[data-take="6"] #buttons #go.liveJump{background:#ffcd7c;color:#2b1503;border-color:#ffe6b9;box-shadow:0 0 14px #ffb04345}
+#hud[data-take="6"] #buttons #riverDuck.liveDuck{background:#8fe6dc;color:#0a2528;border-color:#ccfff9;box-shadow:0 0 14px #66f2ff45}
+#hud[data-take="6"] #riverDuck{min-width:101px}
+#hud[data-take="6"] #method{white-space:nowrap}
+@media(max-width:767px),(max-height:525px){
+ #hud[data-take="6"] #buttons{gap:7px}
+ #hud[data-take="6"] #buttons :is(#port,#star){min-width:44px;width:clamp(44px,14vw,64px);flex:0 0 auto}
+ #hud[data-take="6"] #buttons :is(#go,#riverDuck){min-width:0;padding-inline:5px;flex:1;font-size:15px;letter-spacing:.02em}
+ #hud[data-take="6"] :is(#port,#star,#go,#riverDuck){white-space:nowrap}
+ #hud[data-take="6"] #buttons #go:only-child,#hud[data-take="6"] #buttons:not(:has(#port:not([hidden]))) #go{min-width:103px}
+ #hud[data-take="6"] #buttons:has(#port:not([hidden])){min-width:min(286px,93vw)}
+ #hud[data-take="6"] #drumBeat{gap:8px}
+}
+@media(orientation:portrait) and (max-width:767px){
+ #hud[data-take="6"] #bottom{display:block}
+ #hud[data-take="6"] #bottom .tools{width:100%;margin-top:12px}
+ #hud[data-take="6"] #buttons{display:flex;width:100%;justify-content:end}
+ #hud[data-take="6"] #buttons:not(:has(#port:not([hidden]))) #go{max-width:140px}
+ #hud[data-take="6"] #buttons:has(#port:not([hidden])) #go{margin-left:4%}
+ #hud[data-take="6"] #brief{top:clamp(143px,24%,205px);font-size:14px;max-width:92vw}
+ #hud[data-take="6"] #drumBeat{top:calc(var(--edge) + 68px)}
+ #hud[data-take="6"]:has(#exitPractice:not([hidden])) #brief{top:max(27%,165px)}
+ #hud[data-take="6"] #tilt{height:37px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #hud[data-take="6"] #bottom{display:flex;align-items:center}
+ #hud[data-take="6"] #bottom .tools{margin:0}
+ #hud[data-take="6"] #bottom button{height:44px}
+ #hud[data-take="6"] #place{font-size:18px;white-space:nowrap}
+ #hud[data-take="6"] #method{display:none}
+ #hud[data-take="6"] #drumBeat{top:calc(var(--edge) + 50px);font-size:11px}
+ #hud[data-take="6"] #brief{top:26%;font-size:13px;line-height:1.47}
+ #hud[data-take="6"] #aural{top:24%}
+}
 </style></head>
 <body>
 <div id="loading"><b>东川路八百号</b><span id="loadingMsg">正在装入 B 机的存储卡…</span></div>
@@ -2423,7 +2466,8 @@ function poseTraveler(actor,colour,x,z,yaw,phase,strength){
 // Documentary props. Coordinates in the stern camera frame, Y is up, bow points to -Z.
 zone=6
 layerSets.push([]);colliders.push([])
-putObj('heavens')
+const riverLength=360,bridgeShift=riverLength-29.7
+const canalSky=putObj('heavens')
 map('riverEast','#1c4887',(g,r,t,l)=>{
  g.lineWidth=5;g.strokeStyle='#d0e2e4';g.beginPath()
  if(g.roundRect)g.roundRect(8,12,496,488,12);else g.rect(8,12,496,488)
@@ -2441,31 +2485,7 @@ MAT.filmLogo=['reelMark','ffffff',13]
 MAT.lowWake=['plain','6ba1ad',11]
 MAT.submerged=['plain','07191a',13]
 MAT.feed=['plain','ffffff',21]
-make('riverRoad',()=>{
- Q([0,0,-27],[106,0,0],[0,0,-103],'pool')
- for(let s of [-1,1]){
-  B(12.521*s,.285,-24,10,1.37,88,'jade')
-  B(12.488*s,.996,-24,10,.123,88,'coolstone')
-  for(let i=0;i<38;i++){
-   let z=9-i*1.975
-   B(s*7.66,1.46,z,.148,.907,.145,'stonework')
-   for(let j=0;j<3;j++)B(s*7.66,1.21+.25*j,z-.985,.046,.055,1.975,'alloy')
-   if(i%4===0)stand(8.28*s,z,3.84)
-   if(i%4===2)use('bench',8.853*s,1.02,z,-s*pi/2)
-   if(i%3===0){
-    let h=4.17+rand()*3.29
-    R([s*9.48,1,z],[s*9.68,h,z],.171,'#34302a',8,.065)
-    V(s*9.48,h+.261,z,7.17,h,'moss')
-    A(s*9.58,h,z,-s*1.16,()=>V(0,0,0,9.3,h*.95,'moss'))
-    if(i%2===0)A(7.77*s,h-1.59,z,-s*1.14,()=>V(0,0,0,4.8,4.95,'will'))
-   }
-  }
-  for(let j=0;j<3;j++)A(s*18.61,0,-6-21*j,-s*pi*.45,()=>{
-   B(0,5.83,0,18.64,12.54,5,'brick')
-   for(let k=0;k<5;k++){V(0,2.16+k*2.145,2.529,16.74,1.52,'pic');B(0,1.35+k*2.145,2.54,17.98,.22,.41,'rough')}
-  })
-  for(let i=0;i<10;i++)V((8.51+.38*Math.sin(i*4))*s,1.741,-6-i*5.23,2.41,1.77,'leaf')
- }
+const finishBridge=make('riverRoad',()=>{
  // Footbridge from the supplied photo: cut stone rails, utility pipe, and a wire-hung blue sign.
  for(let j=0;j<4;j++){
   let x=(j-1.5)*5.36
@@ -2514,7 +2534,7 @@ make('riverRoad',()=>{
   use('festival',s*6.295,3.886,-35.816)
   glow(s*6.295,3.84,-35.321,2.66,'ruby')
  }
-})
+},0,0,-bridgeShift)
 geo('headOfBoat',()=>{
  // Dragon crest, curved gilded horns, ears, crest scales.
  R([0,.339,.807],[0,1.076,-.037],.306,'wax',14,.235)
@@ -2541,6 +2561,16 @@ geo('boat',()=>{
  }
  for(let z of [-1.84,-3.22,-4.54]){
   B(0,.504,z,1.6,.068,.312,'oak');B(0,.485,z+.167,1.49,.095,.034,'lip')
+ }
+ // Closing board, deck lashings and two curled gilt tail fins in chase view.
+ B(0,.294,.234,1.692,.519,.097,'wax')
+ B(0,.559,.235,1.732,.051,.143,'gold')
+ B(0,.114,.283,1.714,.053,.029,'gold')
+ V(0,.334,.288,.879,.32,'boatLogo')
+ for(const side of [-1,1]){
+  R([side*.724,.529,.16],[side*.544,.737,.467],.082,'lip',9,.061)
+  R([side*.544,.737,.467],[side*.636,.97,.628],.063,'gold',8,.009)
+  R([side*.733,.472,.206],[side*.769,.801,.513],.05,'gold',8,.014)
  }
  use('headOfBoat',0,0,-5.94)
  R([0,.245,-1.824],[0,.856,-1.824],.379,'wax',24,.35)
@@ -2608,11 +2638,11 @@ function waterway(t){
  }
  for(let i=0;i<crests.length;i++){
   let u=(t*.79+.2*(i>>1))%1,s=i%2?1:-1
-  let w=crests[i];mount(w,s*(2.06+.659*u),.035,-4.891+u*3.875)
-  w.hidden=r.speed<.14||u>.69
+  let w=crests[i];mount(w,s*(1.47+.578*u),.035,-4.891+u*4.33);w.scale=.69+u*.56
+  w.hidden=r.speed<.14||u>.69||r.lift>.13
  }
  const pass=r.choice===2?ease((age-r.replied-.38)/1.81):0
- const end=ease((r.distance-21)/8.67),arrived=r.phase?ease((age-r.moored)/.84)*(1-pass):0
+ const end=ease((r.distance-riverLength+8.7)/8.67),arrived=r.phase?ease((age-r.moored)/.84)*(1-pass):0
  let eye=boatLocal(0,1.688+bob+flow*.024,.414)
  pov.x=eye[0];pov.z=eye[2];pov.y=eye[1]
  pov.p=-.223-.016*flow+.209*end+.138*arrived-.166*pass
@@ -2621,6 +2651,7 @@ function waterway(t){
  pov.atBridge=arrived
  const portrait=clamp((.69-innerWidth/innerHeight)*4.6,0,1)
  pov.p-=.062*portrait*arrived
+ racePose(t)
  wakeShot(t)
  if(r.hullRoll){
   heelPart(rowBoat);heelPart(beater)
@@ -2734,7 +2765,7 @@ function placeTags(){
   g.hidden=cinema||i!==level||practice||!!task.run
   if(g.hidden)continue
   g.key='slate'+film.digits[i]
-  if(loc===6){g.pos=boatLocal(0,.57+Math.sin(age*2.1)*.024,-1.421);g.angle=-river.course;g.roll=.061;if(river.hullRoll)heelPart(g)}
+  if(loc===6){g.pos=boatLocal(0,.57+Math.sin(age*2.1)*.024,-1.421);g.angle=-river.course;g.roll=.061;g.pitchX=0;racePart(g);if(river.hullRoll)heelPart(g)}
   if(loc===4&&round>0)g.hidden=true
  }
 }
@@ -3156,15 +3187,18 @@ function crewReaction(a,t,bob,pull){
  a.person.pos=boatLocal(x,bob+(a.near?0:.052)*twist,z)
  a.person.angle=-river.course+s*(a.near?1:-1)*.92*shoulders
  a.person.roll=0
- a.person.pitchX=(.065+.144*pull)*(1-shoulders)
+ const brace=river.duck
+ a.person.pitchX=(.065+.144*pull)*(1-shoulders)-.86*brace
+ // Fold from the hips. Keep contact with the seat while the head goes down.
+ a.person.pos=boatLocal(x,bob+.47*(1-Math.cos(a.person.pitchX))+(a.near?0:.052)*twist,z-.47*Math.sin(a.person.pitchX))
  const halfTurn=s*(a.near?1:-1),toward=s*(a.near?.226:.06)
  let h=a.head
  const changed=twist>.46
  h.key=changed?'drowned'+a.index:a.normal
  h.scale=1+.099*twist
- h.pos=boatLocal(x,bob+1.266+(a.near?-.004:.051)*twist,z+.05*shoulders+Math.sin(a.person.pitchX)*1.27)
+ h.pos=boatLocal(x,bob+.47+.796*Math.cos(a.person.pitchX)+(a.near?-.004:.051)*twist,z+.05*shoulders+Math.sin(a.person.pitchX)*.796)
  h.angle=-river.course+(pi*halfTurn-toward)*twist
- h.pitchX=(1-twist)*a.person.pitchX+twist*(.092+.041*Math.cos(t*2+a.index))
+ h.pitchX=(1-twist)*(a.person.pitchX-.23*brace)+twist*(.092+.041*Math.cos(t*2+a.index))
  h.roll=-s*(.15+.12*Math.sin((t-1.31)*3+a.index))*twist
 }
 function bridgeReaction(t){
@@ -3175,12 +3209,12 @@ function bridgeReaction(t){
   let rise=t<0?0:ease((t-1.225)/.621)
   let incline=t<0?0:ease((t-1.728)/.648)
   const x=s*(2.536-step*1.919),v=1-.733*(down-rise)
-  b.pos=[x,3.737,-36.89+rise*.358];b.angle=-s*.122;b.scale=v
+  b.pos=[x,3.737,-36.89-bridgeShift+rise*.358];b.angle=-s*.122;b.scale=v
   h.key=step>.49?'waterKeeper'+i:'head'+i
   h.scale=1+1.38*rise+.65*incline
-  h.pos=[x+s*.033*incline,3.737+1.611*v-.071*incline,-36.87+.482*rise+.31*incline]
+  h.pos=[x+s*.033*incline,3.737+1.611*v-.071*incline,-36.87-bridgeShift+.482*rise+.31*incline]
   h.angle=-s*(.165-.1*rise);h.roll=s*incline*(i?.49:.32);h.pitchX=.192+.264*rise
-  h.hidden=b.hidden=t>=0&&down>.95&&rise<.05
+  h.hidden=b.hidden=finishBridge.hidden||t>=0&&down>.95&&rise<.05
  }
 }
 function riverFilm(bob){
@@ -4468,6 +4502,475 @@ function poseRail(t){
 }
 
 
+// Three reaches, all measured from the starting drum in world metres.
+// Only the nearby banks and events are submitted to the two render passes.
+zone=6
+const channelStep=4.1,guardZ=4.35
+const riverWater=make('longRiver',()=>Q([0,0,0],[65,0,0],[0,0,-152],'pool'))
+for(let section=0;section<3;section++)geo('reach'+section,()=>{
+ for(const s of [-1,1]){
+  B(s*12.53,.282,-16,10,1.37,32,'jade')
+  B(s*12.53,.998,-16,10,.119,32,'coolstone')
+  for(let i=0;i<16;i++){
+   const z=-i*2
+   B(s*7.66,1.456,z,.148,.91,.146,'stonework')
+   for(let j=0;j<3;j++)B(s*7.66,1.21+.25*j,z-1,.046,.055,2,'alloy')
+   if(i%4===0)stand(8.28*s,z,3.84)
+   if(i%8===2)use('bench',8.91*s,1.019,z,-s*pi/2)
+   if(i%4===1||section===1&&i%2){
+    const h=5.14+1.23*Math.cos(i*4.26+s+section)
+    R([s*9.5,1,z],[s*9.79,h,z],.182,'#302e28',7,.071)
+    V(s*9.49,h+.32,z,7.43,5.4,'moss')
+    A(s*9.59,h,z,-s*1.167,()=>V(0,0,0,9.32,h,'moss'))
+    if(i%8===1||section===1)A(s*7.91,h-1.33,z,-s*1.15,()=>V(0,0,0,5.32,5.4,'will'))
+   }
+   if(i%3===2)V(s*8.23,1.517,z,2.481,1.792,'leaf')
+   if(i%4===0){
+    const x=s*channelStep*.5
+    R([x,-.03,z],[x,.135,z],.149,'iron',9,.141)
+    R([x,.126,z],[x,.17,z],.125,'cold',9,.1)
+    glow(x,.157,z+.15,.56,'ice')
+    // Low lights along the flood wall mark the actual banks.
+    B(s*7.51,.686,z,.078,.107,1.16,section===2?'vermilion':'nightgold')
+   }
+   if(section===2&&i%4===2){
+    R([s*7.7,1,z],[s*7.7,4.12,z],.039,'iron',7)
+    use('festival',s*7.7,3.416,z)
+    glow(s*7.7,3.61,z+.18,2.67,'ruby')
+   }
+  }
+  if(section!==1){
+   A(18.524*s,0,-15.86,-s*pi*.5,()=>{
+    const n=section===2?3:5
+    B(0,n+1,0,28.25,2*n+2.1,6,'brick')
+    for(let k=0;k<n;k++){
+     V(0,2.12+k*2.141,3.06,25.866,1.51,'pic')
+     B(0,1.27+k*2.14,3.02,27.91,.21,.45,'rough')
+    }
+   })
+  }else for(let j=0;j<5;j++)V(13.38*s,5.1,-j*7,11.17,8.71,'moss')
+ }
+})
+const banks15=Array.from({length:15},(_,i)=>{
+ const d=32*(i-1)
+ return putObj('reach'+(d<96?0:d<224?1:2),0,0,-d)
+})
+// In the second reach, unlit spectators gather on the water side of the fence.
+geo('bankWitness',()=>{
+ use('whiteUniform',0,0,0)
+ use('uncombed',0,1.575,0)
+})
+const bankWitnesses=Array.from({length:13},(_,i)=>{
+ const s=i%3===0?-1:1
+ return putObj('bankWitness',s*7.31,1.025,-139-3.11*i,-s*1.04)
+})
+// Each physical obstacle is also its sign. Amber points up, blue points down.
+MAT.tideAmber=['plain','ffb744',11]
+MAT.tideMint=['plain','6bf1e7',11]
+function keelSymbol(x,y,z,s){
+ const mat=s>0?'tideAmber':'tideMint'
+ for(let h of [-.077,.203]){
+  for(const k of [-1,1]){
+   R([x+.42*k,y+(h-.129)*s,z],[x,y+(h+.087)*s,z],.059,mat,7)
+  }
+ }
+}
+geo('driftLog',()=>{
+ for(let z of [-.278,.137]){
+  R([-7.36,.193,z],[7.36,.193,z],.237,'oak',13)
+  for(let j=-8;j<=8;j++){
+   const x=j*.855
+   R([x-.084,.193,z],[x+.084,.193,z],.256,'oxblood',10)
+   R([x-.015,.193,z],[x+.015,.193,z],.267,'nightgold',9)
+  }
+ }
+ for(let i=-1;i<=1;i++){
+  const x=i*channelStep
+  for(let s of [-1,1])R([x+s*1.44,-.078,.06],[x+s*1.44,.648,.06],.205,'lip',10,.171)
+  B(x,.468,.284,1.381,.669,.115,'dark')
+  keelSymbol(x,.43,.35,1)
+  for(let s of [-1,1])B(x+s*.99,.36,.398,.48,.065,.059,'tideAmber')
+  glow(x,.489,.39,1.871,'neon',1.036)
+ }
+})
+geo('hangingNet',()=>{
+ for(const s of [-1,1]){
+  B(s*7.048,2.77,0,.23,5.91,.268,'iron')
+  for(let j=0;j<6;j++)B(s*7.048,.716+j*.853,0,.24,.281,.295,'cold')
+ }
+ B(0,4.79,0,14.2,.166,.217,'metal')
+ for(let j=-13;j<=13;j++){
+  const x=j*.525
+  for(let s of [-1,1])R([x,4.76,0],[x+.935*s,1.35,.03],.022,'#879697',5)
+  if(j%2===0){
+   const d=.27+.158*Math.sin(j*3.91)
+   B(x,1.551-d/2,.032,.109,.538+d,.033,'maskpaper')
+   B(x,1.5,.062,.039,.22,.013,'oxblood')
+  }
+ }
+ for(let j=0;j<6;j++)R([-7,1.35+j*.65,0],[7,1.35+j*.65,0],j?.014:.053,j?'#719591':'tideMint',6)
+ for(let i=-1;i<=1;i++){
+  const x=i*channelStep
+  B(x,2.085,.081,1.387,.791,.15,'trim')
+  keelSymbol(x,2.108,.173,-1)
+  glow(x,1.467,.11,3.14,'ice',.845)
+ }
+})
+geo('riverPiles',()=>{
+ for(let i=-1;i<=1;i++){
+  const x=.84*i
+  B(x,1.195,0,.269,2.738,.258,'oak')
+  for(let j=0;j<2;j++)B(x,1.534+.376*j,.137,.281,.176,.053,'cream')
+  B(x,2.412,0,.348,.264,.349,'vermilion')
+  glow(x,2.463,.18,1.55,'ruby')
+ }
+ for(const y of [.588,1.379])B(0,y,.199,2.834,.274,.127,'wax')
+ for(let s of [-1,1])R([s*.56,.479,.278],[-s*.56,1.526,.278],.068,'vermilion',7)
+})
+geo('emptySkiff',()=>{
+ for(let j=-1;j<=1;j++){
+  B(0,.143,.527*j,2.56-.182*Math.abs(j),.48,.538,'maskpaper')
+  B(0,.416,.527*j,2.61,.112,.542,'oak')
+ }
+ for(let s of [-1,1]){
+  R([s*1.186,.218,.29],[s*1.186,1.574,.29],.042,'oak',7)
+  use('festival',s*1.186,1.19,.283)
+  glow(s*1.186,1.27,.48,1.892,'ruby')
+  B(s*.84,.211,.823,.518,.101,.048,'vermilion')
+ }
+ B(0,.211,.823,.642,.101,.048,'vermilion')
+ use('bankWitness',0,.473,0)
+})
+const raceStage=Array.from({length:16},()=>[putObj('driftLog'),putObj('riverPiles')])
+const hullSpray=Array.from({length:24},()=>putObj('sprayDrop'))
+
+
+// No score pickups. Route variation comes from which spans are open and
+// which side the uncrewed boat approaches from, never from invisible rolls.
+const riverPauses=[105,230]
+function newReach(){
+ const track=[]
+ const block=(d,lanes,kind='piles')=>track.push({d,kind,lanes})
+ const gap=(d,open)=>block(d,[-1,0,1].filter(s=>s!==open))
+ const arch=(d,kind)=>block(d,[0],kind)
+ const s=chooseOne([-1,1]),last=chooseOne([-1,1])
+ block(26,[0],'skiff')
+ arch(47,'jump');arch(69,'duck')
+ gap(91,s)
+ const pair=shuffle(['jump','duck'])
+ gap(132,-s);arch(153,pair[0])
+ block(174,[-s],'drift')
+ arch(195,pair[1]);gap(216,chooseOne([0,s]))
+ const falls=shuffle(['jump','duck'])
+ gap(258,last);arch(277,falls[0])
+ block(295,[last],'drift');arch(313,falls[1])
+ arch(330,falls[0]);gap(348,0)
+ return track
+}
+function riverState(){
+ return {
+  meter:0,distance:0,last:-1,at:-1,speed:0,pauses:riverPauses.slice(),
+  shadow:null,phase:0,replied:0,choice:-1,rowing:false,steer:0,course:0,x:0,
+  drumCount:0,balance:0,kick:0,crossCount:0,from:chooseOne([-1,1]),recovering:false,
+  events:loc===6?newReach():[],next:0,lane:0,sensorLane:0,bank:0,auto:false,
+  action:null,turn:0,follow:0,lift:0,duck:0,pitch:0,landing:-2,checkpoint:0,
+  tiltWait:0,start:-2
+ }
+}
+function leavePier(){
+ if(frozen()||!river||loc!==6||river.auto||river.phase||motion.pending)return
+ const r=river
+ r.rowing=r.auto=true;r.at=age-.82;r.start=age
+ cue('hideDrum',.48)
+ updateOars()
+}
+function nudgeBoat(dir){
+ if(frozen()||loc!==6||river.phase)return
+ const r=river
+ if(r.recovering){r.steer=dir*.53;return}
+ if(r.shadow)return
+ if(!r.auto)leavePier()
+ if(!r.auto)return
+ if(dir===r.lane){
+  // A second hard command can still run the boat aground.
+  r.bank=dir
+ }else{
+  r.bank=0;r.lane=clamp(r.lane+dir,-1,1)
+ }
+ r.tiltWait=.41
+}
+function steerRace(r,dt){
+ const t=tiltInput(),side=Math.sign(t)
+ if(r.tiltWait>0)r.tiltWait-=dt
+ // Hysteresis keeps small resting movements from switching lanes.
+ let lane=Math.abs(t)>.53?side:Math.abs(t)<.157?0:r.sensorLane
+ if(motion.on&&r.tiltWait<=0&&lane!==r.sensorLane){
+  r.sensorLane=r.lane=lane;r.bank=0
+ }
+ if(motion.on&&r.tiltWait<=0&&r.sensorLane===side&&side!==0){
+  if(Math.abs(motion.value)>29)r.bank=side
+  else if(Math.abs(motion.value)<23)r.bank=0
+ }
+ if(r.shadow||r.distance>riverLength-11.6){r.lane=r.bank=0;r.sensorLane=0}
+ const err=channelStep*r.lane-r.x
+ const dx=r.bank?1.85*r.bank*dt:clamp(err*(1-Math.exp(-10.4*dt)),-11.2*dt,11.2*dt)
+ r.x+=dx
+ // The stern slews gradually to follow the bow, including during a jump.
+ r.turn+=(clamp(dx/dt/10.7,-1,1)-r.turn)*(1-Math.exp(-dt*8.8))
+ r.course=.162*r.turn
+ const shallow=Math.abs(r.x+5.94*Math.sin(r.course))
+ if(shallow>6.87||Math.abs(r.x)>6.43)raceHit('bank','船撞上了岸边的石栏。')
+}
+function strokeNow(){
+ const r=river
+ if(!r.shadow||!r.rowing||r.phase||frozen())return
+ r.rowing=false;cue('drop',.28,0,.77);restPaddles()
+}
+function boatSkill(kind){
+ if(frozen()||loc!==6||river.phase||river.recovering)return
+ const r=river
+ if(!r.auto){leavePier();return}
+ if(r.shadow){strokeNow();return}
+ const e=r.events[r.next]
+ const dist=e?e.d-r.distance-guardZ:99
+ const window=Math.max(5.4,r.speed)*1.55
+ const match=e&&e.kind===kind&&dist<=window&&dist>=-.001
+ // At full speed the next marker can light up before the stern lands.
+ // Remember one valid stroke for that marker without cutting the first short.
+ if(e?.committed)return
+ if(r.action?.target){
+  if(match&&r.action.target.clear){
+   r.action.queued=e
+   e.committed=true
+  }
+  return
+ }
+ if(r.action&&!match)return
+ // Early correct strokes catch the standing wave; a blind tap in open
+ // water still animates but cannot buy protection for a future obstacle.
+ if(match)e.committed=true
+ startBoatMove(r,kind,match?e:null)
+}
+function startBoatMove(r,kind,target){
+ r.action={kind,target,at:age,dist:r.distance}
+ cue(kind==='duck'?'linen':'stroke',.32,0,kind==='duck'?.8:1.34)
+}
+function raceStunt(r){
+ const a=r.action
+ r.lift=0;r.duck=0;r.pitch=0
+ if(!a)return
+ const leap=a.kind==='jump',t=age-a.at
+ let u
+ if(a.target){
+  const d=a.target.d
+  // A short preload, then the entire keel rises as it clears the boom.
+  const start=Math.max(d-(leap?9.26:8.11),a.dist)
+  const end=d+(leap?1.97:1.13)
+  u=(r.distance-start)/(end-start)
+ }else u=t/(leap?.824:.947)
+ const k=clamp(u,0,1)
+ if(leap){
+  r.lift=(a.target?1.56:.791)*4*k*(1-k)
+  r.pitch=(a.target?.179:.092)*Math.sin(k*TAU)
+  r.duck=.214*ease(t/.117)*(1-ease((u-.06)/.332))
+ }else{
+  r.duck=a.target?ease(t/.201)*(1-ease((u-.76)/.24)):ease(k/.24)*(1-ease((k-.64)/.36))
+ }
+ if(u>=1){
+  if(leap){r.landing=age;cue('drop',.45,.18,.87);cue('stroke',.25,-.4,1.22)}
+  r.action=null
+  if(a.queued)startBoatMove(r,a.queued.kind,a.queued)
+ }
+}
+function raceHit(type,note){
+ const r=river
+ if(finishState)return
+ r.loss=type;r.reaction='impact';r.velocity=r.speed;r.speed=0;r.rowing=false
+ resolveRound(false,note)
+}
+function passBuoys(r){
+ const e=r.events[r.next]
+ if(!e||r.distance+guardZ<e.d)return
+ if(e.kind==='jump'||e.kind==='duck'){
+  if(!e.committed){
+   raceHit(e.kind,e.kind==='jump'?'船头撞上了浮木。':'你没来得及低头，撞上了横网。')
+   return
+  }
+ }else{
+  const x=r.x+guardZ*Math.sin(r.course)
+  if(e.lanes.some(i=>Math.abs(i*channelStep-x)<2.09)){
+   const boat=e.kind!=='piles'
+   raceHit(e.kind,boat?'你撞上了水面上的白船。':'船头撞上了封道的木桩。')
+   return
+  }
+ }
+ e.clear=true;r.next++
+ if(e.kind==='piles')cue('drop',.143,0,1.23)
+}
+function cruiseRiver(r,dt){
+ if(motion.pending||motion.on&&motion.base==null)return
+ if(r.recovering){
+  const arrow=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'))
+  rightBoat(dt,arrow||Math.sign(r.steer)||tiltInput())
+  r.steer=Math.sign(r.steer)*Math.max(0,Math.abs(r.steer)-dt)
+  return
+ }
+ if(!r.auto)return
+ if(r.trim>0)r.trim=Math.max(0,r.trim-dt)
+ const remaining=r.pauses.length?r.pauses[0]-r.distance:Infinity
+ const cruise=6.28+2.98*ease(r.distance/317)
+ const speed=r.shadow?(r.rowing?.66:0):cruise*(1-.69*ease(1-remaining/8.6))*(1-.62*ease(1-(riverLength-r.distance)/8.1))
+ r.speed+=(speed-r.speed)*(1-Math.exp(-dt*(r.shadow?6.53:3.73)))
+ r.distance=Math.min(riverLength,r.distance+dt*r.speed)
+ steerRace(r,dt)
+ if(finishState)return
+ raceStunt(r);passBuoys(r)
+ if(finishState)return
+ if(!r.shadow&&r.distance>=r.pauses[0]){
+  r.action=null;r.lane=r.bank=0
+  startCrossing()
+ }
+ if(r.shadow){
+  crossUnderHull(dt)
+  if(finishState||r.recovering)return
+ }
+ if(r.rowing&&age-r.at>(r.shadow?.754:.681-.203*r.distance/riverLength)){
+  r.last*=-1;r.at=age;r.meter++
+  cue('stroke',.385,r.last*.64,.99)
+  cue('hideDrum',.314,0,1+Math.random()*.06)
+  if(r.meter%6===1)cue('brassRing',.16,-.36)
+ }
+ if(r.distance>=riverLength-.007){
+  r.distance=riverLength;r.x=r.course=0;r.checkpoint=3
+  moorBoat()
+ }
+}
+function moorBoat(){
+ const r=river
+ r.phase=-1;r.moored=age;r.speed=0;r.rowing=false;r.auto=false
+ r.atBridge={x:r.x,angle:r.course,z:r.distance}
+ $('buttons').replaceChildren();$('tilt').hidden=$('drumBeat').hidden=true;setInstruction('')
+ cue('drop',.38,-.24)
+}
+function riverRetry(){
+ return loc===6&&river?.checkpoint&&failureRestart()===1
+}
+function resumeReach(checkpoint,events){
+ chapter(1)
+ const r=river
+ r.events=events.map(({kind,d,lanes})=>({kind,d,lanes}))
+ r.checkpoint=checkpoint
+ r.crossCount=Math.min(2,checkpoint)
+ r.pauses=riverPauses.slice(r.crossCount)
+ r.distance=checkpoint===3?riverLength:riverPauses[checkpoint-1]+2.4
+ r.next=r.events.filter(e=>e.d<r.distance).length
+ if(checkpoint===3)moorBoat()
+ tableau(elapsed);syncPanel()
+}
+
+
+function racePart(item){
+ const r=river
+ if(!r.roll&&!r.lift&&!r.pitch)return
+ const [x,y,z]=rot([item.pos[0]-r.x,item.pos[1],item.pos[2]+r.distance],r.course)
+ const p=r.pitch,c=Math.cos(p),s=Math.sin(p),v=r.roll||0
+ const top=y*c-(z+3.15)*s
+ item.pos=boatLocal(x*Math.cos(v)-top*Math.sin(v),x*Math.sin(v)+top*Math.cos(v)+r.lift,(z+3.15)*c+y*s-3.15)
+ item.pitchX=(item.pitchX||0)+p
+ item.roll=(item.roll||0)+v
+}
+function racePose(t){
+ const r=river,d=r.distance
+ canalSky.pos[2]=-d
+ riverWater.pos[2]=-d-34
+ finishBridge.hidden=d<riverLength-54
+ for(const b of banks15){
+  const gap=-b.pos[2]-d
+  b.hidden=gap>58||gap< -45
+ }
+ for(const a of bankWitnesses){
+  const gap=-a.pos[2]-d
+  a.hidden=gap>42||gap< -7
+  if(!a.hidden)a.angle=Math.atan2(r.x-a.pos[0],gap)
+ }
+ for(const [j,actors] of raceStage.entries()){
+  const e=r.events[j],gap=e?e.d-d:999
+  actors.forEach((o,i)=>{
+   // Fold the trailing edge out of the follow camera once the crew is clear.
+   o.hidden=!e||i>=e.lanes.length||gap>49||gap< -6.81||e.kind==='duck'&&gap<.38
+   if(o.hidden)return
+   const lane=e.lanes[i],skiff=e.kind==='skiff'||e.kind==='drift'
+   const rolling=skiff||e.kind==='jump'
+   const slide=e.kind==='drift'?ease((gap-11)/13):0
+   const x=lane*channelStep+slide*lane*2.72
+   o.key=skiff?'emptySkiff':e.kind==='jump'?'driftLog':e.kind==='duck'?'hangingNet':'riverPiles'
+   o.pos=[x,rolling?.053*Math.sin(t*3+j):0,-e.d]
+   o.angle=skiff?-.082*Math.sin(t*.916+j):0
+   o.roll=skiff?.078*Math.cos(t*2.23+j):0
+   o.pitchX=e.kind==='duck'?.023*Math.cos(t*2.83):0
+   if(e.kind==='duck')o.pos[1]+=.112+.409*ease((9.06-gap)/2.21)*ease((gap-4.96)/1.11)
+  })
+ }
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const crash=r.reaction==='impact'&&finishState?ease(finishState.t/.627):0
+ const drift=clamp((age-r.landing)/.48,0,1)
+ const splash=Math.sin(drift*pi)*(1-drift)
+ const nextShadow=r.pauses.length?r.pauses[0]-d:Infinity
+ const follow=r.follow=!r.auto||r.recovering||r.shadow||r.phase?0:
+  ease((age-r.start)/.928)*ease(nextShadow/9.9)*ease((riverLength-d)/10.2)
+ r.roll=-(calm?.056:.117)*r.turn*follow+(r.reaction==='impact'?-.39*Math.sign(r.x||r.last)*crash:0)
+ // Restore the base attitude every draw, even when the camera is paused.
+ beater.pitchX=rowBoat.pitchX=0
+ for(const o of [rowBoat,beater])racePart(o)
+ for(const a of oars){
+  if(r.duck>.001){a.blade.pos[1]-=.31*r.duck;a.blade.roll+=a.s*.32*r.duck}
+  racePart(a.person);racePart(a.head);racePart(a.blade)
+ }
+ for(const [i,o] of hullSpray.entries()){
+  const side=i%2?1:-1
+  const u=((i*.233+age*2.21)%1)
+  o.hidden=r.speed<3||r.lift>.45||!follow
+  if(o.hidden)continue
+  o.pos=boatLocal(side*(.85+u*(.7+.053*(i%5))),.029+u*(1-u)*(1.58+.31*(i%4)+4*splash),-5.84+(i%7)*.44+u*4.4)
+  o.scale=(1.59+2.41*splash)*(1-.55*u)
+ }
+ if(follow>0){
+  // The B camera rises smoothly from the drum. It looks across all three
+  // lanes even on a portrait device, then drops beside the boat at a shadow.
+  const narrow=clamp(1-innerWidth/innerHeight,0,1)
+  const speed=r.speed/9.4
+  const drop=calm?0:splash
+  const yaw=-Math.atan2(.48*r.x,18)
+  const look=.345+.026*narrow+(calm?0:.014*Math.sin(age*5.49)*speed)
+  pov.x+=(.72*r.x-pov.x)*follow
+  pov.y+=(4.73+.628*narrow+.392*r.lift-.5*r.duck-.27*drop-.88*crash-pov.y)*follow
+  pov.z+=(4.88+.26*narrow+.39*speed-1.22*crash-d-pov.z)*follow
+  pov.a+=(yaw-pov.a)*follow
+  pov.p+=(-look-.032*r.lift+.041*r.duck-.229*crash-pov.p)*follow
+  pov.angle+=(.995+.072*speed-pov.angle)*follow
+ }
+}
+function updateOars(){
+ const r=river,go=$('go'),bend=$('riverDuck'),phone=touchMode()
+ if(!go||!bend||r.phase||finishState)return
+ const wait=!r.auto,shadow=!!r.shadow
+ const txt=wait?((r.checkpoint?'继续':'出发')+(phone?'':'　空格')):r.recovering?'稳船':shadow?(r.rowing?'收桨':'已收桨'):phone?'↑ 越浪':'越浪　空格'
+ if(go.textContent!==txt)go.textContent=txt
+ go.disabled=!!r.recovering||shadow&&!r.rowing
+ bend.hidden=wait||shadow||r.recovering
+ for(const id of ['port','star']){
+  const el=$(id)
+  el.hidden=wait;el.disabled=shadow
+ }
+ $('method').textContent=r.crossCount===0?'校内河道':r.crossCount===1?'无人泊位':'华师大河口'
+ const e=r.events[r.next]
+ const close=e&&!shadow&&e.d-r.distance-guardZ<=r.speed*1.55
+ go.classList.toggle('liveJump',!!(close&&e.kind==='jump'||r.action?.kind==='jump'))
+ bend.classList.toggle('liveDuck',!!(close&&e.kind==='duck'||r.action?.kind==='duck'))
+ $('drumBeat').dataset.reach=1+r.crossCount
+}
+
+
 const vs=`#version 300 es
 precision highp float;
 layout(location=0) in vec3 p; layout(location=1) in vec3 n;
@@ -4538,7 +5041,7 @@ vec3 reflected(vec2 p,vec2 shift){
  return a;
 }
 uniform vec4 crossing;
-uniform float boatX,unlisted;
+uniform float boatX,unlisted,bridgeDepth;
 float limb(vec2 p,vec2 a,vec2 b,float w){
  vec2 v=b-a,r=p-a;
  return 1.-smoothstep(w*.63,w+.037,length(r-v*sat(dot(r,v)/dot(v,v))));
@@ -4712,7 +5215,23 @@ void main(){
   if(darkWater.z>.001)rr*=1.-.62*darkWater.z*smoothstep(.42,1.72,length(P.xz-darkWater.xy));
  }
  color=vec3(.004,.026,.035)+rr*vec3(.69,.87,.91)*(.89-.64*look)+vec3(.031,.067,.082)*(1.+wt*1.88);
- if(scene==7&&crossing.x>0.)color=undertow(color,dp,wt);
+ if(scene==7){
+  if(crossing.x>0.)color=undertow(color,dp,wt);
+  // Two shearing lines of broken foam flank the hull, thinning behind it.
+  vec2 v=P.xz-vec2(boatX,-crossing.w);
+  float sn=sin(crossing.z),cs=cos(crossing.z);
+  vec2 local=vec2(v.x*cs+v.y*sn,-v.x*sn+v.y*cs);
+  float along=local.y;
+  float dx=abs(local.x);
+  float chop=noiseAt(P.xz*vec2(.42,.95)+vec2(0.,time*.09),1.25)-.5;
+  float fleck=rnd(floor(P.xz*vec2(31.,50.)));
+  float bow=smoothstep(-6.2,-2.6,along);
+  float foamEdge=.54+.172*(along+5.3)+.546*wt+.51*chop+.045*sin(along*8.9+time*14.);
+  float wake=1.-smoothstep(.015,.25+.5*bow,abs(dx-foamEdge));
+  float churn=.73*(1.-smoothstep(.14,1.11,dx))*smoothstep(-.15,1.74,along);
+  float foam=(wake+churn)*bow*(1.-smoothstep(-.58,6.2,along))*mood;
+  color=mix(color,vec3(.68,.864,.875),sat(foam*(.34+chop*2.83+wt*1.51+fleck*.476)));
+ }
  color+=vec3(.4,.59,.67)*pow(sat(wt*2.1+.49),9.)*(.066+.93*fall((V.x+.44)*14.))*(footage?.34:1.);
  color+=.066*flash+vec3(.132,.191,.218)*dropWave*1.25;
  }else{
@@ -4761,10 +5280,12 @@ void main(){
     light+=vec3(1.18,.69,.21)*dotlamp(vec3(.02,1.6,-6.5),n,1.115)*(flip<0.?lakeAction.z:lakeAction.y);
  }
  if(scene==7){
-   light+=vec3(.164,.195,.186);
-   light+=warm*1.96*dotlamp(vec3(sign(x)*8.28,3.526,1.-8.*floor((1.-z)/8.+.5)),n,2.41);
-   light+=vec3(.23,.596,.73)*dotlamp(vec3(.41,3.21,-35.48),n,4.77);
-   light+=warm*1.11*dotlamp(vec3(.1,1.85,cam.z-2.05),n,1.562);
+   float grove=smoothstep(91.,122.,-z)*(1.-smoothstep(201.,232.,-z));
+   light+=mix(vec3(.149,.179,.188),vec3(.026,.049,.079),grove);
+   light+=vec3(.54,.074,.013)*smoothstep(224.,252.,-z)*dotlamp(vec3(sign(x)*7.42,3.02,-4.-8.*floor((-4.-z)/8.+.5)),n,3.91);
+   light+=mix(warm*1.42,vec3(.095,.419,.576),grove)*dotlamp(vec3(sign(x)*8.28,3.526,-8.*floor(-z/8.+.5)),n,2.41);
+   light+=vec3(.23,.596,.73)*dotlamp(vec3(.41,3.21,-35.48-bridgeDepth),n,4.77);
+   light+=warm*1.11*dotlamp(vec3(boatX,2.4,-crossing.w-2.05),n,1.562);
  }
  if(room){
  float side=x<0.?-1.:1.;
@@ -4971,7 +5492,8 @@ float fog=1.-exp(-(lake?.0044:gate?.008:room?.016:lib?.025:.021)*dist);
  if(scene==5)fog=1.-exp(-.014*dist-.008*pow(max(0.,dist-5.),2.));
  if(lib||wing)fog=1.-exp(-.018*dist-.000855*dist*dist);
  if(gate)fog+=.56*smoothstep(22.,66.,-z);
- if(lake)fog+=.286*smoothstep(35.,67.,-z);
+ if(scene==0)fog+=.286*smoothstep(35.,67.,-z);
+ if(scene==7&&K!=9.)fog+=.91*smoothstep(18.,55.,dist);
  if(K==13.||K==11.)fog*=.64;
  if(lake||gate)fog+=.132*(1.-smoothstep(.0,3.2,y))*smoothstep(8.,32.,dist);
  color=mix(color,air,sat(fog)*.91);
@@ -5124,11 +5646,11 @@ function render(k,cam,yaw,pitch,fov,tm,torch=0,odd=false,brightness=1){
  f1('unlisted',k===5?(task.floor===404?1-ease(shaft*2):cab.dest===404?ease(shaft*2-1):0):0)
  f1('power',torch);f1('time',tm);f1('unreal',odd?(k===4&&task.id===1?2:1):0);f1('brightness',brightness)
  gl.uniform1i(idU('scene'),k===6?7:k);f1('screenLens',cinema?cut.lens:-1);f1('lampLevel',cinema?-1:roomState.light?1:0);f1('cloudTex',T.cloud)
- gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',k===2?cart.sweep:mood);f1('wellPlane',k===2?-6*stairH+.021:0)
+ gl.uniform2f(idU('beam'),beam[0],1-beam[1]);f1('mood',k===2?cart.sweep:k===6?Math.min(1,river.speed/6)*(1-ease(river.lift/.7)):mood);f1('wellPlane',k===2?-6*stairH+.021:0)
  f1('floodRise',k===2&&cart.up?ease((stairEdge(6)-cart.s+1.7)/2.48):0)
  f3('stacksInfo',[k===2?cart.fade:1,k===2&&cart.up?1:0,0])
  gl.uniform4f(idU('crossing'),k===6&&river.shadow?river.shadow.pass:0,k===6?river.from:1,k===6?river.course:0,k===6?river.distance:0)
- f1('boatX',k===6?river.x:0)
+ f1('boatX',k===6?river.x:0);f1('bridgeDepth',bridgeShift)
  const lampShot=k===0&&task.subject==='lamp'
  const ripple=k===0&&takeClock.ring?takeClock.witness:null
  gl.uniform4f(idU('darkWater'),ripple?ripple[0]:0,ripple?ripple[2]:0,ripple?takeClock.ring:0,ripple?finishState.t:0)
@@ -5385,7 +5907,7 @@ const nightRules=[
 ]
 const notes=[
  '我还没举起摄影机。',
- '黑影走了，船往哪边倒，就往反方向压。校名可以借。',
+ '黄灯往上，青灯低头。船往哪边倒，就往反方向压。校名可以借。',
  '我停下来，井里那四只手也停了。',
  '等人跨过那道缝。按钮上没有四〇四。',
  '一间教室两扇门。她走过以后，你再看一眼。',
@@ -5396,7 +5918,7 @@ const notes=[
 // note and the unlabelled ten rules on the sheet remain separate.
 const fieldNotes=[
  '倒影先动就删除，晚动就保留。',
- '黑影过船底时收桨、停鼓。船往哪边倒，就往反方向压。',
+ '左右换道。黄箭头越浪，青箭头俯身。',
  '下楼取带，拿到后跑回电梯。\n灯灭就停，灯亮再走。',
  '让真人先进来，在伪人进门前按一次关门。',
  '有异常就掉头走，没异常就往前走。\n判断正确，往回走也能进入下一段。\n连过 8 段才能出去，走错就回入口。',
@@ -5582,7 +6104,7 @@ function field(){
  if(cinema)return 2*Math.atan(Math.tan(pov.angle/2)*clamp(1.61*cv.height/cv.width,1,4))
  let aspect=innerWidth/innerHeight,w=[1.256,.824,1.18,1.32,1.245,1.43,1.581][loc]
  // At the bridge, frame the speakers above the choices even on a portrait screen.
- if(loc===6&&pov.atBridge)w-=.73*pov.atBridge
+ if(loc===6){w-=.73*(pov.atBridge||0)+.395*(river.follow||0)}
  if(loc===1&&roomState.inBed)return Math.max(pov.angle,2*Math.atan(.49/aspect))
  if(loc===5&&task.floor===404)w-=.48*ease((cab.time-1.32)/.93)*(1-ease((cab.drop||0)*2))
  if(loc===2)w=cart.state==='tape'||cart.state==='turn'?1.065:1.131
@@ -5632,8 +6154,11 @@ function showBrief(){
    else if(wingState.entry)msg=fieldNotes[level]
   }else if(loc===2&&!cart.up&&cart.s<.54)msg=fieldNotes[level]
   else if(loc===0&&age<3.2||loc===1&&roomState.phase==='entry'||
-      loc===3&&!gate.started||loc===5&&age<3.2||loc===6&&!river.rowing&&!river.distance)
+      loc===3&&!gate.started||loc===5&&age<3.2||loc===6&&!river.phase&&!river.auto)
     msg=fieldNotes[level]
+  if(loc===6&&msg){
+   msg=touchMode()?'轻倾或左右滑动换道\n上滑越浮木，下滑躲横网':'A / D 换道　·　空格越浮木　·　S 躲横网'
+  }
  }
  if(note.textContent!==msg)note.textContent=msg
  note.classList.toggle('mistake',!!wingState.miss&&!!msg)
@@ -5689,6 +6214,7 @@ function vaultRetry(){return loc===2&&cart.up&&failureRestart()===2}
 function retryText(){
  if(failureRestart()!==level)return '回到思源湖'
  if(vaultRetry())return '从拿带后重跑'
+ if(riverRetry())return river.checkpoint===3?'从桥前重试':'从本段重试'
  return task.run?'从白线重跑':loc===5?'重新发车':'本关重来'
 }
 function failureLabel(){
@@ -5773,6 +6299,7 @@ function retryChapter(){
   if(!f)rideCount=0
   else if(loc===5)rideCount-=aboard.length
  }
+ if(riverRetry()){resumeReach(river.checkpoint,river.events);return}
  if(vaultRetry()){
   chapter(f);beginAscent();tableau(elapsed);syncPanel()
  }else if(task.run&&f===4)enterRound();else chapter(f)
@@ -5789,7 +6316,8 @@ function showRules(plain){
   sheet.appendChild(li)
  })
  $('fieldNote').hidden=plain
- $('fieldNote').textContent=plain?'':task.run?runNote:fieldNotes[level]
+ $('fieldNote').textContent=plain?'':task.run?runNote:loc===6?
+  (touchMode()?'左右滑动或倾斜换道，上滑越浪，下滑俯身。':'A / D 换道，空格越浪，S 俯身。')+'黑影靠近时收桨。':fieldNotes[level]
  ink.hidden=plain
  ink.textContent=plain?'':task.run?'小蕙说后面没人。她在看前置镜头。':levels[level].note
  $('manual').scrollTop=0
@@ -5829,7 +6357,7 @@ function openMenu(){
  if(menuOpen||readingRules||reviewing||cinema||opening)return
  restView();menuOpen=true;$('cover').hidden=false;$('credits').hidden=true
  $('hud').inert=$('reply').inert=true
- $('keys').textContent=touchMode()?'拖动环顾，点红签记数。龙舟和追逐可左右滑动，或点「体感」后左右倾斜手机。每到新地点，翻翻规则怪谈。':'WASD 移动，拖动环顾，Q 转身，C 归位，E 开门，空格操作。龙舟和追逐用左右键，R 翻规则，Esc 暂停。'
+ $('keys').textContent=touchMode()?'拖动环顾，点红签记数。龙舟和追逐可左右滑动或开启体感。龙舟上滑越浮木，下滑躲横网。遇黑影收桨，再往反方向压船。每到新地点，翻翻规则怪谈。':'WASD 移动，拖动环顾，Q 转身，C 归位，E 开门，空格操作。龙舟和追逐用左右键，龙舟空格越浪、S 俯身，黑影经过时空格收桨。R 翻规则，Esc 暂停。'
  $('best').textContent='通过 '+pad2(data.best)+' / 07　成片 '+data.clears+' 次'
  $('intro').textContent=won?'拍摄结束。':(practice?'练习中　':'拍摄暂停　')+pad2(level+1)+' 场　'+halls[loc]+' · '+levels[level].title
  $('restart').textContent=practice?'返回主线':'重开主线'
@@ -6270,7 +6798,7 @@ function crossUnderHull(dt){
 function afterWake(){
  const r=river
  r.kick=chooseOne([-1,1]);r.balance=.34*r.kick;r.recovering=true;r.wakeTime=0
- r.speed=0;r.steer=0;r.startYaw=r.course
+ r.speed=0;r.steer=0;r.startYaw=r.course;r.lane=0;r.turn=0;r.bank=0
  r.crossCount++;r.rowing=false;r.at=-2
  cue('stroke',.46,r.kick*.84,.52)
  $('go').disabled=true;$('go').textContent='稳船'
@@ -6287,7 +6815,9 @@ function rightBoat(dt,wheel){
  if(drift<.069){
   r.trim=.52;r.releaseRoll=r.balance*ease(r.wakeTime/.37)
   r.balance=0;r.recovering=false;r.steer=0;r.course=r.startYaw*.29
-  $('go').disabled=false;$('go').textContent='起桨'+(touchMode()?'':'　空格')
+  r.start=age;r.rowing=r.auto=true;r.at=age-.8;r.sensorLane=0;r.tiltWait=.61
+  r.checkpoint=r.crossCount
+  updateOars()
   $('tilt').disabled=false
   cue('drop',.39,.17);hear('船稳了',1.04)
   return
@@ -6316,7 +6846,7 @@ function showWake(){
  if($('port'))for(let [id,side] of [['port',-1],['star',1]]){
   const el=$(id)
   el.classList.toggle('rescue',!box.hidden&&r.kick===-side)
-  el.classList.toggle('selected',!r.recovering&&side*r.course>.07)
+  el.classList.toggle('selected',!r.recovering&&!r.shadow&&r.lane===side)
  }
 }
 function wakeShot(t){
@@ -6330,7 +6860,7 @@ function wakeShot(t){
  const swell=r.trim>0?r.releaseRoll*ease(r.trim/.52):r.balance*wave
  const a=swell*(.573+.028*Math.sin(t*7))+r.kick*spill*1.21
  r.hullRoll=-a*(reduce?.65:1)
- pov.roll=-a*(reduce?.19:.36)
+ pov.roll=-a*(reduce?.19:.36)+(reduce?0:.217*(r.roll||0))
  // The hull and horizon rotate in different frames. The camera goes under on failure.
  pov.y-=.216*Math.abs(a)+1.54*spill
  pov.p-=.14*Math.abs(a)+.345*spill
@@ -6352,7 +6882,7 @@ function hear(text,seconds=1.8){
  $('aural').textContent=text;$('aural').hidden=!text;hearUntil=age+seconds
 }
 function resetEvents(){
- river=driftState()
+ river=riverState()
  roomState=quietRoom()
  $('nightLine').hidden=true
  $('buttons').classList.remove('roomBtns')
@@ -6364,33 +6894,14 @@ function resetEvents(){
 function eventPanel(){
  if(loc===1)railPanel()
  if(loc===6){
-  panelButton('port','←','',()=>nudgeBoat(-1)).setAttribute('aria-label','向左调整')
-  panelButton('go',touchMode()?'起桨':'起桨　空格','major',toggleRow)
-  panelButton('star','→','',()=>nudgeBoat(1)).setAttribute('aria-label','向右调整')
+  panelButton('port','←','',()=>nudgeBoat(-1)).setAttribute('aria-label','向左换道')
+  panelButton('star','→','',()=>nudgeBoat(1)).setAttribute('aria-label','向右换道')
+  panelButton('go','','major',()=>boatSkill('jump'))
+  panelButton('riverDuck',touchMode()?'↓ 俯身':'俯身　S','',()=>boatSkill('duck'))
   $('tilt').textContent=motion.on?'体感开':'开启体感'
-  setInstruction(touchMode()?'点按起停　·　倾斜或滑动回正':'空格起停　·　方向键掌舵、回正')
+  updateOars()
+  setInstruction('')
  }
-}
-const riverLength=29.7
-function driftState(){
- return {meter:0,distance:0,last:-1,at:-1,speed:0,pauses:[6.2+Math.random()*3,17.3+Math.random()*4.2],
-  shadow:null,phase:0,replied:0,choice:-1,rowing:false,steer:0,current:chooseOne([-1,1]),course:0,x:0,drumCount:0,balance:0,kick:0,crossCount:0,from:chooseOne([-1,1]),recovering:false}
-}
-function nudgeBoat(direction){
- if(frozen()||loc!==6||river.phase)return
- river.steer=direction*(river.recovering?.53:.43)
-}
-function toggleRow(){
- const r=river
- if(frozen()||loc!==6||r.phase||r.recovering||(!r.rowing&&(motion.pending||r.shadow)))return
- r.rowing=!r.rowing
- if(r.rowing)r.at=age-.82
- else{
-  cue('drop',.28,0,.77)
-  if(r.shadow){restPaddles();return}
- }
- $('go').textContent=(r.rowing?'收桨':'起桨')+(touchMode()?'':'　空格')
- $('go').classList.toggle('on',r.rowing)
 }
 for(let i=0;i<3;i++)$('say'+i).onclick=()=>answerBoat(i)
 function boatCall(){
@@ -6418,42 +6929,7 @@ function answerBoat(i){
 function rowRiver(dt){
  const r=river
  if(!r.phase){
-  const arrow=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)
-  const wheel=arrow||Math.sign(r.steer)||tiltInput()
-  r.steer=Math.sign(r.steer)*Math.max(0,Math.abs(r.steer)-dt)
-  if(r.recovering){rightBoat(dt,wheel);return}
-  if(r.trim>0)r.trim=Math.max(0,r.trim-dt)
-  const target=(r.trim>0&&!arrow&&!r.steer?0:wheel)*.315+.048*r.current*Math.sin(r.distance*.27)
-  r.course+=(target-r.course)*(1-Math.exp(-dt*4.8))
-  // Ease off near the swimmer. A late stop must not run into the next crossing or bridge.
-  const targetSpeed=!r.rowing?0:(r.shadow ? .94 : 2.28)
-  r.speed+=(targetSpeed-r.speed)*(1-Math.exp(-dt*(r.rowing?3.3:6.7)))
-  r.distance=Math.min(riverLength,r.distance+dt*r.speed*Math.cos(r.course))
-  r.x+=dt*r.speed*Math.sin(r.course)*2.17
-  const bow=r.x+6.02*Math.sin(r.course)
-  if(Math.abs(bow)>6.92||Math.abs(r.x)>6.51){
-   r.loss='bank';resolveRound(false,'船偏得太远，撞上了河岸。');return
-  }
-  if(!r.shadow&&r.distance>=r.pauses[0])startCrossing()
-  if(r.shadow){
-   crossUnderHull(dt)
-   if(finishState||r.recovering)return
-  }
-  if(r.rowing&&age-r.at>.757){
-   r.last*=-1;r.at=age;r.meter++
-   cue('stroke',.53,r.last*.6,.98)
-   cue('hideDrum',.41,0,1+Math.random()*.06)
-   if(r.meter%5===1)cue('brassRing',.21,-.36)
-  }
-  if(!r.shadow&&r.distance>=riverLength-.104){
-   if(Math.abs(bow)>2.12){
-    r.loss='pier';resolveRound(false,'进桥洞时船头没对正，撞上了桥墩。');return
-   }
-   r.phase=-1;r.moored=age;r.speed=0
-   r.atBridge={x:r.x,angle:r.course,z:r.distance}
-   $('buttons').replaceChildren();$('tilt').hidden=$('drumBeat').hidden=true;setInstruction('')
-   cue('drop',.38,-.24)
-  }
+  cruiseRiver(r,dt)
  }else if(r.phase===-1){
   if(age-r.moored>=1.15)boatCall()
  }else if(r.choice===2){
@@ -6517,7 +6993,7 @@ function drawEvents(){
  if(loc===6){
   $('boatFill').style.width=Math.min(100,100*river.distance/riverLength)+'%'
   $('oarCount').textContent=Math.max(0,riverLength-river.distance).toFixed(1)+' m'
-  showWake()
+  showWake();updateOars()
  }
  if(loc===1&&!finishState)showRail()
  if(loc===4&&task.faults.includes('knock')&&Math.abs(pov.z+12.5)<7.61&&!finishState){
@@ -6665,6 +7141,7 @@ function frameRear(){
  return [Math.round(b.left*sx),Math.round(cv.height-b.bottom*sy),Math.round(b.width*sx),Math.round(b.height*sy)]
 }
 const riverBeats={
+ impact:[[0,'latch',.49,0,.73],[.048,'stroke',.64,.46,.79],[.37,'drop',.47,-.61,.8]],
  capsize:[[.11,'stroke',.54,0,.62],[.58,'under',.67,0,.65],[1.14,'drop',.47,0,.71]],
  crew:[[.21,'linen',.26,-.55,1.13],[.52,'linen',.26,.63,.97],[.812,'linen',.35,-.79,.89],[1.11,'linen',.37,.62,1.09],[1.813,'frame',.18,0,.73]],
  bridge:[[.154,'step',.27,-.5,1.02],[.36,'step',.25,.7,1.21],[.9,'motor',.28,0,1.2],[1.31,'drag',.245,.16,.94],[2.073,'latch',.24,-.34,.68]],
@@ -6675,8 +7152,8 @@ function startFright(a){
  const charging=loc===5&&a.admit
  frightMode=charging?'charge':loc===6?(river.loss==='name'?'name':'boat'):loc===1?'bed':loc===0?'lake':loc===2?'paper':loc===3?'red':loc===5?'steel':task.run?'caught':'corridor'
  if(loc===6&&river.reaction){
-  if(['crew','bridge','capsize'].includes(river.reaction))a.shock=false
-  a.beat={crew:3.23,bridge:3.41,capsize:1.59,paddle:1.856,drum:1.662}[river.reaction]
+  if(['crew','bridge','capsize','impact'].includes(river.reaction))a.shock=false
+  a.beat={impact:.83,crew:3.23,bridge:3.41,capsize:1.59,paddle:1.856,drum:1.662}[river.reaction]
   a.hold=a.beat+(a.shock?.933:.19);a.audioN=0
   $('reply').hidden=true
   return
@@ -7707,6 +8184,11 @@ cv.onpointerdown=e=>{
 cv.onpointermove=e=>{
  if(frozen())return
  let q=dragPoint;beamAt(e.clientX,e.clientY)
+ if(loc===6&&q&&q.id===e.pointerId&&!q.consumed){
+  // Act on threshold crossing; waiting for touch-up costs a frame at a gate.
+  if(swipeOar(e.clientX-q.x,e.clientY-q.y)){q.moved=q.consumed=true}
+  return
+ }
  if(!q||q.id!==e.pointerId||task.run||[1,3,5,6].includes(loc)||loc===2&&q.pan==null)return
  let dx=e.clientX-q.x,dy=e.clientY-q.y
  if(Math.hypot(dx,dy)<6&&!q.moved)return
@@ -7724,10 +8206,16 @@ cv.onpointermove=e=>{
 }
 cv.onpointerup=e=>{
  if(!dragPoint||dragPoint.id!==e.pointerId)return
- let click=!dragPoint.moved,dragPointX=dragPoint.x;dragPoint=null;cv.classList.remove('dragging')
+ let consumed=dragPoint.consumed,click=!dragPoint.moved,dragPointX=dragPoint.x,dragPointY=dragPoint.y;dragPoint=null;cv.classList.remove('dragging')
  if(task.run){if(Math.abs(e.clientX-dragPointX)>21)runLane(Math.sign(e.clientX-dragPointX));return}
- if(loc===6&&Math.abs(e.clientX-dragPointX)>18){nudgeBoat(Math.sign(e.clientX-dragPointX));return}
+ if(loc===6&&(consumed||swipeOar(e.clientX-dragPointX,e.clientY-dragPointY)))return
  if(click){beamAt(e.clientX,e.clientY);inspectAt(e.clientX,e.clientY)}
+}
+function swipeOar(dx,dy){
+ if(Math.max(Math.abs(dx),Math.abs(dy))<19)return false
+ if(Math.abs(dx)>Math.abs(dy))nudgeBoat(Math.sign(dx))
+ else boatSkill(dy<0?'jump':'duck')
+ return true
 }
 cv.onlostpointercapture=cv.onpointercancel=()=>{dragPoint=null;cv.classList.remove('dragging')}
 cv.oncontextmenu=e=>{e.preventDefault();if(!frozen()&&!task.run&&![1,3,5,6].includes(loc))focusAhead()}
@@ -7786,7 +8274,7 @@ $('sprintPractice').onclick=()=>beginPractice(4,true)
 for(let [i,k] of route.entries()){
  const b=document.createElement('button')
  b.dataset.page=pad2(i+1)
- b.innerHTML=visits[i]+'<small>'+['倒影先动了','划船过桥','下楼取带 · 逃出书库','十站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
+ b.innerHTML=visits[i]+'<small>'+['倒影先动了','360 米 · 水上夜航','下楼取带 · 逃出书库','十站下行','八段回廊 · 追逐','红灯停步','隔帘递物'][i]+'</small>'
  b.onclick=()=>beginPractice(i);$('drills').appendChild(b)
 }
 addEventListener('keydown',e=>{
@@ -7826,7 +8314,13 @@ addEventListener('keydown',e=>{
   if(['Digit1','Numpad1','Space'].includes(c))returnAction(true)
   if(['Digit2','Numpad2'].includes(c))returnAction(false)
  }
- if(loc===6&&c==='Space')toggleRow()
+ if(loc===6){
+  if(['KeyA','ArrowLeft'].includes(c))nudgeBoat(-1)
+  if(['KeyD','ArrowRight'].includes(c))nudgeBoat(1)
+  if(['KeyW','ArrowUp','Space'].includes(c))boatSkill('jump')
+  if(['KeyS','ArrowDown'].includes(c))boatSkill('duck')
+  return
+ }
  if(loc===5&&c==='Space')shutCab()
  if(c==='KeyF')flashlight()
  if(c==='KeyC'&&![1,3,5,6].includes(loc))focusAhead()
@@ -7858,7 +8352,8 @@ function readTilt(e){
   clearTimeout(motion.timer)
   motion.base=v;motion.angle=rotation;motion.value=0
   $('tilt').textContent='体感开';$('tilt').setAttribute('aria-pressed','true')
-  toast('以此为正中，左右轻倾手机。',1.66)
+  if(loc===6)river.sensorLane=0
+  toast(loc===6?'轻倾换道，扶正回中。':'以此为正中，左右轻倾手机。',1.66)
  }
  motion.value+=(v-motion.base-motion.value)*.28
 }
@@ -7869,7 +8364,7 @@ function stopTilt(message){
  if(message)toast(message)
 }
 $('tilt').onclick=async()=>{
- if(frozen()||motion.pending||loc===6&&river.recovering)return
+ if(frozen()||motion.pending||loc===6&&(river.recovering||river.phase))return
  if(motion.on){stopTilt('体感已关');return}
  motion.pending=true
  try{
